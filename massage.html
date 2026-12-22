@@ -2246,15 +2246,12 @@ body[data-bx-flow-stage="booking"] #booking{display:block!important}
         return;
       }
       sessionStorage.setItem(storageKey,JSON.stringify(cart));
-      go("selected");
+      go("booking");
     });
   }
   if (stage === "selected") {
-    drawSelectedItems();
-    document.getElementById("flowContinueBooking")?.addEventListener("click",() => {
-      sessionStorage.setItem(storageKey,JSON.stringify(cart));
-      go("booking");
-    });
+    sessionStorage.setItem(storageKey,JSON.stringify(cart));
+    go("booking");
   }
   if (stage === "booking") {
     if (typeof renderCart === "function") renderCart();
