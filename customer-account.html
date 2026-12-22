@@ -91,7 +91,7 @@ async function loadGuestBookingsByPhone(phone,guestSessionToken){
   const found=(data.bookings||[]).map(b=>({trackingToken:b.tracking_token||"",booking:b,therapist:b.therapist||null,bookingId:b.id,reference:b.reference_code,localService:b.service_name,appointmentDate:b.appointment_date,appointmentTime:b.appointment_time,createdAt:b.created_at}));
   if(!found.length){if(status)status.textContent="Is mobile number par koi booking nahi mili. Booking mein diya hua number check karke dobara try karein.";return}
   const profile=read("bex_customer_profile",{});
-  profile.phone=clean;localStorage.setItem("bex_customer_profile",JSON.stringify(profile));
+  profile.phone=clean;localStorage.setItem("bex_customer_profile",JSON.stringify(profile));localStorage.setItem("bex_customer_history_phone",clean);
   const tokenRows=[...found.map(r=>({trackingToken:r.trackingToken,reference:r.reference,createdAt:r.createdAt,service:r.localService,serviceType:r.booking?.service_type,tier:r.booking?.tier,appointmentDate:r.appointmentDate,appointmentTime:r.appointmentTime})),...saved].filter(x=>x.trackingToken);
   localStorage.setItem("bex_customer_bookings",JSON.stringify(tokenRows.filter((x,i,a)=>a.findIndex(y=>y.trackingToken===x.trackingToken)===i).slice(0,500)));
   const merged=new Map();[...records,...found].forEach(r=>{const id=r.booking?.id||r.bookingId||r.trackingToken;if(id)merged.set(id,r)});
@@ -131,7 +131,7 @@ async function init(){
    action:"guest-customer-booking-history",
    guest_session_token:guestSessionToken,
    tracking_tokens:saved.map(x=>x.trackingToken).filter(Boolean),
-   customer_phone:profile.phone||$("phone")?.value||$("authPhone")?.value||customerProfile?.phone||""
+   customer_phone:profile.phone||read("bex_customer_history_phone","")||$("phone")?.value||$("authPhone")?.value||customerProfile?.phone||""
   })});
   const data=await response.json();if(!response.ok)throw new Error(data.error||"Booking history load nahi hui.");
   accountRecords=(data.bookings||[]).map(b=>({trackingToken:b.tracking_token||"",booking:b,therapist:b.therapist||null,bookingId:b.id,reference:b.reference_code,localService:b.service_name,appointmentDate:b.appointment_date,appointmentTime:b.appointment_time,createdAt:b.created_at}));
@@ -151,7 +151,7 @@ async function init(){
  renderBookings();
  if(!records.length){
   const savedProfile=read("bex_customer_profile",{});
-  const lookupPhone=savedProfile.phone||$("phone")?.value||$("authPhone")?.value||customerProfile?.phone||"";
+  const lookupPhone=savedProfile.phone||read("bex_customer_history_phone","")||$("phone")?.value||$("authPhone")?.value||customerProfile?.phone||"";
   showGuestPhoneLookup(guestSessionToken,lookupPhone);
   if(guestHistoryError&&$("bexPhoneLookupStatus"))$("bexPhoneLookupStatus").textContent=guestHistoryError;
  }
