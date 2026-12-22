@@ -72,7 +72,7 @@ function renderBookings(){
   const visitRaw=String(b.visit_type||b.visit_mode||b.service_location||b.booking_type||r.lastVisitType||"");
   const visit=/cent(er|re)/i.test(visitRaw)?"Center Visit":/home/i.test(visitRaw)?"Home Visit":(visitRaw||"Visit type");
   const href=r.trackingToken?"./customer-dashboard.html?tracking="+encodeURIComponent(r.trackingToken):(id?"./customer-dashboard.html?booking_id="+encodeURIComponent(id):"#");
-  const card=document.createElement("a");card.className="booking-history-card";card.href=href;
+  const card=document.createElement("a");card.className="booking-history-card";card.dataset.appointmentDate=String(b.appointment_date||r.appointmentDate||"");card.dataset.bookingStatus=status;card.href=href;
   const statusLabel=labels[status]||b.status||"Status unavailable";
   const statusClass=status==="completed"?"done":status==="cancelled"||status==="unavailable"?"closed":isUpcoming(r)?"active":"past";
   card.innerHTML='<div class="booking-history-top"><span class="booking-visit">'+(visit==="Center Visit"?"🏢":"🏠")+' '+esc(visit)+'</span><span class="booking-status '+statusClass+'">'+esc(statusLabel)+'</span></div><strong class="booking-service">'+esc(b.service_name||r.localService||"Service booking")+'</strong><div class="booking-history-meta"><span>📅 '+esc(fmtDate(b.appointment_date||r.appointmentDate))+'</span><span>🕒 '+esc(b.appointment_time||r.appointmentTime||"—")+'</span></div><div class="booking-history-bottom"><small>'+esc(b.reference_code||r.reference||"Booking")+'</small><span>Details dekhein →</span></div>';
@@ -188,7 +188,7 @@ let bexHistoryWatchdog=setTimeout(()=>{if(guestHistoryLoading){guestHistoryLoadi
    var status=String(b.status||"").toLowerCase();
    var label={awaiting_whatsapp:"WhatsApp pending",whatsapp_opened:"WhatsApp opened",confirmed:"Confirmed",reached:"Therapist reached",completed:"Completed",cancelled:"Cancelled",unavailable:"Unavailable"}[status]||b.status||"Status unavailable";
    var cls=status==="completed"?"done":status==="cancelled"||status==="unavailable"?"closed":status==="confirmed"||status==="reached"||status==="awaiting_whatsapp"?"active":"past";
-   var a=document.createElement("a");a.className="booking-history-card";
+   var a=document.createElement("a");a.className="booking-history-card";a.dataset.appointmentDate=String(b.appointment_date||"");a.dataset.bookingStatus=status;
    a.href=b.tracking_token?"./customer-dashboard.html?tracking="+encodeURIComponent(b.tracking_token):b.id?"./customer-dashboard.html?booking_id="+encodeURIComponent(b.id):"#";
    a.innerHTML='<div class="booking-history-top"><span class="booking-visit">'+(visit==="Center Visit"?"🏢":"🏠")+' '+visit+'</span><span class="booking-status '+cls+'">'+esc(label)+'</span></div><strong class="booking-service">'+esc(b.service_name||"Service booking")+'</strong><div class="booking-history-meta"><span>📅 '+esc(dateText(b.appointment_date))+'</span><span>🕒 '+esc(b.appointment_time||"—")+'</span></div><div class="booking-history-bottom"><small>'+esc(b.reference_code||"Booking")+'</small><span>Details dekhein →</span></div>';
    box.appendChild(a);
@@ -251,6 +251,35 @@ let bexHistoryWatchdog=setTimeout(()=>{if(guestHistoryLoading){guestHistoryLoadi
  const auth=$('authPanel'), bookings=$('bookings'), profile=$('profile'), therapists=$('therapists');
  const oldTabs=$('accountTabs');
  if(!auth||!bookings||!oldTabs)return;
+ // Keep booking filters functional for both the main account renderer and the legacy guest-history fallback.
+ const bookingFilters=document.getElementById('bookingFilters');
+ if(bookingFilters&&!bookingFilters.dataset.liveFilterBound){
+  bookingFilters.dataset.liveFilterBound='1';
+  bookingFilters.addEventListener('click',function(event){
+   const button=event.target.closest('[data-booking-filter]');
+   if(!button)return;
+   event.preventDefault();
+   const filter=button.dataset.bookingFilter;
+   bookingFilters.querySelectorAll('[data-booking-filter]').forEach(function(item){item.classList.toggle('active',item===button)});
+   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
+   bookingFilters.parentElement.querySelectorAll('#bookingList .booking-history-card').forEach(function(card){
+    const status=String(card.dataset.bookingStatus||'').toLowerCase();
+    const date=String(card.dataset.appointmentDate||'');
+    const closed=['completed','cancelled','unavailable'].includes(status);
+    const upcoming=!closed&&date>=today;
+    card.hidden=filter==='upcoming'?!upcoming:filter==='history'?upcoming:false;
+   });
+   const list=document.getElementById('bookingList');
+   if(list){
+    let empty=list.querySelector('[data-filter-empty]');
+    const visible=[...list.querySelectorAll('.booking-history-card')].filter(card=>!card.hidden);
+    if(!visible.length){
+     if(!empty){empty=document.createElement('div');empty.dataset.filterEmpty='1';empty.className='empty';empty.style.gridColumn='1/-1';list.appendChild(empty)}
+     empty.textContent=filter==='upcoming'?'Abhi koi upcoming booking nahi hai.':filter==='history'?'Abhi booking history khaali hai.':'Abhi koi booking nahi hai.';
+    }else if(empty)empty.remove();
+   }
+  });
+ }
  // Replace the old multi-tab dashboard with the three requested customer controls.
  oldTabs.classList.add('hidden');
  document.querySelectorAll('body > main .tabs.hidden').forEach(el=>{if(el!==oldTabs)el.style.display='none'});
