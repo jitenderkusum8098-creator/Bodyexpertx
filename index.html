@@ -1947,51 +1947,67 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script id="bex-homepage-media-loader">
 (function(){
- const client=window.supabase.createClient("https://myjstwbpmbrhaiwytpnq.supabase.co","sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy");
  const sections=[["techniques","#massage-techniques .bx-media-row"],["reviews","#customer-reviews .bx-media-row"],["photos","#happy-customers .bx-media-row"]];
- function makeCard(item){
+ function mediaUrl(client,item){
+  const base=client.storage.from("bex-website-media").getPublicUrl(item.storage_path).data.publicUrl;
+  const stamp=item.created_at?Date.parse(item.created_at):Date.now();
+  return base+(base.includes("?")?"&":"?")+"bex_media_v="+encodeURIComponent(String(stamp));
+ }
+ function makeCard(client,item){
   const card=document.createElement("article");card.className="bx-media-card";
   const thumb=document.createElement("div");thumb.className="bx-media-thumb";
-  const url=client.storage.from("bex-website-media").getPublicUrl(item.storage_path).data.publicUrl;
+  const url=mediaUrl(client,item);
   if(item.media_type==="video"){
-   const video=document.createElement("video");video.src=url;video.controls=true;video.playsInline=true;video.preload="metadata";video.setAttribute("aria-label",item.title);video.style.cssText="width:100%;height:100%;object-fit:contain;background:#050505;display:block";thumb.append(video);
+   const video=document.createElement("video");
+   video.src=url;video.controls=true;video.playsInline=true;video.preload="metadata";
+   video.setAttribute("aria-label",item.title||"BodyExpertX video");
+   video.style.cssText="width:100%;height:100%;object-fit:contain;background:#050505;display:block";
+   video.addEventListener("error",()=>console.warn("BodyExpertX video could not play",item.title,video.error));
+   thumb.append(video);
   }else{
-   const img=document.createElement("img");img.src=url;img.alt=item.title;img.loading="lazy";thumb.append(img);
+   const img=document.createElement("img");img.src=url;img.alt=item.title||"BodyExpertX photo";img.loading="lazy";thumb.append(img);
   }
   card.append(thumb);
   const copy=document.createElement("div");copy.className="bx-media-copy";
-  const h=document.createElement("h3");h.textContent=item.title;copy.append(h);
+  const h=document.createElement("h3");h.textContent=item.title||"BodyExpertX";copy.append(h);
   if(item.description){const p=document.createElement("p");p.textContent=item.description;copy.append(p)}
   card.append(copy);return card;
  }
  async function load(){
+  if(!window.supabase?.createClient){console.warn("BodyExpertX Supabase library is unavailable; retrying media load.");setTimeout(load,900);return}
+  const client=window.supabase.createClient("https://myjstwbpmbrhaiwytpnq.supabase.co","sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy");
   try{
-   const {data,error}=await client.from("bex_website_media").select("id,section,title,description,media_type,storage_path,sort_order,created_at").eq("is_published",true).order("sort_order").order("created_at",{ascending:false});
+   const {data,error}=await client.from("bex_website_media")
+    .select("id,section,title,description,media_type,storage_path,sort_order,created_at")
+    .eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
    if(error)throw error;
    for(const [section,selector] of sections){
     const row=document.querySelector(selector);if(!row)continue;
-    const items=(data||[]).filter(x=>x.section===section);
-    if(!items.length)continue;
-    row.replaceChildren(...items.map(makeCard));
+    const items=(data||[]).filter(x=>x.section===section&&x.storage_path);
+    if(items.length)row.replaceChildren(...items.map(item=>makeCard(client,item)));
    }
-
-   const {data:offers, error:offerError}=await client.from("bex_offers").select("id,title,headline,badge,description,discount_type,discount_value,storage_path,media_type,button_url,sort_order").eq("is_published",true).lte("start_at",new Date().toISOString()).gte("end_at",new Date().toISOString()).order("sort_order").order("created_at",{ascending:false});
-   if(offerError)throw offerError;
-   if(offers&&offers.length){
+  }catch(e){console.error("BodyExpertX homepage media load failed",e)}
+  try{
+   const {data:offers,error}=await client.from("bex_offers")
+    .select("id,title,headline,badge,description,discount_type,discount_value,storage_path,media_type,button_url,sort_order,created_at")
+    .eq("is_published",true).lte("start_at",new Date().toISOString()).gte("end_at",new Date().toISOString())
+    .order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+   if(error)throw error;
+   if(offers?.length){
     const stage=document.getElementById("bxOffersStage"),dots=document.getElementById("bxOffersDots"),count=document.getElementById("bxOffersCount");
     if(stage&&dots&&count){
      stage.replaceChildren();dots.replaceChildren();
      offers.forEach((o,i)=>{
-      const card=document.createElement("a");card.className="bx-offer-card";card.dataset.offerIndex=String(i);card.dataset.position="hidden";card.href=o.button_url||"./massage-choice-v2.html";card.setAttribute("aria-label",o.title);
+      const card=document.createElement("a");card.className="bx-offer-card";card.dataset.offerIndex=String(i);card.dataset.position="hidden";card.href=o.button_url||"./massage-choice-v2.html";card.setAttribute("aria-label",o.title||"Special offer");
       if(o.storage_path){
-       const url=client.storage.from("bex-website-media").getPublicUrl(o.storage_path).data.publicUrl;
+       const url=mediaUrl(client,o);
        if(o.media_type==="video"){const v=document.createElement("video");v.src=url;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload="metadata";card.append(v)}
-       else{const img=document.createElement("img");img.src=url;img.alt=o.title;img.loading="lazy";card.append(img)}
+       else{const img=document.createElement("img");img.src=url;img.alt=o.title||"Special offer";img.loading="lazy";card.append(img)}
       }
       const content=document.createElement("div");content.className="bx-offer-card-content";
       const tag=document.createElement("span");tag.className="bx-offer-tag";tag.textContent=o.badge||"SPECIAL OFFER";content.append(tag);
       const discount=document.createElement("div");discount.className="bx-offer-discount";discount.textContent=o.headline||(o.discount_type==="percent"?o.discount_value+"% OFF":"₹"+Number(o.discount_value).toLocaleString("en-IN")+" OFF");content.append(discount);
-      const title=document.createElement("h3");title.textContent=o.title;content.append(title);
+      const title=document.createElement("h3");title.textContent=o.title||"";content.append(title);
       const desc=document.createElement("p");desc.textContent=o.description||"";content.append(desc);
       const cta=document.createElement("span");cta.className="bx-offer-cta";cta.textContent="BOOK NOW ↗";content.append(cta);
       card.append(content);stage.append(card);
@@ -2006,7 +2022,7 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
      show(0);restart();
     }
    }
-  }catch(e){console.warn("BodyExpertX homepage media could not load",e)}
+  }catch(e){console.warn("BodyExpertX offers could not load",e)}
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load,{once:true});else load();
 })();
