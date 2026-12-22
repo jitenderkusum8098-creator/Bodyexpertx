@@ -89,8 +89,9 @@ async function init(){
  if(incomingTokens.length){try{localStorage.setItem("bex_customer_bookings",JSON.stringify(saved.slice(0,100)))}catch(e){}}
  let accountRecords=[];
  // Guest My Account: same-device guest session + saved tracking tokens. No customer login required.
- let guestSessionToken=read("bex_guest_session_token","");
- if(!/^[a-f0-9]{64}$/i.test(guestSessionToken||"")){
+ // Guest session token is stored as a raw string by massage.html; do not JSON.parse it.
+ let guestSessionToken=String(localStorage.getItem("bex_guest_session_token")||"").trim();
+ if(!/^[a-f0-9]{64}$/i.test(guestSessionToken)){
   const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);
   guestSessionToken=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
   try{localStorage.setItem("bex_guest_session_token",guestSessionToken)}catch(e){}
@@ -98,7 +99,7 @@ async function init(){
  let guestHistoryError="";
  try{
   const profile=read("bex_customer_profile",{});
-  const customerPhone=String(profile.phone||read("bex_customer_history_phone","")||$("phone")?.value||$("authPhone")?.value||customerProfile?.phone||"").trim();
+  const customerPhone=String(profile.phone||localStorage.getItem("bex_customer_history_phone")||$("phone")?.value||$("authPhone")?.value||customerProfile?.phone||"").trim();
   if(customerPhone){try{localStorage.setItem("bex_customer_history_phone",customerPhone)}catch(e){}}
   let response;
   if(customerSession?.access_token){
