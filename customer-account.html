@@ -63,7 +63,7 @@ function renderBookings(){
  document.querySelectorAll("[data-count]").forEach(el=>{const k=el.dataset.count;if(k in counts)el.textContent=counts[k]});
  const filters=$("bookingFilters");if(filters&&!filters.dataset.bound){filters.dataset.bound="1";filters.addEventListener("click",e=>{const b=e.target.closest("[data-booking-filter]");if(b)setBookingFilter(b.dataset.bookingFilter)})}
  const shown=bookingFilter==="upcoming"?upcoming:bookingFilter==="history"?history:sorted;
- if(!shown.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">'+(sorted.length?"Is category mein abhi koi booking nahi hai.":'Abhi aapki booking history nahi mili.<br><br><a href="./index.html#booking">Pehli booking karein</a>')+'</div>';return}
+ if(!shown.length){const detail=guestHistoryError?'<br><small style="display:block;margin-top:10px;color:#e9bd64">History load error: '+esc(guestHistoryError)+'</small><button type="button" class="btn secondary" style="margin-top:12px" onclick="location.reload()">Dobara try karein</button>':'';box.innerHTML='<div class="empty" style="grid-column:1/-1">'+(sorted.length?"Is category mein abhi koi booking nahi hai.":'Abhi aapki booking history nahi mili.'+detail+'<br><br><a href="./index.html#booking">Pehli booking karein</a>')+'</div>';return}
  shown.forEach(r=>{
   const b=r.booking||{},id=b.id||r.bookingId||"",status=String(b.status||"").toLowerCase();
   const visitRaw=String(b.visit_type||b.visit_mode||b.service_location||b.booking_type||r.lastVisitType||"");
@@ -99,7 +99,7 @@ async function init(){
  let guestHistoryError="";
  try{
   const profile=read("bex_customer_profile",{});
-  const customerPhone=String(profile.phone||localStorage.getItem("bex_customer_history_phone")||$("phone")?.value||$("authPhone")?.value||customerProfile?.phone||"").trim();
+  const customerPhone=String(profile.phone||localStorage.getItem("bex_customer_history_phone")||customerProfile?.phone||$("phone")?.value||$("authPhone")?.value||"").replace(/[^0-9]/g,"").slice(-10);
   if(customerPhone){try{localStorage.setItem("bex_customer_history_phone",customerPhone)}catch(e){}}
   let response;
   if(customerSession?.access_token){
