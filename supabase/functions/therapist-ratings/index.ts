@@ -293,13 +293,13 @@ Deno.serve(async (req: Request) => {
         .in("customer_phone", phoneValues).order("created_at", { ascending: false }).limit(500);
       if (bookingsError) throw bookingsError;
       const rows = bookings ?? [];
-      const therapistIds = [...new Set(rows.map((b: any) => b.therapist_id).filter(Boolean))];
+      const therapistIds = [...new Set(rowsWithTokens.map((b: any) => b.therapist_id).filter(Boolean))];
       const { data: therapists, error: therapistsError } = therapistIds.length
         ? await admin.from("therapists").select("id,display_name,therapist_code,photo_url,experience_years,gender").in("id", therapistIds)
         : { data: [], error: null };
       if (therapistsError) throw therapistsError;
       const therapistMap = new Map((therapists ?? []).map((t: any) => [t.id, t]));
-      const withTherapists = rows.map((b: any) => ({ ...b, therapist: b.therapist_id ? therapistMap.get(b.therapist_id) ?? null : null }));
+      const withTherapists = rowsWithTokens.map((b: any) => ({ ...b, therapist: b.therapist_id ? therapistMap.get(b.therapist_id) ?? null : null }));
       return json({ bookings: await attachBookingAudit(withTherapists) });
     }
     if (action === "guest-customer-booking-history") {
@@ -315,11 +315,35 @@ Deno.serve(async (req: Request) => {
           if (linkError) throw linkError;
         }
       }
-      const { data: bookings, error: bookingsError } = await admin.from("booking_assignments")
+      const { data: linkedBookings, error: linkedError } = await admin.from("booking_assignments")
         .select("id,reference_code,service_type,tier,service_name,service_details,appointment_date,appointment_time,status,booking_amount,customer_name,customer_phone,customer_address,therapist_id,preferred_therapist_id,created_at,job_started_at,job_ended_at,therapist_arrived_at,job_accepted_at,payment_method,visit_type")
         .eq("customer_guest_session_hash", sessionHash).order("created_at", { ascending: false }).limit(500);
-      if (bookingsError) throw bookingsError;
-      const rows = bookings ?? [];
+      if (linkedError) throw linkedError;
+      let rows = linkedBookings ?? [];
+      const profilePhone = String(body.customer_phone ?? "").replace(/[^0-9]/g, "");
+      const profileName = String(body.customer_name ?? "").trim().toLowerCase().replace(/\\s+/g, " ");
+      if (profilePhone.length >= 10 && profileName.length >= 3) {
+        const last10 = profilePhone.slice(-10);
+        const phoneValues = [...new Set([last10, "91" + last10, "+91" + last10, profilePhone, "+" + profilePhone])];
+        const { data: legacyRows, error: legacyError } = await admin.from("booking_assignments")
+          .select("id,reference_code,service_type,tier,service_name,service_details,appointment_date,appointment_time,status,booking_amount,customer_name,customer_phone,customer_address,therapist_id,preferred_therapist_id,created_at,job_started_at,job_ended_at,therapist_arrived_at,job_accepted_at,payment_method,visit_type")
+          .in("customer_phone", phoneValues).order("created_at", { ascending: false }).limit(500);
+        if (legacyError) throw legacyError;
+        const matches = (legacyRows ?? []).filter((b: any) => String(b.customer_name ?? "").trim().toLowerCase().replace(/\\s+/g, " ") === profileName);
+        for (const b of matches) {
+          const { error: linkError } = await admin.from("booking_assignments").update({ customer_guest_session_hash: sessionHash }).eq("id", b.id);
+          if (linkError) throw linkError;
+          if (!rows.some((x: any) => x.id === b.id)) rows.push(b);
+        }
+      }
+      rows.sort((x: any, y: any) => String(y.created_at ?? "").localeCompare(String(x.created_at ?? "")));
+      const rowsWithTokens = [];
+      for (const b of rows) {
+        const trackingToken = randomToken();
+        const { error: tokenError } = await admin.from("customer_booking_tracking_access").insert({ booking_id: b.id, token_hash: await hashToken(trackingToken) });
+        if (tokenError) throw tokenError;
+        rowsWithTokens.push({ ...b, tracking_token: trackingToken });
+      }
       const therapistIds = [...new Set(rows.map((b: any) => b.therapist_id).filter(Boolean))];
       const { data: therapists, error: therapistsError } = therapistIds.length
         ? await admin.from("therapists").select("id,display_name,therapist_code,photo_url,experience_years,gender").in("id", therapistIds)
