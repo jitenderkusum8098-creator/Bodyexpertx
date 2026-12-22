@@ -1600,6 +1600,18 @@ document.getElementById("bookingForm").addEventListener("submit",async function(
 "📝 *Notes:* "+(document.getElementById("notes").value.trim()||"None")+"\n\n"+
 "🙏 *Therapist accept karte hi booking status My Account par automatically confirm ho jayega.*\nThank you!";const waWindow=window.open("about:blank","_blank");if(waWindow)waWindow.opener=null;
 let bookingReference="",bookingTrackingToken="";
+ // Save the phone entered for this booking immediately, so My Account can
+ // automatically retrieve every booking made with this number without asking again.
+ try{
+  const bookingPhone=document.getElementById("phone").value.trim();
+  if(bookingPhone){
+   const previous=JSON.parse(localStorage.getItem("bex_customer_profile")||"{}");
+   previous.phone=bookingPhone;
+   previous.name=document.getElementById("name").value.trim()||previous.name||"";
+   localStorage.setItem("bex_customer_profile",JSON.stringify(previous));
+   localStorage.setItem("bex_customer_history_phone",bookingPhone);
+  }
+ }catch(savePhoneError){console.warn("Could not cache booking phone for My Account",savePhoneError)}
 try{
  const response=await fetch("https://myjstwbpmbrhaiwytpnq.supabase.co/functions/v1/therapist-ratings",{
   method:"POST",
