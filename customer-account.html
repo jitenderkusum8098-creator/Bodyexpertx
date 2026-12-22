@@ -135,18 +135,13 @@ init();
  if(therapistSection&&therapistList&&bookingList){
    const carousel=document.createElement('div');
    carousel.id='bexPastTherapists';
-   carousel.innerHTML='<h3 style="margin:18px 0 8px;color:var(--gold)">🌟 Aapke Favourite Therapists</h3><div class="bex-therapist-carousel-wrap"></div><div style="height:1px;background:linear-gradient(90deg,transparent,#6b5420,transparent);margin:20px 0"></div><button id="bexAllBookingHistory" type="button" class="btn secondary" style="width:100%">📋 All Booking History</button>';
+   carousel.innerHTML='<h3 style="margin:18px 0 8px;color:var(--gold)">🌟 Aapke Favourite Therapists</h3><div class="bex-therapist-carousel-wrap"></div>';
    const wrap=carousel.querySelector('.bex-therapist-carousel-wrap');
    therapistList.classList.add('bex-therapist-carousel');
    wrap.appendChild(therapistList);
-   bookings.insertBefore(carousel,bookingList);
-   bookingList.hidden=true;
-   const historyButton=carousel.querySelector('#bexAllBookingHistory');
-   historyButton.addEventListener('click',()=>{
-     bookingList.hidden=!bookingList.hidden;
-     historyButton.textContent=bookingList.hidden?'📋 All Booking History':'▲ Booking History band karein';
-     if(!bookingList.hidden&&typeof renderBookings==='function')renderBookings();
-   });
+   // Keep every booking card visible first; favourite therapists appear after booking history.
+   bookingList.hidden=false;
+   bookingList.insertAdjacentElement('afterend',carousel);
  }
  // Booking page stays inside My Account, but its original standalone page/design is untouched.
  const bookingPanel=document.createElement('section');
@@ -171,7 +166,9 @@ init();
  window.addEventListener('resize',fitBookingFrame);
  setInterval(fitBookingFrame,1500);
  document.addEventListener('click',event=>{const link=event.target.closest('#bookingList a[href*="tracking="],#todayBookingList a[href*="tracking="]');if(!link)return;let token='';try{token=new URL(link.href,location.href).searchParams.get('tracking')||''}catch(e){}if(!token)return;event.preventDefault();showEmbeddedBooking(token);bookingPanel.scrollIntoView({behavior:'smooth',block:'start'})});
- auth.hidden=true;bookings.hidden=true;if(profile)profile.hidden=true;if(therapists)therapists.hidden=true;auth.style.display='none';bookings.style.display='none';if(profile)profile.style.display='none';if(therapists)therapists.style.display='none';
+ auth.hidden=true;bookings.hidden=false;if(profile)profile.hidden=true;if(therapists)therapists.hidden=true;auth.style.display='none';bookings.style.display='block';bookings.classList.remove('hidden');bookings.classList.add('bex-open');if(profile)profile.style.display='none';if(therapists)therapists.style.display='none';
+ // Put the complete booking history immediately below the three account buttons.
+ controls.insertAdjacentElement('afterend',bookings);
  const todayPanel=document.createElement('section');
  todayPanel.id='todayBookingsPanel';todayPanel.className='panel';todayPanel.hidden=true;todayPanel.style.display='none';
  todayPanel.innerHTML='<h2>Today Booking</h2><p class="hint">Aaj ki saari bookings yahan dikhengi.</p><div id="todayBookingList" class="grid" style="margin-top:14px"></div>';
@@ -183,7 +180,7 @@ init();
  const thank=document.createElement('div');thank.className='bex-thankyou';thank.innerHTML='<strong>❤️ Thank You for Choosing BodyExpertX!</strong>Aapke bharose ke liye dhanyavaad. Hum aapko behtareen wellness experience dene ke liye taiyaar hain.';
  bookings.appendChild(thank);
  todayPanel.appendChild(thank.cloneNode(true));
- const allPanels=[auth,bookings,todayPanel,profile,therapists].filter(Boolean);
+ const allPanels=[auth,todayPanel,profile,therapists].filter(Boolean);
  let active='';
  function openPanel(which){
    const next=active===which?'':which;active=next;
@@ -191,9 +188,8 @@ init();
    controls.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b.dataset.open===active));
    if(!active)return;
    if(active==='login'){auth.hidden=false;auth.classList.add('bex-open');auth.style.display='block'}
-   if(active==='bookings'){bookings.hidden=false;bookings.classList.add('bex-open');bookings.style.display='block'}
+   if(active==='bookings'){bookings.hidden=false;bookings.classList.add('bex-open');bookings.style.display='block';if(typeof renderBookings==='function')renderBookings()}
    if(active==='today'){todayPanel.hidden=false;todayPanel.classList.add('bex-open');todayPanel.style.display='block';renderToday()}
-   if(active==='bookings') {if(typeof renderTherapists==='function')renderTherapists();if(typeof renderBookings==='function')renderBookings()}
    const target=active==='login'?auth:(active==='bookings'?bookings:(active==='today'?todayPanel:null));
    if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),80);
  }
