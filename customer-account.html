@@ -20,7 +20,7 @@
 <div id="accountTabs" class="tabs hidden"><button type="button" class="tab active" data-tab="profile" onclick="switchTab('profile')">Meri Profile</button><button type="button" class="tab" data-tab="bookings" onclick="switchTab('bookings')">Meri Bookings</button><button type="button" class="tab" data-tab="therapists" onclick="switchTab('therapists')">Mere Therapists</button></div>
 <div class="tabs hidden"><button type="button" class="tab active" data-tab="profile" onclick="switchTab('profile')">Meri Profile</button><button type="button" class="tab" data-tab="bookings" onclick="switchTab('bookings')">Meri Bookings</button><button type="button" class="tab" data-tab="therapists" onclick="switchTab('therapists')">Mere Therapists</button></div>
 <section id="profile" class="panel hidden"><div class="profile-heading"><h2>Customer details</h2><span id="profileBadge" class="profile-badge">Nayi profile</span></div><div id="profileSummary" class="profile-summary hidden" aria-live="polite"><div class="profile-summary-row"><span>Poora naam</span><strong id="savedName">—</strong></div><div class="profile-summary-row"><span>Mobile number</span><strong id="savedPhone">—</strong></div><div class="profile-summary-row"><span>Age</span><strong id="savedAge">—</strong></div><div class="profile-summary-row"><span>Gender</span><strong id="savedGender">—</strong></div><div class="profile-summary-row"><span>Location</span><strong id="savedLocation">Not set</strong></div><div class="profile-summary-row address-row"><span>Saved address</span><strong id="savedAddress">—</strong></div><div class="actions"><button id="editProfile" class="btn" type="button">✎ Details edit karein</button><a class="btn secondary" href="./index.html#booking">Booking karein</a></div><p class="saved-confirmation">✓ Aapki details is browser mein save hain.</p></div><form id="profileForm"><div class="fields"><div class="field"><label for="name">Poora naam</label><input id="name" maxlength="80" autocomplete="name" required placeholder="Aapka naam"></div><div class="field"><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="Mobile number"></div><div class="field"><label for="age">Age (18+)</label><input id="age" type="number" min="18" max="100" inputmode="numeric" required></div><div class="field"><label for="gender">Gender</label><select id="gender" required><option value="">Gender chunein</option><option>Male</option><option>Female</option><option>Other</option></select></div><div class="field full"><label for="address">Saved address</label><textarea id="address" rows="3" maxlength="800" autocomplete="street-address" placeholder="Ghar ka address / landmark"></textarea></div><div class="field full"><label>Location</label><div class="actions"><button type="button" class="btn secondary" id="profileCurrentLocation">📍 Current Location Set Karein</button><button type="button" class="btn secondary" id="profileChooseMap">🗺️ Map par pin choose karein</button></div><input id="profileLatitude" type="hidden"><input id="profileLongitude" type="hidden"><input id="profileMapsUrl" type="hidden"><p id="profileLocationStatus" class="hint" role="status">Location optional hai; Home Visit ke liye set karna useful rahega.</p></div></div><div class="actions"><button id="saveProfileBtn" class="btn" type="button" onclick="saveProfile()">Details save karein</button><button id="cancelEdit" class="btn secondary hidden" type="button">Cancel</button><a class="btn secondary" href="./index.html#booking">Booking karein</a></div><p id="profileStatus" class="save-status" role="status" aria-live="polite">Naam bharein aur Details save karein dabayein. Save hote hi aapki profile yahin dikh jayegi.</p></form></section>
-<section id="bookings" class="panel hidden"><h2>Meri Bookings</h2><p class="hint">Aapki saari bookings — nayi aur purani — yahan milengi. Kisi card par click karke us booking ki poori details dekhein.</p><div id="bookingFilters" class="booking-filters"><button type="button" class="booking-filter active" data-booking-filter="all">All Bookings <span data-count="all">0</span></button><button type="button" class="booking-filter" data-booking-filter="upcoming">Upcoming <span data-count="upcoming">0</span></button><button type="button" class="booking-filter" data-booking-filter="history">History <span data-count="history">0</span></button></div><div id="bookingList" class="grid" style="margin-top:14px"><div class="empty">Bookings load ho rahi hain…</div></div></section>
+<section id="bookings" class="panel hidden"><h2>Meri Bookings</h2><p class="hint">Aapki saari bookings — nayi aur purani — yahan milengi. Kisi card par click karke us booking ki poori details dekhein.</p><div id="bookingFilters" class="booking-filters"><button type="button" class="booking-filter active" data-booking-filter="all">All Bookings <span data-count="all">0</span></button><button type="button" class="booking-filter" data-booking-filter="upcoming">Upcoming <span data-count="upcoming">0</span></button><button type="button" class="booking-filter" data-booking-filter="history">History <span data-count="history">0</span></button></div><div class="booking-swipe-hint" id="bookingSwipeHint" aria-hidden="true"><span>‹</span> Swipe karke aur bookings dekhein <span>›</span></div><div id="bookingList" class="grid" style="margin-top:14px"><div class="empty">Bookings load ho rahi hain…</div></div></section>
 <section id="therapists" class="panel hidden"><h2>Mere Therapists</h2><p class="hint">Jin therapists ne aapki kisi saved booking par service di hai, unhe yahan dekhein aur rebook request bhejein.</p><div id="therapistList" class="therapist-list" style="margin-top:14px"><div class="empty">Therapist history load ho rahi hai…</div></div></section>
 <div id="customerIdNotice" class="alert hidden"></div><div class="footer">BodyExpertX · Rating yahan sirf dekhein; rating submit karne ka option nahi hai.</div></main>
 <script>
@@ -297,6 +297,23 @@ function showThankYou(message){
  $('bexSaveMapPin').addEventListener('click',()=>{if(!pending||!chosen){$('bexMapStatus').textContent='Pehle map par ek location pin choose karein.';return}$(pending.lat).value=chosen.lat;$(pending.lon).value=chosen.lon;$(pending.url).value='https://www.google.com/maps?q='+chosen.lat+','+chosen.lon;$(pending.status).textContent='✓ Map location set ho gayi.';modal.classList.remove('open')});
  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 })();
+
+<script>
+(function(){
+ const list=document.getElementById("bookingList"),hint=document.getElementById("bookingSwipeHint");
+ if(!list||!hint)return;
+ let played=false;
+ const stop=()=>{list.classList.remove("bex-swipe-cue");hint.classList.add("bex-swipe-hint-done");hint.style.opacity=".45"};
+ const play=()=>{if(played||!list.querySelector(".booking-history-card"))return;played=true;list.classList.remove("bex-swipe-cue");void list.offsetWidth;list.classList.add("bex-swipe-cue");setTimeout(()=>list.classList.remove("bex-swipe-cue"),1300)};
+ list.addEventListener("touchstart",stop,{passive:true,once:true});
+ list.addEventListener("pointerdown",stop,{passive:true,once:true});
+ list.addEventListener("scroll",stop,{passive:true,once:true});
+ if("IntersectionObserver"in window){const io=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting)){play();io.disconnect()}},{threshold:.25});io.observe(list)}
+ else setTimeout(play,900);
+ const mo=new MutationObserver(()=>{if(list.querySelector(".booking-history-card")&&!played&&list.getBoundingClientRect().top<innerHeight){play();mo.disconnect()}});
+ mo.observe(list,{childList:true,subtree:true});
+})();
+</script>
 </script>
 <script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
 <style id="bex-booking-history-cards">
@@ -316,5 +333,17 @@ function showThankYou(message){
 .booking-history-bottom small{color:#8f887a}
 #bookingList{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}
 @media(max-width:560px){#bookingList{display:flex!important;flex-flow:row nowrap!important;align-items:stretch;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}#bookingList::-webkit-scrollbar{display:none}#bookingList>.booking-history-card{display:block;flex:0 0 calc((100% - 8px)/2);width:calc((100% - 8px)/2);min-width:0;scroll-snap-align:start;box-sizing:border-box;padding:10px;border-radius:13px}.booking-service{font-size:13px}.booking-history-meta{display:grid;gap:4px;font-size:10px}.booking-status{font-size:9px;padding:3px 6px}.booking-history-bottom{font-size:9px}#bookingList>.empty{flex:0 0 100%;width:100%}}
+.booking-swipe-hint{display:none}
+@media(max-width:560px){
+ .booking-swipe-hint{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px 0 0;color:#cbb36c;font-size:11px;font-weight:750;letter-spacing:.2px;opacity:.88}
+ .booking-swipe-hint span{display:inline-block;font-size:20px;line-height:1;animation:bexSwipeArrow 1.25s ease-in-out infinite}
+ .booking-swipe-hint span:last-child{animation-delay:.18s}
+ #bookingList.bex-swipe-cue>.booking-history-card{animation:bexSwipeNudge 1.05s ease-in-out 1}
+ #bookingList.bex-swipe-cue>.booking-history-card:nth-child(even){animation-delay:.06s}
+}
+@keyframes bexSwipeNudge{0%,100%{translate:0 0}35%{translate:-9px 0}65%{translate:3px 0}}
+@keyframes bexSwipeArrow{0%,100%{translate:0 0;opacity:.55}50%{translate:4px 0;opacity:1}}
+@media(prefers-reduced-motion:reduce){.booking-swipe-hint span,#bookingList.bex-swipe-cue>.booking-history-card{animation:none!important}}
+
 </style>
 </body></html>
