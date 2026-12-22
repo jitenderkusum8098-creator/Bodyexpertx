@@ -1553,33 +1553,74 @@ article.service .bx-massage-photo img {
 @media(max-width:360px){#cartItems .bex-universal-cart-row{padding:12px 9px}#cartItems .bex-universal-cart-bottom{gap:7px}#cartItems .bex-universal-qty{width:106px;min-width:106px;max-width:106px;gap:4px}}
 </style>
 <style id="bex-mobile-two-service-cards-final">
+/* Final high-specificity mobile override: two compact cards in each row. */
 @media(max-width:560px){
-  /* Two service cards per row */
-  #services #serviceCards.cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;align-items:stretch!important}
-  #services #serviceCards.cards>.service{min-width:0!important;width:100%!important;max-width:100%!important;overflow:hidden!important;border:2px solid #c6a34a!important;border-radius:16px!important}
-  #services #serviceCards .bx-massage-photo,#services #serviceCards>.service>img{height:clamp(100px,30vw,120px)!important;min-height:clamp(100px,30vw,120px)!important;max-height:120px!important;flex:0 0 auto!important}
-  #services #serviceCards .bx-massage-body,#services #serviceCards>.service>.service-body{padding:9px!important;min-width:0!important}
-  #services #serviceCards .bx-massage-body>.tag,#services #serviceCards>.service .tag{font-size:7px!important;line-height:1.25!important;margin:0 0 5px!important;padding:3px 5px!important}
-  #services #serviceCards .bx-massage-body h3,#services #serviceCards>.service h3{font-size:15px!important;line-height:1.2!important;margin:0 0 6px!important;overflow-wrap:anywhere!important}
-  #services #serviceCards .bx-massage-desc,#services #serviceCards>.service p{font-size:10px!important;line-height:1.4!important;margin:0 0 8px!important}
-  #services #serviceCards .bx-view-details{width:100%!important;min-height:32px!important;height:auto!important;max-height:none!important;margin:0 0 8px!important;padding:6px 4px!important;font-size:10px!important;line-height:1.25!important}
-  #services #serviceCards .bx-duration-heading{font-size:11px!important;line-height:1.25!important;margin:0 0 6px!important;gap:4px!important}
-  /* Keep 60-minute and 90-minute session options side by side inside each service */
-  #services #serviceCards .bx-massage-prices,#services #serviceCards .prices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
-  #services #serviceCards .bx-massage-prices .price-choice,#services #serviceCards .prices .price-choice{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;min-width:0!important;width:100%!important;padding:7px 5px!important;gap:5px!important;border-radius:9px!important}
-  #services #serviceCards .bx-session-top{font-size:7px!important;text-align:center!important}
-  #services #serviceCards .bx-session-duration{font-size:10px!important;text-align:center!important}
-  #services #serviceCards .bx-session-duration small{font-size:8px!important}
-  #services #serviceCards .bx-massage-prices .price-choice b,#services #serviceCards .prices .price-choice b{font-size:14px!important;white-space:nowrap!important}
-  #services #serviceCards .bx-massage-prices .price-choice .btn,#services #serviceCards .prices .price-choice .btn{width:100%!important;min-height:27px!important;padding:5px 3px!important;font-size:8px!important;line-height:1.15!important;border-radius:7px!important}
+ #services #serviceCards.cards{
+   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   gap:9px!important;align-items:stretch!important;
+ }
+ #services #serviceCards article.service{
+   display:flex!important;flex-direction:column!important;min-width:0!important;
+   width:100%!important;max-width:100%!important;overflow:hidden!important;
+   border:2px solid #c6a34a!important;border-radius:16px!important;
+ }
+ #services #serviceCards article.service .bx-massage-photo,
+ #services #serviceCards article.service > .bx-massage-photo,
+ #services #serviceCards article.service > img{
+   display:block!important;width:100%!important;height:clamp(105px,29vw,125px)!important;
+   min-height:clamp(105px,29vw,125px)!important;max-height:125px!important;
+   flex:0 0 clamp(105px,29vw,125px)!important;object-fit:cover!important;overflow:hidden!important;
+ }
+ #services #serviceCards article.service .bx-massage-photo img{width:100%!important;height:100%!important;object-fit:cover!important}
+ #services #serviceCards article.service .bx-massage-body,
+ #services #serviceCards article.service .service-body{padding:9px!important;min-width:0!important}
+ #services #serviceCards article.service .bx-massage-body h3,
+ #services #serviceCards article.service .service-body h3{
+   font-size:15px!important;line-height:1.2!important;margin:0 0 6px!important;overflow-wrap:anywhere!important;
+ }
+ #services #serviceCards article.service .bx-massage-desc,
+ #services #serviceCards article.service .service-body > p{
+   font-size:10px!important;line-height:1.4!important;margin:0 0 8px!important;
+ }
+ #services #serviceCards article.service a.bx-view-details{
+   display:flex!important;align-items:center!important;justify-content:center!important;
+   width:100%!important;height:auto!important;min-height:31px!important;max-height:none!important;
+   padding:6px 4px!important;margin:0 0 8px!important;font-size:10px!important;line-height:1.2!important;
+ }
+ #services #serviceCards article.service .bx-duration-heading{
+   font-size:11px!important;line-height:1.25!important;margin:0 0 6px!important;gap:4px!important;
+ }
+ #services #serviceCards article.service .bx-massage-prices,
+ #services #serviceCards article.service .prices{
+   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;
+ }
+ #services #serviceCards article.service .bx-massage-prices .price-choice,
+ #services #serviceCards article.service .prices .price-choice{
+   display:flex!important;flex-direction:column!important;align-items:center!important;
+   justify-content:space-between!important;min-width:0!important;width:100%!important;
+   padding:7px 4px!important;gap:5px!important;border-radius:9px!important;
+ }
+ #services #serviceCards article.service .bx-session-top{font-size:7px!important;text-align:center!important}
+ #services #serviceCards article.service .bx-session-duration{font-size:10px!important;text-align:center!important}
+ #services #serviceCards article.service .bx-session-duration small{font-size:8px!important}
+ #services #serviceCards article.service .bx-massage-prices .price-choice b,
+ #services #serviceCards article.service .prices .price-choice b{font-size:14px!important;white-space:nowrap!important}
+ #services #serviceCards article.service .bx-massage-prices .price-choice .btn,
+ #services #serviceCards article.service .prices .price-choice .btn{
+   width:100%!important;min-height:27px!important;padding:5px 2px!important;
+   font-size:8px!important;line-height:1.15!important;border-radius:7px!important;white-space:normal!important;
+ }
 }
 @media(max-width:380px){
-  #services #serviceCards.cards{gap:7px!important}
-  #services #serviceCards .bx-massage-body,#services #serviceCards>.service>.service-body{padding:7px!important}
-  #services #serviceCards .bx-massage-body h3,#services #serviceCards>.service h3{font-size:14px!important}
-  #services #serviceCards .bx-massage-desc,#services #serviceCards>.service p{font-size:9px!important}
-  #services #serviceCards .bx-massage-prices .price-choice b,#services #serviceCards .prices .price-choice b{font-size:13px!important}
-  #services #serviceCards .bx-massage-prices .price-choice .btn,#services #serviceCards .prices .price-choice .btn{font-size:7px!important;padding:4px 2px!important}
+ #services #serviceCards.cards{gap:7px!important}
+ #services #serviceCards article.service .bx-massage-body,
+ #services #serviceCards article.service .service-body{padding:7px!important}
+ #services #serviceCards article.service .bx-massage-body h3,
+ #services #serviceCards article.service .service-body h3{font-size:14px!important}
+ #services #serviceCards article.service .bx-massage-desc,
+ #services #serviceCards article.service .service-body > p{font-size:9px!important}
+ #services #serviceCards article.service .bx-massage-prices .price-choice b,
+ #services #serviceCards article.service .prices .price-choice b{font-size:13px!important}
 }
 </style>
 
