@@ -2323,167 +2323,21 @@ body[data-bx-flow-stage="booking"] #booking{display:block!important}
 
 <script id="bex-customer-mobile-booking-wizard">
 (function(){
-  "use strict";
-  function initBexBookingWizard(){
-    const form=document.getElementById("bookingForm");
-    if(!form||form.dataset.mobileWizardReady==="1")return;
-    const byId=id=>document.getElementById(id);
-    const namePhone=byId("name")?.closest(".field-grid");
-    const ageGender=byId("age")?.closest(".field-grid");
-    const customerType=byId("customerType")?.closest(".field");
-    const visit=byId("visit")?.closest(".field");
-    const address=byId("addressField");
-    const center=byId("centerVisitPanel");
-    const zone=form.querySelector(".detected-zone-field");
-    const dateTime=byId("date")?.closest(".field-grid");
-    const notes=byId("notes")?.closest(".field");
-    const billing=form.querySelector(".billing-summary-panel");
-    const confirmation=byId("finalConfirmation");
-    const formTitle=form.querySelector(":scope > h3");
-    if(!namePhone||!customerType||!visit||!address||!center||!dateTime||!notes||!billing||!confirmation)return;
-    form.dataset.mobileWizardReady="1";
-    form.setAttribute("novalidate","novalidate");
-    const oldGrid=customerType.parentElement;
-    if(oldGrid&&oldGrid!==form)oldGrid.removeChild(customerType);
-    if(oldGrid&&oldGrid!==form&&oldGrid.children.length===0)oldGrid.remove();
-    const steps=[
-      {title:"Appointment details",subtitle:"Apni basic details bharein.",nodes:[namePhone,ageGender,customerType].filter(Boolean)},
-      {title:"Service location",subtitle:"Center Visit ya Home Visit chunein. Home Visit ke liye address manually bharein.",nodes:[visit,address,center,zone].filter(Boolean)},
-      {title:"Date & time",subtitle:"Apni pasand ki date aur available time select karein.",nodes:[dateTime,notes]},
-      {title:"Review & payment",subtitle:"Services, coupon aur final amount check karein.",nodes:[billing]},
-      {title:"Confirm booking",subtitle:"Details check karke booking request bhejein.",nodes:[confirmation]}
-    ];
-    const progress=document.createElement("div");
-    progress.className="bex-wizard-progress";
-    progress.setAttribute("aria-label","Booking progress");
-    progress.innerHTML='<div class="bex-wizard-progress-top"><span class="bex-wizard-kicker">BodyExpertX · Booking</span><span class="bex-wizard-count" id="bexWizardCount">Step 1 of 5</span></div><div class="bex-wizard-track"><span id="bexWizardTrack"></span></div>';
-    if(formTitle)formTitle.textContent="Book your appointment";
-    form.insertBefore(progress,formTitle?formTitle.nextSibling:form.firstChild);
-    const panels=[];
-    steps.forEach((step,index)=>{
-      const panel=document.createElement("section");
-      panel.className="bex-wizard-step";
-      panel.dataset.step=String(index);
-      panel.hidden=index!==0;
-      const heading=document.createElement("h3");
-      heading.className="bex-wizard-step-title";
-      heading.textContent=(index+1)+". "+step.title;
-      const sub=document.createElement("p");
-      sub.className="bex-wizard-step-subtitle";
-      sub.textContent=step.subtitle;
-      panel.append(heading,sub);
-      step.nodes.forEach(node=>{if(node&&node.parentNode)panel.appendChild(node)});
-      const nav=document.createElement("div");
-      nav.className="bex-wizard-nav"+(index===0?" single":"");
-      if(index>0){
-        const back=document.createElement("button");
-        back.type="button";back.className="btn bex-wizard-back";back.textContent="← Back";
-        back.addEventListener("click",()=>showStep(index-1));
-        nav.appendChild(back);
-      }
-      if(index<steps.length-1){
-        const next=document.createElement("button");
-        next.type="button";next.className="btn";
-        next.textContent=index===0?"Continue →":index===3?"Review & Confirm →":"Continue →";
-        next.addEventListener("click",()=>advance(index));
-        nav.appendChild(next);
-      }
-      panel.appendChild(nav);
-      form.appendChild(panel);
-      panels.push(panel);
-    });
-    function showStep(index,focusInvalid){
-      index=Math.max(0,Math.min(panels.length-1,index));
-      panels.forEach((panel,i)=>panel.hidden=i!==index);
-      const count=byId("bexWizardCount"),track=byId("bexWizardTrack");
-      if(count)count.textContent="Step "+(index+1)+" of "+panels.length;
-      if(track)track.style.width=(((index+1)/panels.length)*100)+"%";
-      if(index===1&&typeof window.toggleAddress==="function")window.toggleAddress();
-      const heading=panels[index].querySelector(".bex-wizard-step-title");
-      if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true})}
-      const booking=byId("booking");
-      if(booking)booking.scrollIntoView({behavior:"smooth",block:"start"});
-      if(focusInvalid){
-        const invalid=panels[index].querySelector(":invalid");
-        if(invalid)invalid.focus({preventScroll:true});
-      }
-    }
-    const phoneInput=byId("phone");
-    function normalizeIndianPhone(value){
-      let digits=String(value||"").replace(/\D/g,"");
-      if(digits.length===12&&digits.startsWith("91"))digits=digits.slice(2);
-      else if(digits.length===11&&digits.startsWith("0"))digits=digits.slice(1);
-      return digits.slice(0,10);
-    }
-    if(phoneInput){
-      const normalizePhoneField=function(){
-        const digits=normalizeIndianPhone(this.value);
-        if(this.value!==digits)this.value=digits;
-        this.setCustomValidity("");
-      };
-      phoneInput.addEventListener("input",normalizePhoneField);
-      phoneInput.addEventListener("change",normalizePhoneField);
-      phoneInput.addEventListener("blur",normalizePhoneField);
-      normalizePhoneField.call(phoneInput);
-    }
-    function validateStep(index){
-      const panel=panels[index];
-      if(index===0&&phoneInput){
-        phoneInput.value=normalizeIndianPhone(phoneInput.value);
-        phoneInput.setCustomValidity("");
-      }
-      const controls=[...panel.querySelectorAll("input,select,textarea")].filter(el=>!el.disabled&&el.type!=="hidden");
-      for(const el of controls){
-        if(el.id==="phone"&&index===0)continue;
-        if(el.type==="hidden"||el.closest("[hidden]")||el.id==="bexLatitude"||el.id==="bexLongitude"||el.id==="bexLocationAccuracy"||el.id==="serviceZone")continue;
-        if(!el.checkValidity()){
-          el.reportValidity();
-          el.focus({preventScroll:true});
-          return false;
-        }
-      }
-      if(index===0&&phoneInput){
-        const digits=normalizeIndianPhone(phoneInput.value);
-        phoneInput.value=digits;
-        if(!/^[6-9][0-9]{9}$/.test(digits)){phoneInput.setCustomValidity("Please enter a valid 10-digit Indian mobile number. +91 country code is optional.");phoneInput.reportValidity();phoneInput.focus();return false}
-        phoneInput.setCustomValidity("");
-      }
-      if(index===1&&byId("visit")?.value==="Home service"){
-        if(!byId("bexLatitude")?.value||!byId("bexLongitude")?.value){const status=byId("bexLocationStatus");if(status)status.textContent="Booking se pehle Use My Current Location dabayein aur GPS permission allow karein.";byId("bexUseCurrentLocation")?.scrollIntoView({behavior:"smooth",block:"center"});return false;}
-        const house=byId("bexHouseNumber"),street=byId("bexStreetAddress"),full=byId("bexFullAddress");
-        if(!house?.value.trim()||!street?.value.trim()||!full?.value.trim()){
-          const missing=!house?.value.trim()?house:!street?.value.trim()?street:full;
-          const status=byId("bexLocationStatus");if(status)status.textContent="Home Visit ke liye Flat/House No., Street/Road aur Full Address bharein.";
-          missing?.focus();missing?.scrollIntoView({behavior:"smooth",block:"center"});return false;
-        }
-      }
-      if(index===3){
-        if(typeof cart==="undefined"||!cart.length){
-          const status=byId("formStatus");if(status)status.textContent="Please add a massage or add-on first.";
-          byId("services")?.scrollIntoView({behavior:"smooth",block:"start"});
-          return false;
-        }
-      }
-      return true;
-    }
-    function advance(index){
-      if(!validateStep(index))return;
-      if(index===1&&typeof window.toggleAddress==="function")window.toggleAddress();
-      showStep(index+1);
-    }
-    form.addEventListener("submit",function(event){
-      const currentIndex=panels.findIndex(panel=>!panel.hidden);
-      if(currentIndex<panels.length-1){
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        advance(Math.max(0,currentIndex));
-        return;
-      }
-    },true);
-    showStep(0);
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initBexBookingWizard,{once:true});
-  else initBexBookingWizard();
+ "use strict";
+ function initBexBookingWizard(){
+  const form=document.getElementById("bookingForm");
+  if(!form||form.dataset.mobileWizardReady==="1")return;
+  form.dataset.mobileWizardReady="1";
+  form.classList.add("bex-single-page-booking");
+  const progress=form.querySelector(".bex-wizard-progress");
+  if(progress)progress.remove();
+  form.querySelectorAll(".bex-wizard-step").forEach(panel=>{
+   panel.hidden=false;
+   panel.classList.remove("bex-wizard-step");
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initBexBookingWizard);
+ else initBexBookingWizard();
 })();
 </script>
 
