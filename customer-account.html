@@ -87,11 +87,12 @@ async function init(){
  const merged=[...incomingTokens.map(trackingToken=>({trackingToken})),...savedRaw];
  const saved=merged.filter((x,i,arr)=>arr.findIndex(y=>y.trackingToken===x.trackingToken)===i);
  if(incomingTokens.length){try{localStorage.setItem("bex_customer_bookings",JSON.stringify(saved.slice(0,100)))}catch(e){}}
- const guestToken=read("bex_guest_session_token","");
+ let guestToken=read("bex_guest_session_token","");
+ if(!/^[a-f0-9]{64}$/i.test(guestToken)){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);guestToken=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem("bex_guest_session_token",guestToken)}
  let guestRecords=[];
  if(/^[a-f0-9]{64}$/i.test(guestToken)){
   try{
-   const response=await fetch(HISTORY_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"guest-customer-booking-history",guest_session_token:guestToken})});
+   const response=await fetch(HISTORY_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"guest-customer-booking-history",guest_session_token:guestToken,tracking_tokens:saved.map(x=>x.trackingToken)})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"Guest booking history load nahi hui.");
    guestRecords=(data.bookings||[]).map(b=>({booking:b,therapist:b.therapist||null,bookingId:b.id,reference:b.reference_code,localService:b.service_name,appointmentDate:b.appointment_date,appointmentTime:b.appointment_time,createdAt:b.created_at}));
   }catch(error){console.warn("Guest booking history:",error)}
