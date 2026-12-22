@@ -88,6 +88,7 @@ async function init(){
  const saved=merged.filter((x,i,arr)=>arr.findIndex(y=>y.trackingToken===x.trackingToken)===i);
  if(incomingTokens.length){try{localStorage.setItem("bex_customer_bookings",JSON.stringify(saved.slice(0,100)))}catch(e){}}
  let accountRecords=[];
+ if(!customerSession?.access_token){window.bexAccountHistoryError="Apni poori booking history dekhne ke liye pehle Customer Login karein."}
  if(customerSession?.access_token){
   try{
    const response=await fetch(HISTORY_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,Authorization:"Bearer "+customerSession.access_token},body:JSON.stringify({action:"history"})});
