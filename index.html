@@ -1640,7 +1640,7 @@ try{
   const bookingAddress=document.getElementById("visit").value==="Home service"?document.getElementById("address").value.trim():(oldProfile.address||"");
   const sameSavedAddress=bookingAddress===(oldProfile.address||"");
   const profile={...oldProfile,name:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),age:Number(document.getElementById("age").value)||oldProfile.age||"",gender:document.getElementById("recipientGender").value||oldProfile.gender||"",lastRecipientGender:document.getElementById("recipientGender").value,lastVisitType:document.getElementById("visit").value,address:bookingAddress,latitude:sameSavedAddress?oldProfile.latitude:null,longitude:sameSavedAddress?oldProfile.longitude:null,maps_url:sameSavedAddress?oldProfile.maps_url:"",updatedAt:new Date().toISOString()};
-  localStorage.setItem("bex_customer_profile",JSON.stringify(profile));
+  localStorage.setItem("bex_customer_profile",JSON.stringify(profile));localStorage.setItem("bex_customer_history_phone",profile.phone);
   if(bookingTrackingToken){
    const history=JSON.parse(localStorage.getItem("bex_customer_bookings")||"[]");
    history.unshift({trackingToken:bookingTrackingToken,reference:bookingReference,createdAt:new Date().toISOString(),service:cart.map(x=>x.name).join(" + "),serviceType:selectedDepartment==="SALON"?"Salon":"Massage",tier:selectedCategory==="LUXE"?"Luxe":"Prime",appointmentDate:date,appointmentTime:document.getElementById("time").value});
