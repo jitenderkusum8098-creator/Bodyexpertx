@@ -315,6 +315,6 @@ function showThankYou(message){
 .booking-history-bottom{margin-top:10px;padding-top:8px;border-top:1px solid #ffffff12;color:#d6c28c;font-size:10px}
 .booking-history-bottom small{color:#8f887a}
 #bookingList{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}
-@media(max-width:560px){#bookingList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.booking-history-card{padding:10px;border-radius:13px}.booking-service{font-size:13px}.booking-history-meta{display:grid;gap:4px;font-size:10px}.booking-status{font-size:9px;padding:3px 6px}.booking-history-bottom{font-size:9px}}
+@media(max-width:560px){#bookingList{display:flex!important;flex-flow:row nowrap!important;align-items:stretch;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}#bookingList::-webkit-scrollbar{display:none}#bookingList>.booking-history-card{display:block;flex:0 0 calc((100% - 8px)/2);width:calc((100% - 8px)/2);min-width:0;scroll-snap-align:start;box-sizing:border-box;padding:10px;border-radius:13px}.booking-service{font-size:13px}.booking-history-meta{display:grid;gap:4px;font-size:10px}.booking-status{font-size:9px;padding:3px 6px}.booking-history-bottom{font-size:9px}#bookingList>.empty{flex:0 0 100%;width:100%}}
 </style>
 </body></html>
