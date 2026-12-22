@@ -339,7 +339,7 @@ Deno.serve(async (req: Request) => {
       const rowsWithTokens = [];
       for (const b of rows) {
         const trackingToken = randomToken();
-        const { error: tokenError } = await admin.from("customer_booking_tracking_access").insert({ booking_id: b.id, token_hash: await hashToken(trackingToken) });
+        const { error: tokenError } = await admin.from("customer_booking_tracking_access").upsert({ booking_id: b.id, token_hash: await hashToken(trackingToken), expires_at: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365).toISOString() }, { onConflict: "booking_id" });
         if (tokenError) throw tokenError;
         rowsWithTokens.push({ ...b, tracking_token: trackingToken });
       }
@@ -349,7 +349,7 @@ Deno.serve(async (req: Request) => {
         : { data: [], error: null };
       if (therapistsError) throw therapistsError;
       const therapistMap = new Map((therapists ?? []).map((t: any) => [t.id, t]));
-      const withTherapists = rows.map((b: any) => ({ ...b, therapist: b.therapist_id ? therapistMap.get(b.therapist_id) ?? null : null }));
+      const withTherapists = rowsWithTokens.map((b: any) => ({ ...b, therapist: b.therapist_id ? therapistMap.get(b.therapist_id) ?? null : null }));
       return json({ bookings: await attachBookingAudit(withTherapists) });
     }
     if (action === "public-customer-booking-status") {
