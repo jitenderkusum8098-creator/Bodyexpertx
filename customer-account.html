@@ -37,6 +37,7 @@ async function restoreCustomerAccount(){const old=read("bex_customer_profile",{}
 const labels={awaiting_whatsapp:"WhatsApp pending",whatsapp_opened:"WhatsApp opened",confirmed:"Confirmed",reached:"Therapist reached",completed:"Completed",cancelled:"Cancelled",unavailable:"Unavailable"};
 let records=[];
 let guestHistoryError="";
+let guestHistoryLoading=false;
 let guestHistoryPhoneMissing=false;
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch(e){return fallback}}
 function firstName(name){return String(name||"").trim().split(/\s+/)[0]||"Customer"}
@@ -62,10 +63,10 @@ function renderBookings(){
  const isUpcoming=r=>!isClosed(r)&&String((r.booking||{}).appointment_date||r.appointmentDate||"")>=today;
  const upcoming=sorted.filter(isUpcoming),history=sorted.filter(r=>!isUpcoming(r));
  const counts={all:sorted.length,upcoming:upcoming.length,history:history.length};
- document.querySelectorAll("[data-count]").forEach(el=>{const k=el.dataset.count;if(k in counts)el.textContent=counts[k]});
+ document.querySelectorAll("[data-count]").forEach(el=>{const k=el.dataset.count;if(k in counts)el.textContent=guestHistoryLoading?"…":counts[k]});
  const filters=$("bookingFilters");if(filters&&!filters.dataset.bound){filters.dataset.bound="1";filters.addEventListener("click",e=>{const b=e.target.closest("[data-booking-filter]");if(b)setBookingFilter(b.dataset.bookingFilter)})}
  const shown=bookingFilter==="upcoming"?upcoming:bookingFilter==="history"?history:sorted;
- if(!shown.length){const detail=guestHistoryError?'<br><small style="display:block;margin-top:10px;color:#e9bd64">History load error: '+esc(guestHistoryError)+'</small><button type="button" class="btn secondary" style="margin-top:12px" onclick="location.reload()">Dobara try karein</button>':'';box.innerHTML='<div class="empty" style="grid-column:1/-1">'+(sorted.length?"Is category mein abhi koi booking nahi hai.":'Abhi aapki booking history nahi mili.'+detail+'<br><br><a href="./index.html#booking">Pehli booking karein</a>')+'</div>';return}
+ if(!shown.length){if(guestHistoryLoading){box.innerHTML='<div class="empty" style="grid-column:1/-1">Aapki saari bookings load ho rahi hain…</div>';return}const detail=guestHistoryError?'<br><small style="display:block;margin-top:10px;color:#e9bd64">History load error: '+esc(guestHistoryError)+'</small><button type="button" class="btn secondary" style="margin-top:12px" onclick="location.reload()">Dobara try karein</button>':'';box.innerHTML='<div class="empty" style="grid-column:1/-1">'+(sorted.length?"Is category mein abhi koi booking nahi hai.":'Abhi aapki booking history nahi mili.'+detail+'<br><br><a href="./index.html#booking">Pehli booking karein</a>')+'</div>';return}
  shown.forEach(r=>{
   const b=r.booking||{},id=b.id||r.bookingId||"",status=String(b.status||"").toLowerCase();
   const visitRaw=String(b.visit_type||b.visit_mode||b.service_location||b.booking_type||r.lastVisitType||"");
@@ -79,9 +80,9 @@ function renderBookings(){
   box.append(card);
  });
 }
-function renderTherapists(){const box=$("therapistList");box.replaceChildren();const map=new Map();records.forEach(r=>{if(r.therapist&&r.booking?.status!=="cancelled"){const t=r.therapist;if(!map.has(t.id))map.set(t.id,{t,booking:r.booking})}});if(!map.size){box.innerHTML='<div class="empty" style="grid-column:1/-1">Abhi kisi saved booking par therapist assignment nahi mila. Assignment ke baad yahan profile aur rebook option dikhega.</div>';return}for(const {t,booking} of map.values()){const c=document.createElement("article");c.className="therapist-card";c.innerHTML='<img class="photo" src="'+esc(t.photo_url||"")+'" alt="Therapist photo" onerror="this.remove()"><h3>'+esc(t.display_name||"Therapist")+'</h3><p>'+esc(t.therapist_code||"")+' · '+esc(t.experience_years||0)+' years experience</p><div class="stars">'+(t.average_rating==null?"No published rating":"★ "+esc(t.average_rating)+" / 5 · "+esc(t.rating_count||0))+'</div><p style="margin-top:7px">Last service: '+esc(booking.service_name||"—")+'</p><button class="btn" data-rebook="'+esc(t.id)+'" data-service="'+esc(booking.service_type||"Massage")+'" data-tier="'+esc(booking.tier||"Prime")+'">Rebook therapist</button>';box.append(c)}box.querySelectorAll("[data-rebook]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("bex_rebook_therapist_id",b.dataset.rebook);localStorage.setItem("bex_rebook_service_type",b.dataset.service);localStorage.setItem("bex_rebook_tier",b.dataset.tier);location.href="./index.html?rebookTherapist="+encodeURIComponent(b.dataset.rebook)+"&rebookService="+encodeURIComponent(b.dataset.service)+"&rebookTier="+encodeURIComponent(b.dataset.tier)+"#booking"}))}
+function renderTherapists(){const box=$("therapistList");box.replaceChildren();if(guestHistoryLoading&&!records.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">Therapist history load ho rahi hai…</div>';return}const map=new Map();records.forEach(r=>{if(r.therapist&&r.booking?.status!=="cancelled"){const t=r.therapist;if(!map.has(t.id))map.set(t.id,{t,booking:r.booking})}});if(!map.size){box.innerHTML='<div class="empty" style="grid-column:1/-1">Abhi kisi saved booking par therapist assignment nahi mila. Assignment ke baad yahan profile aur rebook option dikhega.</div>';return}for(const {t,booking} of map.values()){const c=document.createElement("article");c.className="therapist-card";c.innerHTML='<img class="photo" src="'+esc(t.photo_url||"")+'" alt="Therapist photo" onerror="this.remove()"><h3>'+esc(t.display_name||"Therapist")+'</h3><p>'+esc(t.therapist_code||"")+' · '+esc(t.experience_years||0)+' years experience</p><div class="stars">'+(t.average_rating==null?"No published rating":"★ "+esc(t.average_rating)+" / 5 · "+esc(t.rating_count||0))+'</div><p style="margin-top:7px">Last service: '+esc(booking.service_name||"—")+'</p><button class="btn" data-rebook="'+esc(t.id)+'" data-service="'+esc(booking.service_type||"Massage")+'" data-tier="'+esc(booking.tier||"Prime")+'">Rebook therapist</button>';box.append(c)}box.querySelectorAll("[data-rebook]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("bex_rebook_therapist_id",b.dataset.rebook);localStorage.setItem("bex_rebook_service_type",b.dataset.service);localStorage.setItem("bex_rebook_tier",b.dataset.tier);location.href="./index.html?rebookTherapist="+encodeURIComponent(b.dataset.rebook)+"&rebookService="+encodeURIComponent(b.dataset.service)+"&rebookTier="+encodeURIComponent(b.dataset.tier)+"#booking"}))}
 async function init(){
- renderBookings();renderTherapists();
+ guestHistoryLoading=true;renderBookings();renderTherapists();
  const params=new URLSearchParams(location.search);
  const incomingTokens=[...(params.get("bex_bookings")||"").split(","),params.get("tracking")||""].map(x=>x.trim()).filter(x=>/^[A-Za-z0-9._~-]{20,500}$/.test(x));
  const savedRaw=read("bex_customer_bookings",[]).filter(x=>x&&x.trackingToken);
@@ -126,7 +127,7 @@ async function init(){
  const byId=new Map();
  [...accountRecords,...trackedRecords].forEach(r=>{const id=r.booking?.id||r.bookingId||r.trackingToken;if(id)byId.set(id,r)});
  records=[...byId.values()].sort((x,y)=>String((y.booking||{}).created_at||y.createdAt||"").localeCompare(String((x.booking||{}).created_at||x.createdAt||"")));
- renderBookings();renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
+ guestHistoryLoading=false;renderBookings();renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
 }
 (async()=>{try{await restoreCustomerAccount()}catch(e){console.warn('Customer account restore:',e)}await init()})();
 </script>
