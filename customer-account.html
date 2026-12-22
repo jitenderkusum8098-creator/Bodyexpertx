@@ -169,6 +169,66 @@ let bexHistoryWatchdog=setTimeout(()=>{if(guestHistoryLoading){guestHistoryLoadi
 .bex-thankyou strong{display:block;font-size:19px;color:#f0c65b;margin-bottom:5px}
 @media(max-width:380px){#accountMainButtons{gap:5px}#accountMainButtons .tab{padding:10px 2px;font-size:10px}}
 </style>
+<script id="bex-independent-booking-history-recovery">
+(function(){
+ "use strict";
+ var API="https://myjstwbpmbrhaiwytpnq.supabase.co/functions/v1/therapist-ratings";
+ var KEY="sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy";
+ function readJSON(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
+ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function dateText(v){if(!v)return "—";var d=new Date(v+"T00:00:00");return isNaN(d.getTime())?v:d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}
+ function setCounts(rows){var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());var up=rows.filter(function(b){return !["completed","cancelled","unavailable"].includes(String(b.status||"").toLowerCase())&&String(b.appointment_date||"")>=today}).length;document.querySelectorAll("[data-count]").forEach(function(el){var k=el.getAttribute("data-count");el.textContent=k==="all"?rows.length:k==="upcoming"?up:rows.length-up})}
+ function render(rows){
+  var box=document.getElementById("bookingList");if(!box)return;
+  var sorted=rows.slice().sort(function(a,b){return String(b.created_at||"").localeCompare(String(a.created_at||""))});
+  setCounts(sorted);box.innerHTML="";
+  if(!sorted.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">Abhi aapki booking history nahi mili.</div>';return}
+  sorted.forEach(function(b){
+   var visit=String(b.visit_type||"").toLowerCase().indexOf("center")>=0||String(b.visit_type||"").toLowerCase().indexOf("centre")>=0?"Center Visit":"Home Visit";
+   var status=String(b.status||"").toLowerCase();
+   var label={awaiting_whatsapp:"WhatsApp pending",whatsapp_opened:"WhatsApp opened",confirmed:"Confirmed",reached:"Therapist reached",completed:"Completed",cancelled:"Cancelled",unavailable:"Unavailable"}[status]||b.status||"Status unavailable";
+   var cls=status==="completed"?"done":status==="cancelled"||status==="unavailable"?"closed":status==="confirmed"||status==="reached"||status==="awaiting_whatsapp"?"active":"past";
+   var a=document.createElement("a");a.className="booking-history-card";
+   a.href=b.tracking_token?"./customer-dashboard.html?tracking="+encodeURIComponent(b.tracking_token):b.id?"./customer-dashboard.html?booking_id="+encodeURIComponent(b.id):"#";
+   a.innerHTML='<div class="booking-history-top"><span class="booking-visit">'+(visit==="Center Visit"?"🏢":"🏠")+' '+visit+'</span><span class="booking-status '+cls+'">'+esc(label)+'</span></div><strong class="booking-service">'+esc(b.service_name||"Service booking")+'</strong><div class="booking-history-meta"><span>📅 '+esc(dateText(b.appointment_date))+'</span><span>🕒 '+esc(b.appointment_time||"—")+'</span></div><div class="booking-history-bottom"><small>'+esc(b.reference_code||"Booking")+'</small><span>Details dekhein →</span></div>';
+   box.appendChild(a);
+  });
+  var t=document.getElementById("therapistList");if(t&&/history load ho rahi/i.test(t.textContent))t.innerHTML='<div class="empty" style="grid-column:1/-1">Therapist assignment hone ke baad favourite therapist yahan dikhenge.</div>';
+ }
+ async function recover(){
+  var box=document.getElementById("bookingList");if(!box)return;
+  if(!/load ho rahi/i.test(box.textContent)&&box.children.length>0)return;
+  var token="";var m=document.cookie.match(/(?:^|; )bex_guest_session_token=([a-f0-9]{64})/i);if(m)token=m[1];
+  if(!/^[a-f0-9]{64}$/i.test(token))token=String(localStorage.getItem("bex_guest_session_token")||"");
+  if(!/^[a-f0-9]{64}$/i.test(token)){var bytes=new Uint8Array(32);crypto.getRandomValues(bytes);token=Array.from(bytes,function(b){return b.toString(16).padStart(2,"0")}).join("")}
+  try{localStorage.setItem("bex_guest_session_token",token)}catch(e){}
+  try{document.cookie="bex_guest_session_token="+token+"; Max-Age=31536000; Path=/Bodyexpertx/; SameSite=Lax; Secure"}catch(e){}
+  var profile=readJSON("bex_customer_profile",{}),remote=readJSON("bex_customer_remote_profile",{});
+  var phone=String(localStorage.getItem("bex_customer_history_phone")||profile.phone||remote.phone||"").replace(/\D/g,"").slice(-10);
+  var saved=readJSON("bex_customer_bookings",[]).filter(function(x){return x&&x.trackingToken}).map(function(x){return x.trackingToken}).filter(function(x){return /^[a-f0-9]{64}$/i.test(x)});
+  var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},12000);
+  try{
+   var response=await fetch(API,{method:"POST",cache:"no-store",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"guest-customer-booking-history",guest_session_token:token,tracking_tokens:saved,customer_phone:phone})});
+   var data=await response.json();if(!response.ok)throw new Error(data.error||"Booking history request fail hui.");
+   var rows=Array.isArray(data.bookings)?data.bookings:[];
+   if(rows.length){
+    var stored=rows.map(function(b){return {trackingToken:b.tracking_token,reference:b.reference_code,createdAt:b.created_at,service:b.service_name,serviceType:b.service_type,tier:b.tier,appointmentDate:b.appointment_date,appointmentTime:b.appointment_time}});
+    try{localStorage.setItem("bex_customer_bookings",JSON.stringify(stored.slice(0,500)))}catch(e){}
+    render(rows);return;
+   }
+   if(saved.length){
+    var results=await Promise.allSettled(saved.slice(0,100).map(async function(t){var r=await fetch(API,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"public-customer-booking-status",tracking_token:t})});var d=await r.json();if(!r.ok)throw new Error(d.error||"Booking unavailable");return Object.assign({},d.booking,{tracking_token:t})}));
+    var found=results.filter(function(x){return x.status==="fulfilled"}).map(function(x){return x.value});if(found.length){render(found);return}
+   }
+   render([]);
+  }catch(e){
+   box.innerHTML='<div class="empty" style="grid-column:1/-1">Booking history load nahi hui: '+esc(e&&e.message||"Network error")+'<br><button type="button" class="btn secondary" id="bexHistoryRetry" style="margin-top:12px">Dobara try karein</button></div>';
+   var retry=document.getElementById("bexHistoryRetry");if(retry)retry.addEventListener("click",recover);
+  }finally{clearTimeout(timer)}
+ }
+ setTimeout(recover,1800);
+})();
+</script>
 <script id="bex-account-layout-behaviour">
 (function(){
  const $=id=>document.getElementById(id);
