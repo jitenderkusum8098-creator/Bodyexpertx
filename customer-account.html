@@ -193,7 +193,7 @@ let bexHistoryWatchdog=setTimeout(()=>{if(guestHistoryLoading){guestHistoryLoadi
    a.innerHTML='<div class="booking-history-top"><span class="booking-visit">'+(visit==="Center Visit"?"🏢":"🏠")+' '+visit+'</span><span class="booking-status '+cls+'">'+esc(label)+'</span></div><strong class="booking-service">'+esc(b.service_name||"Service booking")+'</strong><div class="booking-history-meta"><span>📅 '+esc(dateText(b.appointment_date))+'</span><span>🕒 '+esc(b.appointment_time||"—")+'</span></div><div class="booking-history-bottom"><small>'+esc(b.reference_code||"Booking")+'</small><span>Details dekhein →</span></div>';
    box.appendChild(a);
   });
-  var t=document.getElementById("therapistList");if(t&&/history load ho rahi/i.test(t.textContent))t.innerHTML='<div class="empty" style="grid-column:1/-1">Therapist assignment hone ke baad favourite therapist yahan dikhenge.</div>';
+  // Therapist cards are rendered only by the main account-history loader; avoid overwriting them from this legacy booking fallback.
  }
  async function recover(){
   var box=document.getElementById("bookingList");if(!box)return;
