@@ -299,6 +299,7 @@ button, .btn, .category-card, .price-choice { position:relative; z-index:1; }
  #finalConfirmation .final-submit{font-size:16px;min-height:56px}
 }
 
+.quick-booking-action{margin:14px 0 18px;padding:14px;border:1px solid #80652c;border-radius:16px;background:linear-gradient(145deg,#211c11,#121212)}.quick-booking-action .btn{width:100%;min-height:58px;border-radius:14px;font-size:18px;font-weight:900}.quick-booking-action .hint{margin:8px 2px 0;text-align:center}
 /* Site-wide polish: smoother navigation, consistent type and mobile controls */
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -1625,6 +1626,7 @@ article.service .bx-massage-photo img {
 <div class="field-grid"><div class="field"><label for="name">Full name *</label><input id="name" name="name" required autocomplete="name" placeholder="Your name"></div><div class="field"><label for="phone">Mobile number *</label><input id="phone" name="phone" type="tel" required inputmode="numeric" autocomplete="tel" maxlength="10" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9." placeholder="10-digit Indian mobile number"></div></div>
 <input type="hidden" id="recipientGender" name="recipientGender" value="Male">
 <div class="field-grid"><div class="field"><label for="customerType">Have you booked with us before? *</label><select id="customerType" name="customerType" required onchange="updateCouponAvailability()"><option value="First-time customer">No, this is my first booking</option><option value="Returning customer">Yes, I am a returning customer</option></select></div><div class="field"><label for="visit">Service location *</label><select id="visit" required onchange="toggleAddress()"><option value="Centre">Center Visit</option><option value="Home service">Home Visit</option></select></div></div>
+<div class="quick-booking-action"><button class="btn final-submit" type="submit" id="quickConfirmBooking">Confirm Booking →</button><p class="hint">Aage badhne ke liye yahan tap karein. Required appointment details complete honi chahiye.</p></div>
 <div class="field" id="addressField" hidden><input id="address" type="hidden" autocomplete="street-address">
 <div class="bex-address-details" id="bexAddressDetails">
 <div class="field-grid"><div class="field"><label for="bexHouseNumber">Flat / House No. *</label><input id="bexHouseNumber" type="text" placeholder="Flat / house number" autocomplete="address-line2"></div><div class="field"><label for="bexStreetAddress">Street / Road *</label><input id="bexStreetAddress" type="text" placeholder="Street, road, block"></div></div>
