@@ -321,15 +321,14 @@ Deno.serve(async (req: Request) => {
       if (linkedError) throw linkedError;
       let rows = linkedBookings ?? [];
       const profilePhone = String(body.customer_phone ?? "").replace(/[^0-9]/g, "");
-      const profileName = String(body.customer_name ?? "").trim().toLowerCase().replace(/\\s+/g, " ");
-      if (profilePhone.length >= 10 && profileName.length >= 3) {
+      if (profilePhone.length >= 10) {
         const last10 = profilePhone.slice(-10);
         const phoneValues = [...new Set([last10, "91" + last10, "+91" + last10, profilePhone, "+" + profilePhone])];
         const { data: legacyRows, error: legacyError } = await admin.from("booking_assignments")
           .select("id,reference_code,service_type,tier,service_name,service_details,appointment_date,appointment_time,status,booking_amount,customer_name,customer_phone,customer_address,therapist_id,preferred_therapist_id,created_at,job_started_at,job_ended_at,therapist_arrived_at,job_accepted_at,payment_method,visit_type")
           .in("customer_phone", phoneValues).order("created_at", { ascending: false }).limit(500);
         if (legacyError) throw legacyError;
-        const matches = (legacyRows ?? []).filter((b: any) => String(b.customer_name ?? "").trim().toLowerCase().replace(/\\s+/g, " ") === profileName);
+        const matches = legacyRows ?? [];
         for (const b of matches) {
           const { error: linkError } = await admin.from("booking_assignments").update({ customer_guest_session_hash: sessionHash }).eq("id", b.id);
           if (linkError) throw linkError;
