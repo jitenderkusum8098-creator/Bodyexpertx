@@ -1051,7 +1051,33 @@ article.service .bx-massage-photo img {
 #cartItems .bex-universal-qty button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;max-width:28px;flex:0 0 28px;padding:0;border:0;border-radius:50%;background:#e9c879;color:#17130a;font-size:19px;font-weight:900;line-height:1;cursor:pointer}
 #cartItems .bex-universal-qty span{flex:1;min-width:16px;text-align:center;color:#f3d78f;font-size:16px;font-weight:800}
 @media(max-width:360px){#cartItems .bex-universal-cart-row{padding:12px 9px}#cartItems .bex-universal-cart-bottom{gap:7px}#cartItems .bex-universal-qty{width:106px;min-width:106px;max-width:106px;gap:4px}}
-</style></head>
+</style>
+<style id="bx-audience-contrast-fix">
+/* Keep audience cards readable against the global premium button theme */
+.bx-audience-picker .bx-audience-card,
+.bx-audience-picker .bx-audience-card[aria-pressed="false"]{
+  background:linear-gradient(145deg,#202020,#111114)!important;
+  color:#F7F3E8!important;
+  border:1px solid #8A6A2A!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.28)!important;
+}
+.bx-audience-picker .bx-audience-card[aria-pressed="true"]{
+  background:linear-gradient(135deg,#F2D58A,#D9AA35)!important;
+  color:#17120A!important;
+  border:2px solid #F2C75B!important;
+  box-shadow:0 0 0 3px rgba(242,199,91,.16),0 8px 22px rgba(0,0,0,.28)!important;
+}
+.bx-audience-picker .bx-audience-card .bx-audience-copy strong{color:#F2C75B!important}
+.bx-audience-picker .bx-audience-card .bx-audience-copy small{color:#D0C9BA!important}
+.bx-audience-picker .bx-audience-card[aria-pressed="true"] .bx-audience-copy strong,
+.bx-audience-picker .bx-audience-card[aria-pressed="true"] .bx-audience-copy small{color:#17120A!important}
+.bx-audience-picker .bx-audience-card .bx-audience-symbol{background:#080808!important;color:#F2C75B!important;border:1px solid #D9AA35!important}
+.bx-audience-picker .bx-audience-card .bx-audience-check{background:transparent!important;color:transparent!important;border:1px solid #D9AA35!important}
+.bx-audience-picker .bx-audience-card[aria-pressed="true"] .bx-audience-check{background:#17120A!important;color:#F2C75B!important;border-color:#17120A!important}
+.bx-audience-picker .bx-audience-status{color:#F2D991!important}
+</style>
+
+</head>
 <body>
 <div class="topbar">प्रीमियम मसाज और सैलून सेवाएँ · घर पर सुविधा · बुकिंग की पुष्टि WhatsApp पर</div>
 <header class="header"><div class="wrap nav">
