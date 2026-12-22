@@ -1077,6 +1077,46 @@ article.service .bx-massage-photo img {
 .bx-audience-picker .bx-audience-status{color:#F2D991!important}
 </style>
 
+
+<style id="bex-audience-mobile-layout">
+/* Keep Massage and Salon compact and side-by-side, including on phones */
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.category-card{min-width:0;padding-bottom:14px!important;border-radius:17px!important}
+.category-card-media{height:clamp(92px,17vw,190px)!important}
+.category-card-icon{width:38px!important;height:38px!important;right:10px!important;bottom:9px!important;border-radius:12px!important}
+.category-card-icon svg{width:22px!important;height:22px!important}
+.category-card .category-number{margin:12px 12px 0!important;font-size:8px!important;letter-spacing:.07em!important;line-height:1.35}
+.category-card .category-number:before{width:10px!important}
+.category-card h2{font-size:clamp(19px,3vw,32px)!important;margin:8px 12px 6px!important;letter-spacing:.02em!important}
+.category-card p{font-size:11px!important;line-height:1.45!important;margin:0 12px 10px!important}
+.category-price-wrap{gap:6px!important;margin:0 12px!important;padding-top:8px!important;flex-wrap:wrap!important}
+.category-card .category-price{font-size:11px!important;line-height:1.35!important}
+.category-price-caption{font-size:9px!important}
+.category-select-row{margin:9px 12px 0!important;font-size:10px!important;gap:5px!important}
+@media(max-width:560px){
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .category-card-media{height:clamp(82px,25vw,125px)!important}
+ .category-card .category-number{font-size:7px!important;margin:10px 9px 0!important}
+ .category-card h2{font-size:20px!important;margin:7px 9px 5px!important}
+ .category-card p{font-size:10px!important;line-height:1.4!important;margin:0 9px 8px!important}
+ .category-price-wrap{margin:0 9px!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important}
+ .category-card .category-price{font-size:10px!important}
+ .category-price-caption{font-size:8px!important}
+ .category-select-row{margin:8px 9px 0!important;font-size:9px!important}
+ .category-card{padding-bottom:11px!important}
+}
+.bx-audience-modal{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:18px}
+.bx-audience-modal[hidden]{display:none!important}
+.bx-audience-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}
+.bx-audience-modal-box{position:relative;width:min(420px,100%);padding:25px 20px 22px;border:1px solid #d9aa35;border-radius:20px;background:linear-gradient(145deg,#242017,#101010);box-shadow:0 20px 70px #000b;text-align:center}
+.bx-audience-modal-close{position:absolute;right:12px;top:8px;border:0;background:transparent;color:#f7f3e8;font-size:28px;cursor:pointer}
+.bx-audience-modal-kicker{color:#f2c75b!important;font-size:10px;letter-spacing:.16em;font-weight:900;margin:0 0 7px}
+.bx-audience-modal-box h3{color:#f7f3e8!important;margin:0 0 7px;font-size:22px}
+.bx-audience-modal-box>p:not(.bx-audience-modal-kicker){color:#c2bdb0;margin:0 0 18px;font-size:13px}
+.bx-audience-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bx-audience-modal-actions button{padding:13px;border:1px solid #d9aa35;border-radius:12px;background:#17130b;color:#f2c75b;font-weight:850;cursor:pointer}
+.bx-audience-modal-actions button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
 </head>
 <body>
 <div class="topbar">प्रीमियम मसाज और सैलून सेवाएँ · घर पर सुविधा · बुकिंग की पुष्टि WhatsApp पर</div>
@@ -1595,10 +1635,26 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     try{sessionStorage.setItem('bex_booking_audience',value);}catch(e){}
   }
   buttons.forEach(button=>button.addEventListener('click',()=>apply(button.dataset.audience)));
+  const modal=document.createElement('div');
+  modal.className='bx-audience-modal';
+  modal.setAttribute('role','dialog');
+  modal.setAttribute('aria-modal','true');
+  modal.setAttribute('aria-labelledby','bx-audience-modal-title');
+  modal.hidden=true;
+  modal.innerHTML='<div class="bx-audience-modal-backdrop" data-close="1"></div><div class="bx-audience-modal-box"><button type="button" class="bx-audience-modal-close" aria-label="Close">×</button><p class="bx-audience-modal-kicker">ONE-TIME SELECTION</p><h3 id="bx-audience-modal-title">Who is this service for?</h3><p>Choose once to continue to Massage or Salon.</p><div class="bx-audience-modal-actions"><button type="button" data-pick="male">Male</button><button type="button" data-pick="female">Female</button></div></div>';
+  document.body.appendChild(modal);
+  function closeModal(){modal.hidden=true;}
+  function openModal(){modal.hidden=false;modal.querySelector('[data-pick="male"]').focus();}
+  modal.addEventListener('click',event=>{
+    if(event.target.closest('[data-close]')||event.target.closest('.bx-audience-modal-close'))closeModal();
+    const choice=event.target.closest('[data-pick]');
+    if(choice){apply(choice.dataset.pick);closeModal();}
+  });
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)closeModal();});
   links.forEach(link=>{
     link.classList.add('bx-audience-locked');
     link.addEventListener('click',event=>{
-      if(!selected){event.preventDefault();status.textContent='Please select Male or Female before choosing Massage or Salon.';picker.scrollIntoView({behavior:'smooth',block:'center'});}
+      if(!selected){event.preventDefault();openModal();}
     });
   });
   if(selected==='male'||selected==='female')apply(selected);
