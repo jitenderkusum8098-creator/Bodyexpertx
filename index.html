@@ -276,6 +276,25 @@ input,select,textarea{font-size:16px;line-height:1.5}
 .bx-audience-copy{display:flex;flex-direction:column;gap:3px}.bx-audience-copy strong{font-size:18px;color:#ffe09a}.bx-audience-copy small{font-size:12px;color:#c2bdb0}.bx-audience-check{margin-left:auto;display:grid;place-items:center;width:25px;height:25px;border:1px solid #77602c;border-radius:50%;color:transparent;font-weight:900}.bx-audience-card[aria-pressed="true"] .bx-audience-check{background:#f2c75b;border-color:#f2c75b;color:#17120a}
 .bx-audience-status{text-align:center;color:#e5cf96;font-size:12px;margin:13px 0 0}.category-card.bx-audience-locked{opacity:.62}.category-card.bx-audience-locked:focus{outline:2px solid #f2c75b;outline-offset:3px}
 @media(max-width:560px){.bx-audience-picker{padding:15px;margin-bottom:18px}.bx-audience-options{gap:9px}.bx-audience-card{padding:12px 9px;gap:8px;flex-wrap:wrap}.bx-audience-symbol{width:38px;height:38px;flex-basis:38px;font-size:19px}.bx-audience-copy strong{font-size:15px}.bx-audience-copy small{font-size:10px}.bx-audience-check{width:21px;height:21px}}
+
+
+/* BodyExpertX: three separate customer media sections */
+.bx-media-hub{background:#0b0b0d}
+.bx-media-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bx-media-card{overflow:hidden;border:1px solid #4b3a1b;border-radius:17px;background:#151517;box-shadow:0 8px 24px #0005;min-width:0}
+.bx-media-thumb{height:190px;position:relative;background:#211b10;overflow:hidden}
+.bx-media-thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.8}
+.bx-media-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#d9aa35;color:#15110a;font-size:18px;box-shadow:0 3px 18px #0008}
+.bx-media-copy{padding:17px}
+.bx-media-copy h3{margin:0 0 7px;color:#f7f3e8;font-size:19px}
+.bx-media-copy p{margin:0 0 13px;color:#c2bdb0;font-size:13px;line-height:1.55}
+.bx-media-status{display:inline-block;color:#f2c75b;font-size:10px;font-weight:850;letter-spacing:.09em}
+.bx-review-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:780px;margin:auto}
+.bx-review-placeholder,.bx-photo-placeholder{min-height:190px;display:flex;align-items:center;gap:5px;padding:18px}
+.bx-review-icon{flex:0 0 56px;width:56px;height:56px;display:grid;place-items:center;border:1px solid #d9aa35;border-radius:50%;color:#f2c75b;font-size:23px}
+.bx-photo-row{grid-template-columns:minmax(0,1fr);max-width:780px;margin:auto}
+@media(max-width:700px){.bx-media-row,.bx-review-row{grid-template-columns:1fr}.bx-media-thumb{height:180px}.bx-media-copy{padding:15px}.bx-media-card{border-radius:14px}}
+
 </style>
 
 <style id="bodyexpertx-premium-theme">
@@ -1282,6 +1301,37 @@ article.service .bx-massage-photo img {
       <div class="bx-offers-controls"><span id="bxOffersCount">1 / 4</span><div class="bx-offers-dots" id="bxOffersDots" aria-label="Choose offer"></div></div>
       <p class="bx-offers-swipe-hint">← Swipe to explore more offers →</p>
     </section>
+  </div>
+</section>
+
+
+<section class="section bx-media-hub" id="massage-techniques">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">BODYEXPERTX · LEARN & EXPLORE</div><h2>Explore Our Massage Techniques</h2><p>Different massage therapies ko samjhein aur jaaniye ki har technique ka experience kaisa hota hai.</p></div>
+    <div class="bx-media-row">
+      <article class="bx-media-card"><div class="bx-media-thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Swedish massage technique demonstration"><span class="bx-media-play">▶</span></div><div class="bx-media-copy"><h3>Swedish Massage</h3><p>Gentle, flowing strokes aur relaxation-focused technique.</p><span class="bx-media-status">VIDEO COMING SOON</span></div></article>
+      <article class="bx-media-card"><div class="bx-media-thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Deep tissue massage technique demonstration"><span class="bx-media-play">▶</span></div><div class="bx-media-copy"><h3>Deep Tissue Massage</h3><p>Deeper pressure aur targeted muscle work ka demonstration.</p><span class="bx-media-status">VIDEO COMING SOON</span></div></article>
+      <article class="bx-media-card"><div class="bx-media-thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Relaxation massage technique"><span class="bx-media-play">▶</span></div><div class="bx-media-copy"><h3>Other Massage Therapies</h3><p>Head, foot aur body massage techniques ko explore karein.</p><span class="bx-media-status">VIDEOS COMING SOON</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt bx-media-hub" id="customer-reviews">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">BODYEXPERTX · CUSTOMER STORIES</div><h2>Real Customer Reviews</h2><p>Hamare customers ke asli video experiences yahan dekhein.</p></div>
+    <div class="bx-media-row bx-review-row">
+      <article class="bx-media-card bx-review-placeholder"><div class="bx-review-icon">▶</div><div class="bx-media-copy"><h3>Customer Video Reviews</h3><p>Yahan real customer testimonial videos add kiye jayenge, customer ki permission ke saath.</p><span class="bx-media-status">YOUR REAL REVIEWS WILL APPEAR HERE</span></div></article>
+      <article class="bx-media-card bx-review-placeholder"><div class="bx-review-icon">★</div><div class="bx-media-copy"><h3>Share Your Experience</h3><p>Apna experience video mein share karke doosre customers ki madad karein.</p><span class="bx-media-status">CUSTOMER STORIES</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section bx-media-hub" id="happy-customers">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">BODYEXPERTX · REAL MOMENTS</div><h2>Our Happy Customers</h2><p>BodyExpertX customers ke saath yaadgaar moments aur real photos.</p></div>
+    <div class="bx-media-row bx-photo-row">
+      <article class="bx-media-card bx-photo-placeholder"><div class="bx-review-icon">＋</div><div class="bx-media-copy"><h3>Customer Photo Gallery</h3><p>Yahan customers ke saath li gayi asli photos upload hongi, unki permission ke baad.</p><span class="bx-media-status">CUSTOMER PHOTOS COMING SOON</span></div></article>
+    </div>
   </div>
 </section>
 
