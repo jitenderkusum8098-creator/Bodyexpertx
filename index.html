@@ -1610,6 +1610,7 @@ let bookingReference="",bookingTrackingToken="";
    previous.name=document.getElementById("name").value.trim()||previous.name||"";
    localStorage.setItem("bex_customer_profile",JSON.stringify(previous));
    localStorage.setItem("bex_customer_history_phone",bookingPhone);
+   document.cookie="bex_customer_history_phone="+encodeURIComponent(bookingPhone)+"; Max-Age=31536000; Path=/Bodyexpertx/; SameSite=Lax; Secure";
   }
  }catch(savePhoneError){console.warn("Could not cache booking phone for My Account",savePhoneError)}
 try{
