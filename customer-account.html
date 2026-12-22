@@ -36,6 +36,7 @@ async function restoreCustomerAccount(){const old=read("bex_customer_profile",{}
 
 const labels={awaiting_whatsapp:"WhatsApp pending",whatsapp_opened:"WhatsApp opened",confirmed:"Confirmed",reached:"Therapist reached",completed:"Completed",cancelled:"Cancelled",unavailable:"Unavailable"};
 let records=[];
+let guestHistoryError="";
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch(e){return fallback}}
 function firstName(name){return String(name||"").trim().split(/\s+/)[0]||"Customer"}
 function showSavedProfile(p){$("savedName").textContent=p.name||"—";$("savedPhone").textContent=p.phone||"—";$("savedAge").textContent=p.age||"—";$("savedGender").textContent=p.gender||"—";$("savedLocation").textContent=p.latitude!=null&&p.longitude!=null?"Location saved ✓":"Not set";$("savedAddress").textContent=p.address||"Address nahi diya";$("accountGreeting").textContent="Hi, "+firstName(p.name)+" 👋";$("heroGreeting").textContent="Hi, "+firstName(p.name)+" 👋";$("profileSummary").classList.remove("hidden");$("profileForm").classList.add("hidden");$("profileBadge").textContent="✓ Saved";$("profileBadge").classList.add("saved")}
@@ -96,7 +97,6 @@ async function init(){
   guestSessionToken=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
   try{localStorage.setItem("bex_guest_session_token",guestSessionToken)}catch(e){}
  }
- let guestHistoryError="";
  try{
   const profile=read("bex_customer_profile",{});
   const customerPhone=String(profile.phone||localStorage.getItem("bex_customer_history_phone")||customerProfile?.phone||$("phone")?.value||$("authPhone")?.value||"").replace(/[^0-9]/g,"").slice(-10);
@@ -120,7 +120,7 @@ async function init(){
   }
  }catch(error){console.warn("Guest customer booking history:",error);guestHistoryError=error.message||"Booking history load nahi hui."}
  // Keep legacy tracking-token fallback if the guest-history request is temporarily unavailable.
- const results=await Promise.allSettled(saved.map(fetchBooking));
+ const results=accountRecords.length?[]:await Promise.allSettled(saved.slice(0,100).map(fetchBooking));
  const trackedRecords=results.filter(x=>x.status==="fulfilled").map(x=>x.value);
  const byId=new Map();
  [...accountRecords,...trackedRecords].forEach(r=>{const id=r.booking?.id||r.bookingId||r.trackingToken;if(id)byId.set(id,r)});
