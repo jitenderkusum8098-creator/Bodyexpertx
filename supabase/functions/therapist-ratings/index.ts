@@ -273,6 +273,32 @@ Deno.serve(async (req: Request) => {
       const {data,error}=await admin.from("booking_change_policy_settings").upsert({id:true,customer_cancel_cutoff_hours:cancel,customer_reschedule_cutoff_hours:reschedule,allow_cancel_after_therapist_accept:body.allow_cancel_after_therapist_accept===true,allow_reschedule_after_therapist_accept:body.allow_reschedule_after_therapist_accept===true,updated_at:new Date().toISOString(),updated_by:user.id}).select("*").single();
       if(error) throw error; return json({success:true,policy:data});
     }
+    if (action === "customer-booking-history") {
+      const token = String(req.headers.get("Authorization") ?? "").replace(/^Bearer\\s+/i, "");
+      if (!token || !anonKey) return json({ error: "Customer login zaroori hai. Login karke dobara dekhein." }, 401);
+      const authClient = createClient(url, anonKey, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false, autoRefreshToken: false } });
+      const { data: { user }, error: authError } = await authClient.auth.getUser(token);
+      if (authError || !user) return json({ error: "Login session expire ho gaya. Dobara login karein." }, 401);
+      const { data: profile, error: profileError } = await admin.from("customer_profiles").select("phone").eq("user_id", user.id).maybeSingle();
+      if (profileError) throw profileError;
+      if (!profile?.phone) return json({ bookings: [] });
+      const rawPhone = String(profile.phone).replace(/[^0-9]/g, "");
+      const last10 = rawPhone.slice(-10);
+      const phoneValues = [...new Set([String(profile.phone), rawPhone, last10, "91" + last10, "+91" + last10].filter(Boolean))];
+      const { data: bookings, error: bookingsError } = await admin.from("booking_assignments")
+        .select("id,reference_code,service_type,tier,service_name,service_details,appointment_date,appointment_time,status,booking_amount,customer_name,customer_phone,customer_address,therapist_id,preferred_therapist_id,created_at,job_started_at,job_ended_at,therapist_arrived_at,job_accepted_at,payment_method")
+        .in("customer_phone", phoneValues).order("created_at", { ascending: false }).limit(500);
+      if (bookingsError) throw bookingsError;
+      const rows = bookings ?? [];
+      const therapistIds = [...new Set(rows.map((b: any) => b.therapist_id).filter(Boolean))];
+      const { data: therapists, error: therapistsError } = therapistIds.length
+        ? await admin.from("therapists").select("id,display_name,therapist_code,photo_url,experience_years,gender").in("id", therapistIds)
+        : { data: [], error: null };
+      if (therapistsError) throw therapistsError;
+      const therapistMap = new Map((therapists ?? []).map((t: any) => [t.id, t]));
+      const withTherapists = rows.map((b: any) => ({ ...b, therapist: b.therapist_id ? therapistMap.get(b.therapist_id) ?? null : null }));
+      return json({ bookings: await attachBookingAudit(withTherapists) });
+    }
     if (action === "public-customer-booking-status") {
       const trackingToken = String(body.tracking_token ?? "").trim();
       if (!/^[a-f0-9]{64}$/i.test(trackingToken)) return json({ error: "Valid booking tracking link is required." }, 400);
