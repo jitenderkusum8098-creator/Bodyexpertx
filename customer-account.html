@@ -92,17 +92,17 @@ async function init(){
  let guestRecords=[];
  if(/^[a-f0-9]{64}$/i.test(guestToken)){
   try{
-   const response=await fetch(HISTORY_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"guest-customer-booking-history",guest_session_token:guestToken,tracking_tokens:saved.map(x=>x.trackingToken),customer_phone:read("bex_customer_profile",{}).phone||"",customer_name:read("bex_customer_profile",{}).name||""})});
+   const response=await fetch(HISTORY_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"guest-customer-booking-history",guest_session_token:guestToken,tracking_tokens:saved.map(x=>x.trackingToken),customer_phone:(read("bex_customer_profile",{}).phone||read("bex_customer_remote_profile",{}).phone||""),customer_name:(read("bex_customer_profile",{}).name||read("bex_customer_remote_profile",{}).name||"")})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"Guest booking history load nahi hui.");
    guestRecords=(data.bookings||[]).map(b=>({trackingToken:b.tracking_token||"",booking:b,therapist:b.therapist||null,bookingId:b.id,reference:b.reference_code,localService:b.service_name,appointmentDate:b.appointment_date,appointmentTime:b.appointment_time,createdAt:b.created_at}));try{const history=read("bex_customer_bookings",[]);for(const r of guestRecords){if(r.trackingToken&&!history.some(x=>x.trackingToken===r.trackingToken))history.unshift({trackingToken:r.trackingToken,reference:r.reference,createdAt:r.createdAt,service:r.localService,appointmentDate:r.appointmentDate,appointmentTime:r.appointmentTime})}localStorage.setItem("bex_customer_bookings",JSON.stringify(history.slice(0,500)))}catch(e){}
-  }catch(error){console.warn("Guest booking history:",error)}
+  }catch(error){console.warn("Guest booking history:",error);window.bexGuestHistoryError=error.message||"Booking history load nahi hui."}
  }
  const results=await Promise.allSettled(saved.map(fetchBooking));
  const trackedRecords=results.filter(x=>x.status==="fulfilled").map(x=>x.value);
  const byId=new Map();
  [...guestRecords,...trackedRecords].forEach(r=>{const id=r.booking?.id||r.bookingId||r.trackingToken;if(id)byId.set(id,r)});
  records=[...byId.values()].sort((x,y)=>String((y.booking||{}).created_at||y.createdAt||"").localeCompare(String((x.booking||{}).created_at||x.createdAt||"")));
- renderBookings();renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
+ renderBookings();if(window.bexGuestHistoryError&&!records.length){const box=$("bookingList");if(box)box.innerHTML='<div class="empty" style="grid-column:1/-1">Booking history load nahi hui: '+esc(window.bexGuestHistoryError)+'</div>'}renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
 }
 init();
 </script>
