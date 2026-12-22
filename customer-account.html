@@ -138,7 +138,7 @@ async function init(){
    const uniqueTokens=mergedTokens.filter((x,i,arr)=>arr.findIndex(y=>y.trackingToken===x.trackingToken)===i).slice(0,500);
    localStorage.setItem("bex_customer_bookings",JSON.stringify(uniqueTokens));
   }else if(!customerPhone&&!saved.length){
-   guestHistoryError="Is browser mein purani guest identity nahi mili. Booking ke waqt wala browser data restore karna zaroori hai.";
+   guestHistoryError="Purani guest identity is browser mein nahi mili. Apne registered mobile number aur password se Login karein; verified account se aapki purani bookings restore ho jayengi.";
   }
  }catch(error){console.warn("Guest customer booking history:",error);guestHistoryError=error.name==="AbortError"?"Booking history load hone mein samay lag raha hai. Dobara try karein.":(error.message||"Booking history load nahi hui.")}
  const results=accountRecords.length?[]:await Promise.allSettled(saved.slice(0,100).map(fetchBooking));
