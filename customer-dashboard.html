@@ -90,25 +90,9 @@ const API="https://myjstwbpmbrhaiwytpnq.supabase.co/functions/v1/therapist-ratin
 const BEX_CENTER_MAP_LINK="https://maps.app.goo.gl/Mv1UytgnzkpyNfuS7";
 function isCenterVisit(b){const values=[b.visit_type,b.visit_mode,b.service_location,b.booking_type];try{const saved=JSON.parse(localStorage.getItem("bex_customer_profile")||"null");if(saved)values.push(saved.visit)}catch(e){}return values.some(x=>{const v=String(x||"").toLowerCase().replace(/[^a-z]/g,"");return v.includes("center")||v.includes("centre")||v==="centre"||v==="center"})}
 function setupCenterVisitMap(b){
- const card=$("centerVisitMapCard"),frame=$("centerVisitMapFrame"),msg=$("centerVisitMapMessage"),route=$("centerVisitRouteBtn"),maps=$("centerVisitGoogleMapsBtn");
- const show=isCenterVisit(b);card.classList.toggle("hidden",!show);if(!show)return;
- const dest=encodeURIComponent(BEX_CENTER_MAP_LINK);
- maps.href="https://www.google.com/maps/dir/?api=1&destination="+dest+"&travelmode=driving";
- frame.src="https://maps.google.com/maps?q="+dest+"&output=embed";
- route.onclick=()=>{
-  if(!navigator.geolocation){msg.textContent="Is browser mein location support nahi hai. Google Maps Directions button se route kholein.";return}
-  msg.textContent="Aapki current location li ja rahi hai…";route.disabled=true;
-  navigator.geolocation.getCurrentPosition(pos=>{
-   const origin=pos.coords.latitude+","+pos.coords.longitude;
-   frame.src="https://maps.google.com/maps?saddr="+encodeURIComponent(origin)+"&daddr="+dest+"&output=embed";
-   maps.href="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin)+"&destination="+dest+"&travelmode=driving";
-   msg.textContent="Aapki current location se BodyExpertX Center tak route dikhaya ja raha hai.";
-   route.disabled=false;
-  },err=>{
-   msg.textContent=err.code===1?"Location permission nahi mili. Google Maps Directions button dabakar route dekhein.":"Current location nahi mil saki. Google Maps Directions button se route kholein.";
-   route.disabled=false;
-  },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
- };
+ const card=$("centerVisitMapCard");
+ if(!card)return;
+ card.classList.toggle("hidden",!isCenterVisit(b));
 }
 let timerInterval=null;function render(d){let b=d.booking;if(!b)throw Error("Booking details nahi mili.");latestBooking=b;$("loading").classList.add("hidden");$("content").classList.remove("hidden");setupCenterVisitMap(b);put("ref",b.reference_code||"—");put("status",labels[b.status]||b.status||"—");put("service",b.service_name||"—");put("tier",(b.tier||"").toUpperCase()||"—");put("date",fmtDate(b.appointment_date));put("time",b.appointment_time||"Team se confirm hoga");put("amount",b.booking_amount==null?"—":"₹"+Number(b.booking_amount).toLocaleString("en-IN"));put("visit",isCenterVisit(b)?"Center Visit":(b.visit_type||b.visit_mode||b.service_location||b.booking_type||"Home Visit"));
 const activeBooking=!["completed","cancelled"].includes(String(b.status||"").toLowerCase());const startOtpCard=$("startOtpCard");if(b.start_code&&activeBooking){put("startOtpValue",b.start_code);startOtpCard.classList.remove("hidden")}else{startOtpCard.classList.add("hidden")}const otpCard=$("bookingOtpCard");if(b.completion_code&&activeBooking){put("bookingOtpValue",b.completion_code);otpCard.classList.remove("hidden")}else{otpCard.classList.add("hidden")}
