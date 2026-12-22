@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Private Rating Dashboard | BodyExpertX</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css">
@@ -351,4 +351,5 @@ $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText($("linkT
 $("refresh").onclick=async()=>{try{if(role==="admin")await loadAdmin();else if(role==="therapist")await loadTherapist()}catch(e){msg("roleMsg",e.message)}};
 sb.auth.onAuthStateChange((event,s)=>{session=s;if(event==="PASSWORD_RECOVERY"){$("authCard").classList.add("hidden");$("dashboard").classList.add("hidden");$("recoveryCard").classList.remove("hidden");return}if(s)setTimeout(()=>loadDashboard().catch(e=>msg("roleMsg",e.message)),0)});
 loadDashboard().catch(e=>msg("authMsg",e.message));
-</script></body></html>
+</script><script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
+</body></html>
