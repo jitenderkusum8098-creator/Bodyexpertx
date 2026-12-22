@@ -194,8 +194,7 @@ let bexHistoryWatchdog=setTimeout(()=>{if(guestHistoryLoading){guestHistoryLoadi
   active.slice(0,10).forEach(function(b,index){
    var status=String(b.status||"").toLowerCase(),t=b.therapist||null;
    var assigned=!!(b.therapist_id||t);
-   var state=assigned?"✓ Therapist assigned":"⏳ Therapist search / assignment pending";
-   if(status==="awaiting_whatsapp")state="⏳ Booking confirmation pending";
+   var state=assigned?"✓ Therapist assigned":"⏳ Therapist searching...";
    var token=String(b.tracking_token||"");
    var url=token?"./customer-dashboard.html?tracking="+encodeURIComponent(token):"./customer-dashboard.html?booking_id="+encodeURIComponent(b.id||"");
    var card=document.createElement("article");card.className="bex-active-card";
@@ -213,7 +212,7 @@ let bexHistoryWatchdog=setTimeout(()=>{if(guestHistoryLoading){guestHistoryLoadi
     var details=document.createElement("div"),name=document.createElement("strong"),code=document.createElement("small");
     name.textContent=t.display_name||"Therapist assigned";code.textContent=t.therapist_code||"";details.append(name,code);person.append(details);card.append(person);
    }else{
-    var note=document.createElement("p");note.textContent="Hum aapke liye therapist dhoond rahe hain. Is booking ka status alag track hoga.";card.append(note);
+    var note=document.createElement("p");note.textContent="Hum aapke liye therapist dhoond rahe hain. Therapist assign hote hi status aur profile update hogi.";card.append(note);
    }
    var link=document.createElement("a");link.className="bex-active-link";link.href=url;link.textContent="Live Status & OTP dekhein →";card.append(link);
    list.append(card);
