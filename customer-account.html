@@ -81,54 +81,52 @@ function renderBookings(){
 }
 function renderTherapists(){const box=$("therapistList");box.replaceChildren();const map=new Map();records.forEach(r=>{if(r.therapist&&r.booking?.status!=="cancelled"){const t=r.therapist;if(!map.has(t.id))map.set(t.id,{t,booking:r.booking})}});if(!map.size){box.innerHTML='<div class="empty" style="grid-column:1/-1">Abhi kisi saved booking par therapist assignment nahi mila. Assignment ke baad yahan profile aur rebook option dikhega.</div>';return}for(const {t,booking} of map.values()){const c=document.createElement("article");c.className="therapist-card";c.innerHTML='<img class="photo" src="'+esc(t.photo_url||"")+'" alt="Therapist photo" onerror="this.remove()"><h3>'+esc(t.display_name||"Therapist")+'</h3><p>'+esc(t.therapist_code||"")+' · '+esc(t.experience_years||0)+' years experience</p><div class="stars">'+(t.average_rating==null?"No published rating":"★ "+esc(t.average_rating)+" / 5 · "+esc(t.rating_count||0))+'</div><p style="margin-top:7px">Last service: '+esc(booking.service_name||"—")+'</p><button class="btn" data-rebook="'+esc(t.id)+'" data-service="'+esc(booking.service_type||"Massage")+'" data-tier="'+esc(booking.tier||"Prime")+'">Rebook therapist</button>';box.append(c)}box.querySelectorAll("[data-rebook]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("bex_rebook_therapist_id",b.dataset.rebook);localStorage.setItem("bex_rebook_service_type",b.dataset.service);localStorage.setItem("bex_rebook_tier",b.dataset.tier);location.href="./index.html?rebookTherapist="+encodeURIComponent(b.dataset.rebook)+"&rebookService="+encodeURIComponent(b.dataset.service)+"&rebookTier="+encodeURIComponent(b.dataset.tier)+"#booking"}))}
 async function init(){
+ renderBookings();renderTherapists();
  const params=new URLSearchParams(location.search);
  const incomingTokens=[...(params.get("bex_bookings")||"").split(","),params.get("tracking")||""].map(x=>x.trim()).filter(x=>/^[A-Za-z0-9._~-]{20,500}$/.test(x));
  const savedRaw=read("bex_customer_bookings",[]).filter(x=>x&&x.trackingToken);
  const currentToken=read("bex_current_booking_tracking","");
  if(currentToken&&!savedRaw.some(x=>x.trackingToken===currentToken))savedRaw.unshift({trackingToken:currentToken,createdAt:new Date().toISOString()});
- const merged=[...incomingTokens.map(trackingToken=>({trackingToken})),...savedRaw];
- const saved=merged.filter((x,i,arr)=>arr.findIndex(y=>y.trackingToken===x.trackingToken)===i);
- if(incomingTokens.length){try{localStorage.setItem("bex_customer_bookings",JSON.stringify(saved.slice(0,100)))}catch(e){}}
+ const saved=[...incomingTokens.map(trackingToken=>({trackingToken})),...savedRaw].filter((x,i,arr)=>arr.findIndex(y=>y.trackingToken===x.trackingToken)===i);
+ if(incomingTokens.length){try{localStorage.setItem("bex_customer_bookings",JSON.stringify(saved.slice(0,500)))}catch(e){}}
  let accountRecords=[];
- // Guest My Account: same-device guest session + saved tracking tokens. No customer login required.
- // Guest session token is stored as a raw string by massage.html; do not JSON.parse it.
- let guestSessionToken=String(localStorage.getItem("bex_guest_session_token")||"").trim();
+ // Guest identity is shared by cookie + localStorage so My Account works without login.
+ const cookieMatch=document.cookie.match(/(?:^|; )bex_guest_session_token=([a-f0-9]{64})/i);
+ let guestSessionToken=(cookieMatch&&cookieMatch[1])||String(localStorage.getItem("bex_guest_session_token")||"").trim();
  if(!/^[a-f0-9]{64}$/i.test(guestSessionToken)){
   const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);
   guestSessionToken=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
-  try{localStorage.setItem("bex_guest_session_token",guestSessionToken)}catch(e){}
  }
+ try{localStorage.setItem("bex_guest_session_token",guestSessionToken)}catch(e){}
+ try{document.cookie="bex_guest_session_token="+guestSessionToken+"; Max-Age=31536000; Path=/Bodyexpertx/; SameSite=Lax; Secure"}catch(e){}
  try{
   const profile=read("bex_customer_profile",{});
-  const remoteProfile=read("bex_customer_remote_profile",{});const customerPhone=String(profile.phone||localStorage.getItem("bex_customer_history_phone")||remoteProfile.phone||customerProfile?.phone||$("phone")?.value||$("authPhone")?.value||"").replace(/[^0-9]/g,"").slice(-10);
-  guestHistoryPhoneMissing=false;
+  const remoteProfile=read("bex_customer_remote_profile",{});
+  const phoneCandidates=[profile.phone,localStorage.getItem("bex_customer_history_phone"),remoteProfile.phone,customerProfile?.phone,$("phone")?.value,$("authPhone")?.value];
+  const customerPhone=String(phoneCandidates.find(x=>String(x||"").replace(/[^0-9]/g,"").length>=10)||"").replace(/[^0-9]/g,"").slice(-10);
   if(customerPhone){try{localStorage.setItem("bex_customer_history_phone",customerPhone)}catch(e){}}
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
   let response;
-  if(customerSession?.access_token){
-   response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+customerSession.access_token},body:JSON.stringify({action:"customer-booking-history"})});
-   if(!response.ok&&customerPhone){
-    response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"guest-customer-booking-history",guest_session_token:guestSessionToken,tracking_tokens:saved.map(x=>x.trackingToken).filter(Boolean),customer_phone:customerPhone})});
-   }
-  }else{
-   response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"guest-customer-booking-history",guest_session_token:guestSessionToken,tracking_tokens:saved.map(x=>x.trackingToken).filter(Boolean),customer_phone:customerPhone})});
-  }
+  try{
+   response=await fetch(API,{method:"POST",cache:"no-store",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"guest-customer-booking-history",guest_session_token:guestSessionToken,tracking_tokens:saved.map(x=>x.trackingToken).filter(Boolean),customer_phone:customerPhone})});
+  }finally{clearTimeout(timeout)}
   const data=await response.json();if(!response.ok)throw new Error(data.error||"Booking history load nahi hui.");
   accountRecords=(data.bookings||[]).map(b=>({trackingToken:b.tracking_token||"",booking:b,therapist:b.therapist||null,bookingId:b.id,reference:b.reference_code,localService:b.service_name,appointmentDate:b.appointment_date,appointmentTime:b.appointment_time,createdAt:b.created_at}));
-  // Persist the returned tracking tokens so each card can open its own public detail page.
   if(accountRecords.length){
    const mergedTokens=[...accountRecords.map(r=>({trackingToken:r.trackingToken,reference:r.reference,createdAt:r.createdAt,service:r.localService,serviceType:r.booking?.service_type,tier:r.booking?.tier,appointmentDate:r.appointmentDate,appointmentTime:r.appointmentTime})),...saved].filter(x=>x.trackingToken);
    const uniqueTokens=mergedTokens.filter((x,i,arr)=>arr.findIndex(y=>y.trackingToken===x.trackingToken)===i).slice(0,500);
    localStorage.setItem("bex_customer_bookings",JSON.stringify(uniqueTokens));
+  }else if(!customerPhone&&!saved.length){
+   guestHistoryError="Is browser mein purani guest identity nahi mili. Booking ke waqt wala browser data restore karna zaroori hai.";
   }
- }catch(error){console.warn("Guest customer booking history:",error);guestHistoryError=error.message||"Booking history load nahi hui."}
- // Keep legacy tracking-token fallback if the guest-history request is temporarily unavailable.
+ }catch(error){console.warn("Guest customer booking history:",error);guestHistoryError=error.name==="AbortError"?"Booking history load hone mein samay lag raha hai. Dobara try karein.":(error.message||"Booking history load nahi hui.")}
  const results=accountRecords.length?[]:await Promise.allSettled(saved.slice(0,100).map(fetchBooking));
  const trackedRecords=results.filter(x=>x.status==="fulfilled").map(x=>x.value);
  const byId=new Map();
  [...accountRecords,...trackedRecords].forEach(r=>{const id=r.booking?.id||r.bookingId||r.trackingToken;if(id)byId.set(id,r)});
  records=[...byId.values()].sort((x,y)=>String((y.booking||{}).created_at||y.createdAt||"").localeCompare(String((x.booking||{}).created_at||x.createdAt||"")));
- renderBookings();
- renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
+ renderBookings();renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
 }
 (async()=>{try{await restoreCustomerAccount()}catch(e){console.warn('Customer account restore:',e)}await init()})();
 </script>
