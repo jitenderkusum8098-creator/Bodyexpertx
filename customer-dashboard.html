@@ -44,5 +44,6 @@ $("messageTherapistBtn").addEventListener("click",async()=>{$("chatModal").class
 $("closeChat").addEventListener("click",()=>$("chatModal").classList.add("hidden"));
 $("sendChatMessage").addEventListener("click",async()=>{const message=$("chatMessage").value.trim();if(!message)return;$("sendChatMessage").disabled=true;try{const r=await fetch("https://myjstwbpmbrhaiwytpnq.supabase.co/functions/v1/booking-messages",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"customer-send",tracking_token:token,message})});const d=await r.json();if(!r.ok)throw Error(d.error||"Message send nahi hua.");$("chatMessage").value="";await refreshChat();$("chatError").textContent="Message sent."}catch(e){$("chatError").textContent=e.message}finally{$("sendChatMessage").disabled=false}});
 load();setInterval(()=>{if(!document.hidden)load();if(!$("chatModal").classList.contains("hidden"))refreshChat().catch(()=>{})},10000);
-</script><script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
+</script>
+<script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
 </body></html>
