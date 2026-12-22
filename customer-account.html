@@ -64,7 +64,7 @@ function renderBookings(){
  const upcoming=sorted.filter(isUpcoming),history=sorted.filter(r=>!isUpcoming(r));
  const counts={all:sorted.length,upcoming:upcoming.length,history:history.length};
  document.querySelectorAll("[data-count]").forEach(el=>{const k=el.dataset.count;if(k in counts)el.textContent=guestHistoryLoading?"…":counts[k]});
- const filters=$("bookingFilters");if(filters&&!filters.dataset.bound){filters.dataset.bound="1";filters.addEventListener("click",e=>{const b=e.target.closest("[data-booking-filter]");if(b)setBookingFilter(b.dataset.bookingFilter)})}
+ const filters=$("bookingFilters");if(filters&&!filters.dataset.bound){filters.dataset.bound="1";filters.addEventListener("click",e=>{const b=e.target.closest("[data-booking-filter]");if(b){e.preventDefault();setBookingFilter(b.dataset.bookingFilter)}})}
  const shown=bookingFilter==="upcoming"?upcoming:bookingFilter==="history"?history:sorted;
  if(!shown.length){if(guestHistoryLoading){box.innerHTML='<div class="empty" style="grid-column:1/-1">Aapki saari bookings load ho rahi hain…</div>';return}const detail=guestHistoryError?'<br><small style="display:block;margin-top:10px;color:#e9bd64">History load error: '+esc(guestHistoryError)+'</small><button type="button" class="btn secondary" style="margin-top:12px" onclick="location.href=location.pathname+'?v=20261222-account-recovery-4&retry='+Date.now()">Dobara try karein</button>':'';box.innerHTML='<div class="empty" style="grid-column:1/-1">'+(sorted.length?"Is category mein abhi koi booking nahi hai.":'Abhi aapki booking history nahi mili.'+detail+'<br><br><a href="./index.html#booking">Pehli booking karein</a>')+'</div>';return}
  shown.forEach(r=>{
@@ -181,7 +181,15 @@ let bexHistoryWatchdog=setTimeout(()=>{if(guestHistoryLoading){guestHistoryLoadi
  function render(rows){
   var box=document.getElementById("bookingList");if(!box)return;
   var sorted=rows.slice().sort(function(a,b){return String(b.created_at||"").localeCompare(String(a.created_at||""))});
-  setCounts(sorted);box.innerHTML="";
+  setCounts(sorted);
+  // The legacy guest-history renderer must respect the same selected tab as the main renderer.
+  var activeFilter=document.querySelector("[data-booking-filter].active");
+  var selectedFilter=activeFilter?activeFilter.dataset.bookingFilter:"all";
+  var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
+  var isClosed=function(b){return ["completed","cancelled","unavailable"].includes(String(b.status||"").toLowerCase())};
+  if(selectedFilter==="upcoming")sorted=sorted.filter(function(b){return !isClosed(b)&&String(b.appointment_date||"")>=today});
+  else if(selectedFilter==="history")sorted=sorted.filter(function(b){return isClosed(b)||String(b.appointment_date||"")<today});
+  box.innerHTML="";
   if(!sorted.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">Abhi aapki booking history nahi mili.</div>';return}
   sorted.forEach(function(b){
    var visit=String(b.visit_type||"").toLowerCase().indexOf("center")>=0||String(b.visit_type||"").toLowerCase().indexOf("centre")>=0?"Center Visit":"Home Visit";
