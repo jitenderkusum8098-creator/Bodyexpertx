@@ -1137,6 +1137,56 @@ article.service .bx-massage-photo img {
 .bx-audience-modal-actions button{padding:13px;border:1px solid #d9aa35;border-radius:12px;background:#17130b;color:#f2c75b;font-weight:850;cursor:pointer}
 .bx-audience-modal-actions button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
+<style id="bex-gold-service-card-polish">
+/* Refined Massage + Salon cards: brighter gold edge, category icons and tactile motion */
+.bx-clean-service-card{
+  border:1.5px solid #b58b32!important;
+  background:linear-gradient(155deg,#211b10 0%,#151414 55%,#0d0d0e 100%)!important;
+  box-shadow:0 8px 24px #0008, inset 0 0 0 1px #f2c75b12!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+.bx-clean-service-card .category-card-media img{
+  filter:brightness(.96) saturate(1.04) contrast(1.02)!important;
+  transition:transform .45s ease,filter .35s ease!important;
+}
+.bx-clean-service-card .category-card-icon{
+  right:12px!important;bottom:10px!important;
+  width:42px!important;height:42px!important;
+  border:1.5px solid #f2c75b!important;border-radius:13px!important;
+  background:linear-gradient(145deg,#332710f5,#11100df5)!important;
+  color:#f6d477!important;
+  box-shadow:0 5px 16px #0009,0 0 14px #d9aa3520!important;
+}
+.bx-clean-service-card .category-card-icon svg{width:24px!important;height:24px!important}
+.bx-clean-service-card h2{
+  color:#f2c75b!important;
+  text-shadow:0 2px 12px #d9aa351c;
+  letter-spacing:.015em!important;
+}
+.bx-clean-service-card .category-select{
+  border-color:#c99d3d!important;
+  background:linear-gradient(135deg,#211a0d,#15120c)!important;
+  box-shadow:inset 0 0 0 1px #f2c75b12;
+}
+.bx-clean-service-card:active{
+  transform:scale(.985)!important;
+  border-color:#ffe08a!important;
+  box-shadow:0 0 0 2px #f2c75b30,0 8px 24px #0009!important;
+}
+@media(hover:hover){
+  .bx-clean-service-card:hover{
+    transform:translateY(-3px)!important;
+    border-color:#f5d16e!important;
+    box-shadow:0 0 0 1px #f2c75b55,0 14px 30px #000a,0 0 22px #d9aa3518!important;
+  }
+  .bx-clean-service-card:hover .category-card-media img{
+    transform:scale(1.045)!important;filter:brightness(1.04) saturate(1.08)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .bx-clean-service-card,.bx-clean-service-card .category-card-media img{transition:none!important}
+}
+</style>
 <style id="bex-clean-service-cards">
 .bx-clean-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
 .bx-clean-service-card{padding:0 0 18px!important;min-height:0!important;border-radius:20px!important}
@@ -1246,10 +1296,10 @@ article.service .bx-massage-photo img {
 </div>
 <div class="category-grid bx-clean-service-grid">
 <a class="category-card bx-clean-service-card" href="./massage-choice-v2.html?v=20261012-gold-card-layout-2" aria-label="Book Massage">
-<div class="category-card-media"><img loading="lazy" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Massage service"></div>
+<div class="category-card-media"><img loading="lazy" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" alt="Professional massage therapy"><span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11.5c1.2-1.2 2.4-1.8 3.7-1.8 1.1 0 1.8.6 2.3 1.4l1.2 2.1c.5.9 1.2 1.3 2.1 1.3h1.2"/><path d="M4 14.5c1.6-2.1 3.4-3.2 5.2-3.2 1.2 0 2.2.6 2.8 1.7l1.1 1.8c.5.8 1.1 1.2 2 1.2H19"/><path d="M8 7.5c.7-1.2 1.8-2 3.2-2.3M16.5 5.5l1 1M5 19h14"/></svg></span></div>
 <h2>Massage</h2><div class="category-select-row"><span class="category-select">Book Now <span aria-hidden="true">↗</span></span></div></a>
 <a class="category-card bx-clean-service-card" href="./salon-choice.html?v=20261102-salon-gender-choice" aria-label="Book Salon">
-<div class="category-card-media"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Salon service"></div>
+<div class="category-card-media"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" alt="Professional salon haircut and styling"><span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="m8.2 7.2 11 10.1M8.2 16.8 19 6.5M14 11l-2 2"/></svg></span></div>
 <h2>Salon</h2><div class="category-select-row"><span class="category-select">Book Now <span aria-hidden="true">↗</span></span></div></a>
 </div>
 </div></section>
