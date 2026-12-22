@@ -91,6 +91,25 @@ async function init(){
  const saved=[...incomingTokens.map(trackingToken=>({trackingToken})),...savedRaw].filter((x,i,arr)=>arr.findIndex(y=>y.trackingToken===x.trackingToken)===i);
  if(incomingTokens.length){try{localStorage.setItem("bex_customer_bookings",JSON.stringify(saved.slice(0,500)))}catch(e){}}
  let accountRecords=[];
+ // Prefer the verified customer account session when available. This safely restores history
+ // even if the browser's guest cookie/local storage was cleared.
+ if(customerSession?.access_token){
+  try{
+   const authController=new AbortController();
+   const authTimeout=setTimeout(()=>authController.abort(),15000);
+   let authResponse;
+   try{
+    authResponse=await fetch(API,{method:"POST",cache:"no-store",signal:authController.signal,headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+customerSession.access_token},body:JSON.stringify({action:"customer-booking-history"})});
+   }finally{clearTimeout(authTimeout)}
+   const authData=await authResponse.json();
+   if(!authResponse.ok)throw new Error(authData.error||"Customer booking history load nahi hui.");
+   accountRecords=(authData.bookings||[]).map(b=>({trackingToken:b.tracking_token||"",booking:b,therapist:b.therapist||null,bookingId:b.id,reference:b.reference_code,localService:b.service_name,appointmentDate:b.appointment_date,appointmentTime:b.appointment_time,createdAt:b.created_at}));
+   records=accountRecords;
+   guestHistoryLoading=false;guestHistoryError="";
+   renderBookings();renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
+   return;
+  }catch(authError){console.warn("Authenticated customer booking history:",authError)}
+ }
  // Guest identity is shared by cookie + localStorage so My Account works without login.
  const cookieMatch=document.cookie.match(/(?:^|; )bex_guest_session_token=([a-f0-9]{64})/i);
  let guestSessionToken=(cookieMatch&&cookieMatch[1])||String(localStorage.getItem("bex_guest_session_token")||"").trim();
