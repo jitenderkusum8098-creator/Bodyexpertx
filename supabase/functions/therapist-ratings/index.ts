@@ -182,6 +182,9 @@ Deno.serve(async (req: Request) => {
         if (!referralPartner || referralPartner.status !== "active") return json({ error: "यह BEX Partner Referral Link अमान्य या निष्क्रिय है। सही Partner Link खोलकर फिर कोशिश करें।" }, 400);
         referralPartnerId = referralPartner.id;
       }
+      const guestSessionToken = String(body.guest_session_token ?? "").trim();
+      if (guestSessionToken && !/^[a-f0-9]{64}$/i.test(guestSessionToken)) return json({ error: "Guest session invalid hai." }, 400);
+      const customer_guest_session_hash = guestSessionToken ? await hashToken(guestSessionToken) : null;
       const reference_code = "BEX-BOOK-" + Date.now().toString(36).toUpperCase() + "-" + randomToken().slice(0, 4).toUpperCase();
       const { data, error } = await admin.from("booking_assignments").insert({
         reference_code, zone_id: null, therapist_id: null, service_type, tier, service_name,
@@ -288,6 +291,24 @@ Deno.serve(async (req: Request) => {
       const { data: bookings, error: bookingsError } = await admin.from("booking_assignments")
         .select("id,reference_code,service_type,tier,service_name,service_details,appointment_date,appointment_time,status,booking_amount,customer_name,customer_phone,customer_address,therapist_id,preferred_therapist_id,created_at,job_started_at,job_ended_at,therapist_arrived_at,job_accepted_at,payment_method")
         .in("customer_phone", phoneValues).order("created_at", { ascending: false }).limit(500);
+      if (bookingsError) throw bookingsError;
+      const rows = bookings ?? [];
+      const therapistIds = [...new Set(rows.map((b: any) => b.therapist_id).filter(Boolean))];
+      const { data: therapists, error: therapistsError } = therapistIds.length
+        ? await admin.from("therapists").select("id,display_name,therapist_code,photo_url,experience_years,gender").in("id", therapistIds)
+        : { data: [], error: null };
+      if (therapistsError) throw therapistsError;
+      const therapistMap = new Map((therapists ?? []).map((t: any) => [t.id, t]));
+      const withTherapists = rows.map((b: any) => ({ ...b, therapist: b.therapist_id ? therapistMap.get(b.therapist_id) ?? null : null }));
+      return json({ bookings: await attachBookingAudit(withTherapists) });
+    }
+    if (action === "guest-customer-booking-history") {
+      const guestSessionToken = String(body.guest_session_token ?? "").trim();
+      if (!/^[a-f0-9]{64}$/i.test(guestSessionToken)) return json({ error: "Guest session nahi mila. Is device par booking karein." }, 400);
+      const sessionHash = await hashToken(guestSessionToken);
+      const { data: bookings, error: bookingsError } = await admin.from("booking_assignments")
+        .select("id,reference_code,service_type,tier,service_name,service_details,appointment_date,appointment_time,status,booking_amount,customer_name,customer_phone,customer_address,therapist_id,preferred_therapist_id,created_at,job_started_at,job_ended_at,therapist_arrived_at,job_accepted_at,payment_method,visit_type")
+        .eq("customer_guest_session_hash", sessionHash).order("created_at", { ascending: false }).limit(500);
       if (bookingsError) throw bookingsError;
       const rows = bookings ?? [];
       const therapistIds = [...new Set(rows.map((b: any) => b.therapist_id).filter(Boolean))];
