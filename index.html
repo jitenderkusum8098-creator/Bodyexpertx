@@ -1408,6 +1408,7 @@ function renderCart(){
   document.getElementById("couponStatus").style.color="var(--gold2)";
  }
 }
+function bexGetGuestSessionToken(){let token=localStorage.getItem("bex_guest_session_token");if(!/^[a-f0-9]{64}$/i.test(token||"")){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);token=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem("bex_guest_session_token",token)}return token}
 function getSavedCustomerProfile(){try{return JSON.parse(localStorage.getItem("bex_customer_profile")||"{}")}catch(e){return {}}}
 function getSavedCustomerCoordinates(){const p=getSavedCustomerProfile();const current=(document.getElementById("address")?.value||"").trim();return current&&current===(p.address||"").trim()?p:{}}
 function toggleAddress(){const on=document.getElementById("visit").value==="Home service";document.getElementById("addressField").hidden=!on;document.getElementById("address").required=on}
