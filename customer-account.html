@@ -124,7 +124,7 @@ async function init(){
  renderBookings();
  renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
 }
-init();
+(async()=>{try{await restoreCustomerAccount()}catch(e){console.warn('Customer account restore:',e)}await init()})();
 </script>
 <style id="bex-account-layout-update">
 .account-greeting{font-size:clamp(17px,4vw,23px)!important;white-space:normal}
