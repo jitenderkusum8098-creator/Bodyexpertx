@@ -187,7 +187,7 @@ Deno.serve(async (req: Request) => {
       const customer_guest_session_hash = guestSessionToken ? await hashToken(guestSessionToken) : null;
       const reference_code = "BEX-BOOK-" + Date.now().toString(36).toUpperCase() + "-" + randomToken().slice(0, 4).toUpperCase();
       const { data, error } = await admin.from("booking_assignments").insert({
-        reference_code, zone_id: null, therapist_id: null, service_type, tier, service_name,
+        reference_code, zone_id: null, therapist_id: null, service_type, tier, service_name, customer_guest_session_hash,
         appointment_date, appointment_time, status: "awaiting_whatsapp", booking_amount,
         customer_name, customer_phone, customer_age, recipient_gender, visit_type, customer_address,
         customer_latitude, customer_longitude, customer_landmark, customer_gps_accuracy_meters,
