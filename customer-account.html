@@ -52,7 +52,7 @@ $("profileForm").addEventListener("submit",e=>{e.preventDefault();saveProfile()}
 const p=read("bex_customer_profile",{});$("name").value=p.name||"";$("phone").value=p.phone||"";$("address").value=p.address||"";if(p.name)showSavedProfile(p);
 $("editProfile").addEventListener("click",editProfile);
 $("cancelEdit").addEventListener("click",()=>{const current=read("bex_customer_profile",{});if(current.name)showSavedProfile(current);else{$("profileForm").classList.remove("hidden");$("cancelEdit").classList.add("hidden");$("profileStatus").textContent="Apni details bharein aur save karein."}});
-async function fetchBooking(item){const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"public-customer-booking-status",tracking_token:item.trackingToken})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Booking unavailable");return {...item,...data,booking:{...data.booking,created_at:(data.booking&&data.booking.created_at)||item.createdAt},localService:item.service||""}}
+async async function fetchBooking(item){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),9000);try{const response=await fetch(API,{method:"POST",cache:"no-store",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"public-customer-booking-status",tracking_token:item.trackingToken})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Booking unavailable");return {...item,...data,booking:{...data.booking,created_at:(data.booking&&data.booking.created_at)||item.createdAt},localService:item.service||""}}finally{clearTimeout(timeout)}}
 let bookingFilter="all";
 function setBookingFilter(filter){bookingFilter=filter;document.querySelectorAll("[data-booking-filter]").forEach(b=>b.classList.toggle("active",b.dataset.bookingFilter===filter));renderBookings()}
 function renderBookings(){
@@ -99,7 +99,7 @@ async function init(){
    const authTimeout=setTimeout(()=>authController.abort(),15000);
    let authResponse;
    try{
-    authResponse=await fetch(API,{method:"POST",cache:"no-store",signal:authController.signal,headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+customerSession.access_token},body:JSON.stringify({action:"customer-booking-history"})});
+    authResponse=await fetch(HISTORY_API,{method:"POST",cache:"no-store",signal:authController.signal,headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+customerSession.access_token},body:JSON.stringify({action:"history"})});
    }finally{clearTimeout(authTimeout)}
    const authData=await authResponse.json();
    if(!authResponse.ok)throw new Error(authData.error||"Customer booking history load nahi hui.");
@@ -148,7 +148,7 @@ async function init(){
  records=[...byId.values()].sort((x,y)=>String((y.booking||{}).created_at||y.createdAt||"").localeCompare(String((x.booking||{}).created_at||x.createdAt||"")));
  guestHistoryLoading=false;renderBookings();renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
 }
-(async()=>{try{await Promise.race([restoreCustomerAccount(),new Promise(resolve=>setTimeout(resolve,5500))])}catch(e){console.warn("Customer account restore:",e)}try{await init()}catch(e){console.error("Customer booking history failed:",e);guestHistoryError=e?.message||"Booking history load nahi hui.";guestHistoryLoading=false;renderBookings();renderTherapists()}finally{if(guestHistoryLoading){guestHistoryLoading=false;guestHistoryError=guestHistoryError||"History load hone mein samay lag raha hai. Dobara try karein.";renderBookings();renderTherapists()}}})();
+let bexHistoryWatchdog=setTimeout(()=>{if(guestHistoryLoading){guestHistoryLoading=false;guestHistoryError="History load hone mein dikkat aa rahi hai. Dobara try karein.";renderBookings();renderTherapists()}},20000);(async()=>{try{await Promise.race([restoreCustomerAccount(),new Promise(resolve=>setTimeout(resolve,5500))])}catch(e){console.warn("Customer account restore:",e)}try{await init()}catch(e){console.error("Customer booking history failed:",e);guestHistoryError=e?.message||"Booking history load nahi hui."}finally{clearTimeout(bexHistoryWatchdog);if(guestHistoryLoading){guestHistoryLoading=false;guestHistoryError=guestHistoryError||"History load nahi hui. Dobara try karein.";renderBookings();renderTherapists()}}})();
 </script>
 <style id="bex-account-layout-update">
 .account-greeting{font-size:clamp(17px,4vw,23px)!important;white-space:normal}
