@@ -222,10 +222,10 @@ init();
    const todays=records.filter(isToday);
    if(!todays.length){list.innerHTML='<div class="empty" style="grid-column:1/-1">Abhi aaj ki koi booking nahi hai.</div>';return}
    // Reuse the existing booking-card renderer, including live status and cancel/reschedule actions.
-   const saved=records;records=todays;
+   const saved=records,savedFilter=bookingFilter;records=todays;bookingFilter="all";
    if(typeof renderBookings==='function')renderBookings();
    const source=$('bookingList');list.replaceChildren(...Array.from(source.children).map(n=>n.cloneNode(true)));
-   records=saved;renderBookings();
+   records=saved;bookingFilter=savedFilter;renderBookings();
  }
  // init() refreshes this panel after fresh booking data arrives. Avoid observing bookingList mutations because renderToday() re-renders those cards.
  window.bexRefreshToday=renderToday;
