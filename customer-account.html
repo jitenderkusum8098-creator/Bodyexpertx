@@ -78,6 +78,35 @@ function renderBookings(){
  });
 }
 function renderTherapists(){const box=$("therapistList");box.replaceChildren();const map=new Map();records.forEach(r=>{if(r.therapist&&r.booking?.status!=="cancelled"){const t=r.therapist;if(!map.has(t.id))map.set(t.id,{t,booking:r.booking})}});if(!map.size){box.innerHTML='<div class="empty" style="grid-column:1/-1">Abhi kisi saved booking par therapist assignment nahi mila. Assignment ke baad yahan profile aur rebook option dikhega.</div>';return}for(const {t,booking} of map.values()){const c=document.createElement("article");c.className="therapist-card";c.innerHTML='<img class="photo" src="'+esc(t.photo_url||"")+'" alt="Therapist photo" onerror="this.remove()"><h3>'+esc(t.display_name||"Therapist")+'</h3><p>'+esc(t.therapist_code||"")+' · '+esc(t.experience_years||0)+' years experience</p><div class="stars">'+(t.average_rating==null?"No published rating":"★ "+esc(t.average_rating)+" / 5 · "+esc(t.rating_count||0))+'</div><p style="margin-top:7px">Last service: '+esc(booking.service_name||"—")+'</p><button class="btn" data-rebook="'+esc(t.id)+'" data-service="'+esc(booking.service_type||"Massage")+'" data-tier="'+esc(booking.tier||"Prime")+'">Rebook therapist</button>';box.append(c)}box.querySelectorAll("[data-rebook]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("bex_rebook_therapist_id",b.dataset.rebook);localStorage.setItem("bex_rebook_service_type",b.dataset.service);localStorage.setItem("bex_rebook_tier",b.dataset.tier);location.href="./index.html?rebookTherapist="+encodeURIComponent(b.dataset.rebook)+"&rebookService="+encodeURIComponent(b.dataset.service)+"&rebookTier="+encodeURIComponent(b.dataset.tier)+"#booking"}))}
+async function loadGuestBookingsByPhone(phone,guestSessionToken){
+ const box=$("bookingList"),button=$("bexPhoneLookupBtn"),input=$("bexPhoneLookupInput"),status=$("bexPhoneLookupStatus");
+ const clean=String(phone||"").replace(/[^0-9]/g,"");
+ if(clean.length<10){if(status)status.textContent="Sahi 10 digit mobile number daalein.";return}
+ if(button){button.disabled=true;button.textContent="Bookings dhoondh rahe hain…"}
+ if(status)status.textContent="Aapki purani aur nayi bookings search ho rahi hain…";
+ try{
+  const saved=read("bex_customer_bookings",[]).filter(x=>x&&x.trackingToken);
+  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"guest-customer-booking-history",guest_session_token:guestSessionToken,tracking_tokens:saved.map(x=>x.trackingToken),customer_phone:clean})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Booking history load nahi hui.");
+  const found=(data.bookings||[]).map(b=>({trackingToken:b.tracking_token||"",booking:b,therapist:b.therapist||null,bookingId:b.id,reference:b.reference_code,localService:b.service_name,appointmentDate:b.appointment_date,appointmentTime:b.appointment_time,createdAt:b.created_at}));
+  if(!found.length){if(status)status.textContent="Is mobile number par koi booking nahi mili. Booking mein diya hua number check karke dobara try karein.";return}
+  const profile=read("bex_customer_profile",{});
+  profile.phone=clean;localStorage.setItem("bex_customer_profile",JSON.stringify(profile));
+  const tokenRows=[...found.map(r=>({trackingToken:r.trackingToken,reference:r.reference,createdAt:r.createdAt,service:r.localService,serviceType:r.booking?.service_type,tier:r.booking?.tier,appointmentDate:r.appointmentDate,appointmentTime:r.appointmentTime})),...saved].filter(x=>x.trackingToken);
+  localStorage.setItem("bex_customer_bookings",JSON.stringify(tokenRows.filter((x,i,a)=>a.findIndex(y=>y.trackingToken===x.trackingToken)===i).slice(0,500)));
+  const merged=new Map();[...records,...found].forEach(r=>{const id=r.booking?.id||r.bookingId||r.trackingToken;if(id)merged.set(id,r)});
+  records=[...merged.values()].sort((x,y)=>String((y.booking||{}).created_at||y.createdAt||"").localeCompare(String((x.booking||{}).created_at||x.createdAt||"")));
+  renderBookings();renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
+ }catch(error){if(status)status.textContent=error.message||"Booking history load nahi hui. Dobara try karein."}
+ finally{if(button){button.disabled=false;button.textContent="Meri Bookings Dekhein"}}
+}
+function showGuestPhoneLookup(guestSessionToken,defaultPhone=""){
+ const box=$("bookingList");if(!box)return;
+ box.innerHTML='<div class="empty bex-phone-lookup" style="grid-column:1/-1;text-align:center"><strong style="display:block;color:var(--gold);margin-bottom:8px">Aapki bookings dhoondhein</strong><span>Booking karte waqt diya hua mobile number daalein. Login ya OTP ki zaroorat nahi hai.</span><div style="display:flex;gap:8px;max-width:440px;margin:16px auto 0;flex-wrap:wrap"><input id="bexPhoneLookupInput" type="tel" inputmode="numeric" maxlength="16" placeholder="Booking wala mobile number" value="'+esc(defaultPhone)+'" style="flex:1;min-width:170px;padding:12px;border:1px solid #6b5420;border-radius:10px;background:#111;color:#fff"><button id="bexPhoneLookupBtn" type="button" class="btn" style="flex:1;min-width:150px">Meri Bookings Dekhein</button></div><p id="bexPhoneLookupStatus" class="hint" role="status" style="margin-top:10px"></p></div>';
+ const input=$("bexPhoneLookupInput"),button=$("bexPhoneLookupBtn");
+ const run=()=>loadGuestBookingsByPhone(input.value,guestSessionToken);
+ button.addEventListener("click",run);input.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
+}
 async function init(){
  const params=new URLSearchParams(location.search);
  const incomingTokens=[...(params.get("bex_bookings")||"").split(","),params.get("tracking")||""].map(x=>x.trim()).filter(x=>/^[A-Za-z0-9._~-]{20,500}$/.test(x));
@@ -119,7 +148,14 @@ async function init(){
  const byId=new Map();
  [...accountRecords,...trackedRecords].forEach(r=>{const id=r.booking?.id||r.bookingId||r.trackingToken;if(id)byId.set(id,r)});
  records=[...byId.values()].sort((x,y)=>String((y.booking||{}).created_at||y.createdAt||"").localeCompare(String((x.booking||{}).created_at||x.createdAt||"")));
- renderBookings();if(guestHistoryError&&!records.length){const box=$("bookingList");if(box)box.innerHTML='<div class="empty" style="grid-column:1/-1">Booking history load nahi hui: '+esc(guestHistoryError)+'</div>'}renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
+ renderBookings();
+ if(!records.length){
+  const savedProfile=read("bex_customer_profile",{});
+  const lookupPhone=savedProfile.phone||$("phone")?.value||$("authPhone")?.value||customerProfile?.phone||"";
+  showGuestPhoneLookup(guestSessionToken,lookupPhone);
+  if(guestHistoryError&&$("bexPhoneLookupStatus"))$("bexPhoneLookupStatus").textContent=guestHistoryError;
+ }
+ renderTherapists();if(window.bexRefreshToday)window.bexRefreshToday();
 }
 init();
 </script>
