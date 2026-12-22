@@ -1117,7 +1117,21 @@ article.service .bx-massage-photo img {
 .bx-audience-modal-actions button{padding:13px;border:1px solid #d9aa35;border-radius:12px;background:#17130b;color:#f2c75b;font-weight:850;cursor:pointer}
 .bx-audience-modal-actions button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
-</head>
+<style id="bex-clean-service-cards">
+.bx-clean-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.bx-clean-service-card{padding:0 0 18px!important;min-height:0!important;border-radius:20px!important}
+.bx-clean-service-card .category-card-media{height:clamp(125px,22vw,220px)!important}
+.bx-clean-service-card h2{margin:17px 18px 12px!important;font-size:clamp(24px,3vw,34px)!important;line-height:1.1!important}
+.bx-clean-service-card .category-select-row{margin:0 18px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important}
+.bx-clean-service-card .category-select{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:100%!important;padding:12px 16px!important;border:1px solid #d9aa35!important;border-radius:999px!important;color:#f2c75b!important;font-size:16px!important;font-weight:850!important}
+@media(max-width:560px){
+ .bx-clean-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .bx-clean-service-card{padding-bottom:13px!important;border-radius:16px!important}
+ .bx-clean-service-card .category-card-media{height:clamp(105px,29vw,145px)!important}
+ .bx-clean-service-card h2{margin:13px 12px 10px!important;font-size:22px!important}
+ .bx-clean-service-card .category-select-row{margin:0 12px!important}
+ .bx-clean-service-card .category-select{padding:10px 8px!important;font-size:14px!important}
+}</style>\n</head>
 <body>
 <div class="topbar">प्रीमियम मसाज और सैलून सेवाएँ · घर पर सुविधा · बुकिंग की पुष्टि WhatsApp पर</div>
 <header class="header"><div class="wrap nav">
@@ -1160,13 +1174,13 @@ article.service .bx-massage-photo img {
   </div>
   <p class="bx-audience-status" aria-live="polite">Please choose Male or Female to continue.</p>
 </div>
-<div class="category-grid">
-<a class="category-card" href="./massage-choice-v2.html?v=20261012-gold-card-layout-2" aria-label="BodyExpertX मसाज सेवाएँ बुक करें">
-<div class="category-card-media"><img loading="lazy" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="पेशेवर मसाज सेवा की तस्वीर"><span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13.5c2.2-1.9 4.1-2.4 6-1.6l2.1 1 2.2-2.2a2 2 0 0 1 2.8 0l1.4 1.4"/><path d="M3 17.5h5.5c1.1 0 1.9-.3 2.7-1l2-1.6c.7-.6 1.6-.6 2.3-.1l1.4 1"/><path d="M7.5 9.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="m10 10.5 2.3-1.7 2.4 1.2"/></svg></span></div>
-<span class="category-number">01 · सुकून और मांसपेशियों की देखभाल</span><h2>मसाज</h2><p>आराम, तनाव कम करने और शरीर को तरोताज़ा महसूस कराने के लिए अपनी पसंद की मसाज चुनें।</p><div class="category-price-wrap"><div><span class="category-price">PRIME · ₹699+</span><span class="category-price-caption">पेशेवर मसाज सेवा</span></div><div><span class="category-price">LUXE · ₹1,999+</span><span class="category-price-caption">प्रीमियम अनुभव</span></div></div><div class="category-select-row"><span class="category-select">Book Now <span aria-hidden="true">↗</span></span><span class="category-arrow" aria-hidden="true">→</span></div></a>
-<a class="category-card" href="./salon-choice.html?v=20261102-salon-gender-choice" aria-label="BodyExpertX सैलून सेवाएँ बुक करें">
-<div class="category-card-media"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="सैलून में हेयरकट की तस्वीर"><span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="m8 7.5 12 10M8 16.5 20 6"/><path d="M14.5 10.5 17 13"/></svg></span></div>
-<span class="category-number">02 · ग्रूमिंग और स्टाइल</span><h2>सैलून</h2><p>हेयरकट और ग्रूमिंग सेवाएँ—आपकी पसंद और स्टाइल का ध्यान रखते हुए।</p><div class="category-price-wrap"><div><span class="category-price">PRIME · ₹120</span><span class="category-price-caption">रोज़मर्रा की ग्रूमिंग</span></div><div><span class="category-price">LUXE · ₹160</span><span class="category-price-caption">प्रीमियम स्टाइलिंग</span></div></div><div class="category-select-row"><span class="category-select">Book Now <span aria-hidden="true">↗</span></span><span class="category-arrow" aria-hidden="true">→</span></div></a>
+<div class="category-grid bx-clean-service-grid">
+<a class="category-card bx-clean-service-card" href="./massage-choice-v2.html?v=20261012-gold-card-layout-2" aria-label="Book Massage">
+<div class="category-card-media"><img loading="lazy" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Massage service"></div>
+<h2>Massage</h2><div class="category-select-row"><span class="category-select">Book Now <span aria-hidden="true">↗</span></span></div></a>
+<a class="category-card bx-clean-service-card" href="./salon-choice.html?v=20261102-salon-gender-choice" aria-label="Book Salon">
+<div class="category-card-media"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Salon service"></div>
+<h2>Salon</h2><div class="category-select-row"><span class="category-select">Book Now <span aria-hidden="true">↗</span></span></div></a>
 </div>
 </div></section>
 
