@@ -68,7 +68,7 @@ function renderBookings(){
   const b=r.booking||{},id=b.id||r.bookingId||"",status=String(b.status||"").toLowerCase();
   const visitRaw=String(b.visit_type||b.visit_mode||b.service_location||b.booking_type||r.lastVisitType||"");
   const visit=/cent(er|re)/i.test(visitRaw)?"Center Visit":/home/i.test(visitRaw)?"Home Visit":(visitRaw||"Visit type");
-  const href=id?"./customer-dashboard.html?booking_id="+encodeURIComponent(id):(r.trackingToken?"./customer-dashboard.html?tracking="+encodeURIComponent(r.trackingToken):"#");
+  const href=r.trackingToken?"./customer-dashboard.html?tracking="+encodeURIComponent(r.trackingToken):(id?"./customer-dashboard.html?booking_id="+encodeURIComponent(id):"#");
   const card=document.createElement("a");card.className="booking-history-card";card.href=href;
   const statusLabel=labels[status]||b.status||"Status unavailable";
   const statusClass=status==="completed"?"done":status==="cancelled"||status==="unavailable"?"closed":isUpcoming(r)?"active":"past";
