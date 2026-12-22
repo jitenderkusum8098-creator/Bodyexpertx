@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BodyExpertX Female Salon at Home</title>
@@ -503,6 +503,7 @@ function setMinDate(){document.getElementById("date").min=new Date().toISOString
 selectedDepartment="SALON";document.getElementById("tierEyebrow").textContent="FEMALE SALON";document.getElementById("tierDescription").textContent="Choose PRIME or LUXE to view female salon packages and book a home visit.";document.getElementById("primeDescription").textContent="Facial, waxing and mani-pedi packages for women.";document.getElementById("luxeDescription").textContent="Same package prices in PRIME and LUXE.";document.getElementById("primePrice").textContent="Packages from ₹899 · Facial ₹1,299–₹1,798";document.getElementById("luxePrice").textContent="Same package prices as PRIME";document.getElementById("tierNote").textContent="Home Visit only · Female Beautician · PRIME and LUXE prices match your reference.";document.getElementById("selectedCategoryLabel").textContent="FEMALE SALON · PRIME";document.getElementById("serviceMenuTitle").textContent="PRIME Female Salon Menu";document.getElementById("services").style.display="none";document.getElementById("add-ons").style.display="none";document.getElementById("booking").style.display="none";renderServices();renderCart();setMinDate();updateCouponAvailability();const requestedTier=new URLSearchParams(window.location.search).get("category");if(requestedTier==="PRIME"||requestedTier==="LUXE"){window.location.replace(requestedTier==="LUXE"?"./female-salon-luxe-v2.html":"./female-salon-prime-v2.html");}
 </script>
 
-<script src="./hindi-ui.js" defer></script>
+
 <script src="./bex-cart-system.js"></script>
+<script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
 </body></html>
