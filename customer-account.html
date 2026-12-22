@@ -122,7 +122,7 @@ async function init(){
  try{
   const profile=read("bex_customer_profile",{});
   const remoteProfile=read("bex_customer_remote_profile",{});
-  const phoneCandidates=[profile.phone,localStorage.getItem("bex_customer_history_phone"),remoteProfile.phone,customerProfile?.phone,$("phone")?.value,$("authPhone")?.value];
+  const phoneCookie=(document.cookie.match(/(?:^|; )bex_customer_history_phone=([^;]*)/i)||[])[1]||"";let cookiePhone="";try{cookiePhone=decodeURIComponent(phoneCookie)}catch(e){cookiePhone=phoneCookie}const phoneCandidates=[profile.phone,localStorage.getItem("bex_customer_history_phone"),remoteProfile.phone,customerProfile?.phone,cookiePhone,$("phone")?.value,$("authPhone")?.value];
   const customerPhone=String(phoneCandidates.find(x=>String(x||"").replace(/[^0-9]/g,"").length>=10)||"").replace(/[^0-9]/g,"").slice(-10);
   if(customerPhone){try{localStorage.setItem("bex_customer_history_phone",customerPhone)}catch(e){}}
   const controller=new AbortController();
@@ -204,7 +204,7 @@ let bexHistoryWatchdog=setTimeout(()=>{if(guestHistoryLoading){guestHistoryLoadi
   try{localStorage.setItem("bex_guest_session_token",token)}catch(e){}
   try{document.cookie="bex_guest_session_token="+token+"; Max-Age=31536000; Path=/Bodyexpertx/; SameSite=Lax; Secure"}catch(e){}
   var profile=readJSON("bex_customer_profile",{}),remote=readJSON("bex_customer_remote_profile",{});
-  var phone=String(localStorage.getItem("bex_customer_history_phone")||profile.phone||remote.phone||"").replace(/\D/g,"").slice(-10);
+  var phoneCookie=(document.cookie.match(/(?:^|; )bex_customer_history_phone=([^;]*)/i)||[])[1]||"";try{phoneCookie=decodeURIComponent(phoneCookie)}catch(e){}var phone=String(localStorage.getItem("bex_customer_history_phone")||profile.phone||remote.phone||phoneCookie||"").replace(/\D/g,"").slice(-10);
   var saved=readJSON("bex_customer_bookings",[]).filter(function(x){return x&&x.trackingToken}).map(function(x){return x.trackingToken}).filter(function(x){return /^[a-f0-9]{64}$/i.test(x)});
   var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},12000);
   try{
