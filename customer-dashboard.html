@@ -81,6 +81,7 @@
  <div class="actions">
   <button type="button" class="btn" id="centerVisitRouteBtn">📍 Meri Location Se Route Dekhein</button>
   <a class="btn" id="centerVisitGoogleMapsBtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=https%3A%2F%2Fmaps.app.goo.gl%2FMv1UytgnzkpyNfuS7&travelmode=driving">Google Maps Mein Directions</a>
+  <a class="btn" id="centerVisitBusinessProfileBtn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Mv1UytgnzkpyNfuS7">🏢 BodyExpertX Business Profile देखें</a>
  </div>
 </section>
 <section id="serviceTimerCard" class="card timer-card hidden"><h2>⏱️ Service Timer</h2><div id="serviceTimerValue" class="timer-value">--:--</div><p id="serviceTimerHint" class="muted">Job start hote hi timer chalega.</p></section>
@@ -93,7 +94,7 @@
 <script>
 const API="https://myjstwbpmbrhaiwytpnq.supabase.co/functions/v1/therapist-ratings",KEY="sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy",params=new URLSearchParams(location.search);let token=params.get("tracking");if(token){try{localStorage.setItem("bex_current_booking_tracking",token)}catch(e){}}if(!token){try{token=localStorage.getItem("bex_current_booking_tracking")}catch(e){}}const $=id=>document.getElementById(id),labels={awaiting_whatsapp:"Therapist acceptance pending",whatsapp_opened:"Therapist acceptance pending",confirmed:"Booking confirmed",reached:"Therapist reached",completed:"Service completed",cancelled:"Booking cancelled",unavailable:"Service unavailable"};let latestBooking=null,actionModalOpened=false;function put(id,v){$(id).textContent=v??"—"}function fmtDate(v){if(!v)return"—";let d=new Date(v+"T00:00:00");return isNaN(d.getTime())?v:d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}
 const BEX_CENTER_MAP_LINK="https://maps.app.goo.gl/Mv1UytgnzkpyNfuS7";
-function isCenterVisit(b){const v=String(b.visit_type||b.visit_mode||b.service_location||b.booking_type||"").toLowerCase();return v.includes("center")||v.includes("centre")}
+function isCenterVisit(b){const values=[b.visit_type,b.visit_mode,b.service_location,b.booking_type];try{const saved=JSON.parse(localStorage.getItem("bex_customer_profile")||"null");if(saved)values.push(saved.visit)}catch(e){}return values.some(x=>{const v=String(x||"").toLowerCase().replace(/[^a-z]/g,"");return v.includes("center")||v.includes("centre")||v==="centre"||v==="center"})}
 function setupCenterVisitMap(b){
  const card=$("centerVisitMapCard"),frame=$("centerVisitMapFrame"),msg=$("centerVisitMapMessage"),route=$("centerVisitRouteBtn"),maps=$("centerVisitGoogleMapsBtn");
  const show=isCenterVisit(b);card.classList.toggle("hidden",!show);if(!show)return;
