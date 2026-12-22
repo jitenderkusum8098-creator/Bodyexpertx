@@ -1892,4 +1892,41 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
 })();
 </script>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="bex-homepage-media-loader">
+(function(){
+ const client=window.supabase.createClient("https://myjstwbpmbrhaiwytpnq.supabase.co","sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy");
+ const sections=[["techniques","#massage-techniques .bx-media-row"],["reviews","#customer-reviews .bx-media-row"],["photos","#happy-customers .bx-media-row"]];
+ function makeCard(item){
+  const card=document.createElement("article");card.className="bx-media-card";
+  const thumb=document.createElement("div");thumb.className="bx-media-thumb";
+  const url=client.storage.from("bex-website-media").getPublicUrl(item.storage_path).data.publicUrl;
+  if(item.media_type==="video"){
+   const video=document.createElement("video");video.src=url;video.controls=true;video.playsInline=true;video.preload="metadata";video.setAttribute("aria-label",item.title);video.style.cssText="width:100%;height:100%;object-fit:contain;background:#050505;display:block";thumb.append(video);
+  }else{
+   const img=document.createElement("img");img.src=url;img.alt=item.title;img.loading="lazy";thumb.append(img);
+  }
+  card.append(thumb);
+  const copy=document.createElement("div");copy.className="bx-media-copy";
+  const h=document.createElement("h3");h.textContent=item.title;copy.append(h);
+  if(item.description){const p=document.createElement("p");p.textContent=item.description;copy.append(p)}
+  card.append(copy);return card;
+ }
+ async function load(){
+  try{
+   const {data,error}=await client.from("bex_website_media").select("id,section,title,description,media_type,storage_path,sort_order,created_at").eq("is_published",true).order("sort_order").order("created_at",{ascending:false});
+   if(error)throw error;
+   for(const [section,selector] of sections){
+    const row=document.querySelector(selector);if(!row)continue;
+    const items=(data||[]).filter(x=>x.section===section);
+    if(!items.length)continue;
+    row.replaceChildren(...items.map(makeCard));
+   }
+  }catch(e){console.warn("BodyExpertX homepage media could not load",e)}
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load,{once:true});else load();
+})();
+</script>
+
 </body></html>
