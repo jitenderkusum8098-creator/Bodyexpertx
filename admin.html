@@ -167,10 +167,10 @@ function showAdminView(view){
   zones:["zoneTools","assignmentTools"],
   therapists:["adminTools","serviceIdTools","therapistListCard","linkTools"],
   ratings:["ratingsSection"],
-  tracking:["customerTrackingSection","websiteMediaTools"],
+  tracking:["customerTrackingSection"],
   media:["websiteMediaTools"]
  };
- const all=["bookingManagement","zoneTools","assignmentTools","adminTools","serviceIdTools","therapistListCard","linkTools","ratingsSection","customerTrackingSection"];
+ const all=["bookingManagement","zoneTools","assignmentTools","adminTools","serviceIdTools","therapistListCard","linkTools","ratingsSection","customerTrackingSection","websiteMediaTools"];
  all.forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});
  (groups[view]||groups.bookings).forEach(id=>{const el=$(id);if(el)el.classList.remove("hidden")});
  document.querySelectorAll("#adminNav [data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
