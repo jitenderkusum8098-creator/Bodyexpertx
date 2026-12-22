@@ -503,4 +503,49 @@ function showThankYou(message){
 @media(prefers-reduced-motion:reduce){.booking-swipe-hint span,#bookingList.bex-swipe-cue>.booking-history-card{animation:none!important}}
 
 </style>
+<script id="bex-booking-filter-final">
+(function(){
+ const root=document.getElementById("bookingFilters"),list=document.getElementById("bookingList");
+ if(!root||!list||root.dataset.finalFilterBound)return;
+ root.dataset.finalFilterBound="1";
+ let selected="all";
+ function apply(){
+  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
+  const cards=Array.from(list.querySelectorAll(".booking-history-card"));
+  let visible=0;
+  cards.forEach(function(card){
+   const status=String(card.dataset.bookingStatus||"").toLowerCase();
+   const date=String(card.dataset.appointmentDate||"").slice(0,10);
+   const closed=["completed","cancelled","unavailable"].includes(status);
+   const upcoming=!closed&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=today;
+   const show=selected==="all"||(selected==="upcoming"?upcoming:!upcoming);
+   card.style.display=show?"":"none";
+   card.setAttribute("aria-hidden",show?"false":"true");
+   if(show)visible++;
+  });
+  let empty=list.querySelector("[data-bex-filter-empty]");
+  if(cards.length&&visible===0){
+   if(!empty){empty=document.createElement("div");empty.dataset.bexFilterEmpty="1";empty.className="empty";empty.style.gridColumn="1/-1";list.appendChild(empty)}
+   empty.textContent=selected==="upcoming"?"Abhi koi upcoming booking nahi hai.":selected==="history"?"Abhi booking history khaali hai.":"Abhi koi booking nahi hai.";
+  }else if(empty)empty.remove();
+  root.querySelectorAll("[data-booking-filter]").forEach(function(button){
+   const active=button.dataset.bookingFilter===selected;
+   button.classList.toggle("active",active);
+   button.setAttribute("aria-pressed",active?"true":"false");
+  });
+ }
+ root.addEventListener("click",function(event){
+  const button=event.target.closest("[data-booking-filter]");
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+  selected=button.dataset.bookingFilter||"all";
+  apply();
+ },true);
+ const observer=new MutationObserver(function(){apply()});
+ observer.observe(list,{childList:true,subtree:false});
+ apply();
+})();
+</script>
 </body></html>
