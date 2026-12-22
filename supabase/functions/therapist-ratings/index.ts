@@ -307,13 +307,22 @@ Deno.serve(async (req: Request) => {
       if (!/^[a-f0-9]{64}$/i.test(guestSessionToken)) return json({ error: "Guest session nahi mila. Is device par booking karein." }, 400);
       const sessionHash = await hashToken(guestSessionToken);
       const legacyTokens = Array.isArray(body.tracking_tokens) ? [...new Set(body.tracking_tokens.map((x: unknown) => String(x).trim()).filter((x: string) => /^[a-f0-9]{64}$/i.test(x)))].slice(0, 100) : [];
-      for (const legacyToken of legacyTokens) {
-        const { data: access, error: accessError } = await admin.from("customer_booking_tracking_access").select("booking_id").eq("token_hash", await hashToken(legacyToken)).maybeSingle();
-        if (accessError) throw accessError;
-        if (access?.booking_id) {
-          const { error: linkError } = await admin.from("booking_assignments").update({ customer_guest_session_hash: sessionHash }).eq("id", access.booking_id);
-          if (linkError) throw linkError;
-        }
+      const legacyHashes = await Promise.all(legacyTokens.map(hashToken));
+      const { data: legacyAccess, error: legacyAccessError } = legacyHashes.length
+        ? await admin.from("customer_booking_tracking_access").select("booking_id,token_hash,expires_at").in("token_hash", legacyHashes)
+        : { data: [], error: null };
+      if (legacyAccessError) throw legacyAccessError;
+      const validAccess = (legacyAccess ?? []).filter((a: any) => new Date(a.expires_at).getTime() > Date.now());
+      const tokenByBooking = new Map<string, string>();
+      for (let i = 0; i < legacyHashes.length; i++) {
+        const access = validAccess.find((a: any) => a.token_hash === legacyHashes[i]);
+        if (access?.booking_id) tokenByBooking.set(access.booking_id, legacyTokens[i]);
+      }
+      const linkedIds = [...new Set(validAccess.map((a: any) => a.booking_id).filter(Boolean))];
+      if (linkedIds.length) {
+        const { error: linkError } = await admin.from("booking_assignments")
+          .update({ customer_guest_session_hash: sessionHash }).in("id", linkedIds);
+        if (linkError) throw linkError;
       }
       const { data: linkedBookings, error: linkedError } = await admin.from("booking_assignments")
         .select("id,reference_code,service_type,tier,service_name,service_details,appointment_date,appointment_time,status,booking_amount,customer_name,customer_phone,customer_address,therapist_id,preferred_therapist_id,created_at,job_started_at,job_ended_at,therapist_arrived_at,job_accepted_at,payment_method,visit_type")
@@ -329,21 +338,28 @@ Deno.serve(async (req: Request) => {
           .in("customer_phone", phoneValues).order("created_at", { ascending: false }).limit(500);
         if (legacyError) throw legacyError;
         const matches = legacyRows ?? [];
-        for (const b of matches) {
-          const { error: linkError } = await admin.from("booking_assignments").update({ customer_guest_session_hash: sessionHash }).eq("id", b.id);
+        const matchedIds = matches.map((b: any) => b.id).filter(Boolean);
+        if (matchedIds.length) {
+          const { error: linkError } = await admin.from("booking_assignments")
+            .update({ customer_guest_session_hash: sessionHash }).in("id", matchedIds);
           if (linkError) throw linkError;
-          if (!rows.some((x: any) => x.id === b.id)) rows.push(b);
         }
+        for (const b of matches) if (!rows.some((x: any) => x.id === b.id)) rows.push(b);
       }
       rows.sort((x: any, y: any) => String(y.created_at ?? "").localeCompare(String(x.created_at ?? "")));
-      const rowsWithTokens = rows.map((b: any) => ({ ...b, tracking_token: randomToken() }));
-      if (rowsWithTokens.length) {
-        const accessRows = await Promise.all(rowsWithTokens.map(async (b: any) => ({
+      const rowsWithTokens = rows.map((b: any) => ({
+        ...b,
+        tracking_token: tokenByBooking.get(b.id) ?? randomToken()
+      }));
+      const newAccessRows = await Promise.all(rowsWithTokens
+        .filter((b: any) => !tokenByBooking.has(b.id))
+        .map(async (b: any) => ({
           booking_id: b.id,
           token_hash: await hashToken(b.tracking_token),
           expires_at: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365).toISOString()
         })));
-        const { error: tokenError } = await admin.from("customer_booking_tracking_access").upsert(accessRows, { onConflict: "booking_id" });
+      if (newAccessRows.length) {
+        const { error: tokenError } = await admin.from("customer_booking_tracking_access").upsert(newAccessRows, { onConflict: "booking_id" });
         if (tokenError) throw tokenError;
       }
       const therapistIds = [...new Set(rows.map((b: any) => b.therapist_id).filter(Boolean))];
