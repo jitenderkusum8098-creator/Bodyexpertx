@@ -25,7 +25,7 @@
 <div id="customerIdNotice" class="alert hidden"></div><div class="footer">BodyExpertX · Rating yahan sirf dekhein; rating submit karne ka option nahi hai.</div></main>
 <script>
 const API="https://myjstwbpmbrhaiwytpnq.supabase.co/functions/v1/therapist-ratings",KEY="sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy", $=id=>document.getElementById(id);
-const HISTORY_API="https://myjstwbpmbrhaiwytpnq.supabase.co/functions/v1/customer-booking-history";
+const HISTORY_API=API;
 const AUTH_API="https://myjstwbpmbrhaiwytpnq.supabase.co/functions/v1/customer-account-auth";
 let customerSession=read("bex_customer_session",null),customerProfile=read("bex_customer_remote_profile",null),authMode="login";
 async function authRequest(payload,session){const headers={"Content-Type":"application/json","apikey":KEY};if(session?.access_token)headers.Authorization="Bearer "+session.access_token;const r=await fetch(AUTH_API,{method:"POST",headers,body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Request fail hui.");return d}
