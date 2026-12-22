@@ -811,9 +811,26 @@ selectedDepartment="SALON";activeSalonCategory="";document.getElementById("tierE
   box.querySelectorAll(".bex-add-salon").forEach((btn,i)=>{btn.type="button";btn.onclick=function(event){event.preventDefault();event.stopPropagation();window.addSalonService(items[i].price,items[i].name);};});
  }
  window.selectSalonServiceCategory=function(category){window.activeSalonCategory=category||"All";paint(window.activeSalonCategory);document.querySelectorAll("#salonCategoryMenu .salon-category-card").forEach(function(btn){btn.setAttribute("aria-pressed",String(btn.dataset.category===window.activeSalonCategory));});};
- paint("");
+ const params=new URLSearchParams(window.location.search);
+ const requested=(params.get("service")||"").toLowerCase();
+ const directMap={
+  facial:{category:"Facial",match:"Rice Extract 10-Step Facial"},
+  manicure:{category:"Mani-Pedi Care",match:"Korean Mani & Pedi"},
+  pedicure:{category:"Mani-Pedi Care",match:"Korean Mani & Pedi"}
+ };
+ const target=directMap[requested];
+ if(target){
+  window.selectSalonServiceCategory(target.category);
+  setTimeout(function(){
+   const card=Array.from(document.querySelectorAll("#serviceCards .bex-salon-premium-card")).find(function(el){return (el.querySelector("h3")?.textContent||"").trim()===target.match;});
+   if(card){card.style.outline="3px solid #e8c35c";card.style.outlineOffset="3px";card.scrollIntoView({behavior:"smooth",block:"start"});}
+  },350);
+ }else{
+  paint("");
+  if(requested) setTimeout(function(){document.getElementById("services")?.scrollIntoView({behavior:"smooth",block:"start"});},350);
+ }
  const heading=document.querySelector(".all-services-heading");
- if(heading)heading.textContent="All Salon Services";
+ if(heading)heading.textContent=target?"Selected Salon Service":"All Salon Services";
 })();
 </script>
 
