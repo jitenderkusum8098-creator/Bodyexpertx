@@ -1437,6 +1437,7 @@ try{
   headers:{"Content-Type":"application/json","apikey":"sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy"},
   body:JSON.stringify({
    action:"public-create-booking-request",
+   guest_session_token:bexGetGuestSessionToken(),
    preferred_therapist_id:localStorage.getItem("bex_rebook_therapist_id")||new URLSearchParams(location.search).get("rebookTherapist")||null,
    partner_code:window.bexPartnerCode||sessionStorage.getItem("bex_partner_ref")||new URLSearchParams(location.search).get("partner")||null,
    customer_name:document.getElementById("name").value.trim(),
