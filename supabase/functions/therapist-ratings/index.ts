@@ -306,6 +306,15 @@ Deno.serve(async (req: Request) => {
       const guestSessionToken = String(body.guest_session_token ?? "").trim();
       if (!/^[a-f0-9]{64}$/i.test(guestSessionToken)) return json({ error: "Guest session nahi mila. Is device par booking karein." }, 400);
       const sessionHash = await hashToken(guestSessionToken);
+      const legacyTokens = Array.isArray(body.tracking_tokens) ? [...new Set(body.tracking_tokens.map((x: unknown) => String(x).trim()).filter((x: string) => /^[a-f0-9]{64}$/i.test(x)))].slice(0, 100) : [];
+      for (const legacyToken of legacyTokens) {
+        const { data: access, error: accessError } = await admin.from("customer_booking_tracking_access").select("booking_id").eq("token_hash", await hashToken(legacyToken)).maybeSingle();
+        if (accessError) throw accessError;
+        if (access?.booking_id) {
+          const { error: linkError } = await admin.from("booking_assignments").update({ customer_guest_session_hash: sessionHash }).eq("id", access.booking_id);
+          if (linkError) throw linkError;
+        }
+      }
       const { data: bookings, error: bookingsError } = await admin.from("booking_assignments")
         .select("id,reference_code,service_type,tier,service_name,service_details,appointment_date,appointment_time,status,booking_amount,customer_name,customer_phone,customer_address,therapist_id,preferred_therapist_id,created_at,job_started_at,job_ended_at,therapist_arrived_at,job_accepted_at,payment_method,visit_type")
         .eq("customer_guest_session_hash", sessionHash).order("created_at", { ascending: false }).limit(500);
