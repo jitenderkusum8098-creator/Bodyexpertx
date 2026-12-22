@@ -1973,6 +1973,38 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     if(!items.length)continue;
     row.replaceChildren(...items.map(makeCard));
    }
+
+   const {data:offers, error:offerError}=await client.from("bex_offers").select("id,title,headline,badge,description,discount_type,discount_value,storage_path,media_type,button_url,sort_order").eq("is_published",true).lte("start_at",new Date().toISOString()).gte("end_at",new Date().toISOString()).order("sort_order").order("created_at",{ascending:false});
+   if(offerError)throw offerError;
+   if(offers&&offers.length){
+    const stage=document.getElementById("bxOffersStage"),dots=document.getElementById("bxOffersDots"),count=document.getElementById("bxOffersCount");
+    if(stage&&dots&&count){
+     stage.replaceChildren();dots.replaceChildren();
+     offers.forEach((o,i)=>{
+      const card=document.createElement("a");card.className="bx-offer-card";card.dataset.offerIndex=String(i);card.dataset.position="hidden";card.href=o.button_url||"./massage-choice-v2.html";card.setAttribute("aria-label",o.title);
+      if(o.storage_path){
+       const url=client.storage.from("bex-website-media").getPublicUrl(o.storage_path).data.publicUrl;
+       if(o.media_type==="video"){const v=document.createElement("video");v.src=url;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload="metadata";card.append(v)}
+       else{const img=document.createElement("img");img.src=url;img.alt=o.title;img.loading="lazy";card.append(img)}
+      }
+      const content=document.createElement("div");content.className="bx-offer-card-content";
+      const tag=document.createElement("span");tag.className="bx-offer-tag";tag.textContent=o.badge||"SPECIAL OFFER";content.append(tag);
+      const discount=document.createElement("div");discount.className="bx-offer-discount";discount.textContent=o.headline||(o.discount_type==="percent"?o.discount_value+"% OFF":"₹"+Number(o.discount_value).toLocaleString("en-IN")+" OFF");content.append(discount);
+      const title=document.createElement("h3");title.textContent=o.title;content.append(title);
+      const desc=document.createElement("p");desc.textContent=o.description||"";content.append(desc);
+      const cta=document.createElement("span");cta.className="bx-offer-cta";cta.textContent="BOOK NOW ↗";content.append(cta);
+      card.append(content);stage.append(card);
+     });
+     const cards=Array.from(stage.querySelectorAll(".bx-offer-card"));let active=0,startX=0,startY=0,timer=null;
+     function show(next){active=(next+cards.length)%cards.length;cards.forEach((card,i)=>{const delta=(i-active+cards.length)%cards.length;const pos=delta===0?"0":delta===1?"1":delta===cards.length-1?"-1":"hidden";card.dataset.position=pos;card.setAttribute("aria-hidden",pos==="hidden"?"true":"false")});count.textContent=(active+1)+" / "+cards.length;Array.from(dots.children).forEach((d,i)=>d.setAttribute("aria-current",String(i===active)))}
+     cards.forEach((card,i)=>{const dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","Show offer "+(i+1));dot.addEventListener("click",()=>{show(i);restart()});dots.append(dot);card.addEventListener("click",e=>{const pos=card.dataset.position;if(pos==="1"||pos==="-1"){e.preventDefault();show((active+(pos==="1"?1:-1)+cards.length)%cards.length);restart()}})});
+     function restart(){if(timer)clearInterval(timer);if(cards.length>1)timer=setInterval(()=>show(active+1),5200)}
+     stage.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
+     stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){show(active+(dx<0?1:-1));restart()}},{passive:true});
+     stage.addEventListener("mouseenter",()=>{if(timer)clearInterval(timer)});stage.addEventListener("mouseleave",restart);stage.addEventListener("focusin",()=>{if(timer)clearInterval(timer)});stage.addEventListener("focusout",restart);
+     show(0);restart();
+    }
+   }
   }catch(e){console.warn("BodyExpertX homepage media could not load",e)}
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load,{once:true});else load();
