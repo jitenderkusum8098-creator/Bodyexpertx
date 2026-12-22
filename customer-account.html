@@ -177,8 +177,9 @@ init();
  todayPanel.innerHTML='<h2>Today Booking</h2><p class="hint">Aaj ki saari bookings yahan dikhengi.</p><div id="todayBookingList" class="grid" style="margin-top:14px"></div>';
  bookings.after(todayPanel);
  if(!bookingPanelPlaced){todayPanel.insertAdjacentElement('afterend',bookingPanel);bookingPanelPlaced=true;}
- const savedBookingList=savedBookingTokens();let currentBookingToken='';try{currentBookingToken=localStorage.getItem('bex_current_booking_tracking')||''}catch(e){}
- const latestBookingToken=savedBookingList[0]?.trackingToken||currentBookingToken;if(latestBookingToken)showEmbeddedBooking(latestBookingToken);
+ // Do not auto-open the legacy single-booking iframe on account load.
+ // Customers now see the complete booking history in the My Booking panel.
+ const savedBookingList=savedBookingTokens();
  const thank=document.createElement('div');thank.className='bex-thankyou';thank.innerHTML='<strong>❤️ Thank You for Choosing BodyExpertX!</strong>Aapke bharose ke liye dhanyavaad. Hum aapko behtareen wellness experience dene ke liye taiyaar hain.';
  bookings.appendChild(thank);
  todayPanel.appendChild(thank.cloneNode(true));
