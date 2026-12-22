@@ -98,11 +98,13 @@ async function init(){
  let guestHistoryError="";
  try{
   const profile=read("bex_customer_profile",{});
+  const customerPhone=String(profile.phone||read("bex_customer_history_phone","")||$("phone")?.value||$("authPhone")?.value||customerProfile?.phone||"").trim();
+  if(customerPhone){try{localStorage.setItem("bex_customer_history_phone",customerPhone)}catch(e){}}
   const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({
    action:"guest-customer-booking-history",
    guest_session_token:guestSessionToken,
    tracking_tokens:saved.map(x=>x.trackingToken).filter(Boolean),
-   customer_phone:profile.phone||read("bex_customer_history_phone","")||$("phone")?.value||$("authPhone")?.value||customerProfile?.phone||""
+   customer_phone:customerPhone
   })});
   const data=await response.json();if(!response.ok)throw new Error(data.error||"Booking history load nahi hui.");
   accountRecords=(data.bookings||[]).map(b=>({trackingToken:b.tracking_token||"",booking:b,therapist:b.therapist||null,bookingId:b.id,reference:b.reference_code,localService:b.service_name,appointmentDate:b.appointment_date,appointmentTime:b.appointment_time,createdAt:b.created_at}));
