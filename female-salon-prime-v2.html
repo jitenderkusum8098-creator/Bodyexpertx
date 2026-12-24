@@ -493,32 +493,32 @@ img{max-width:100%}
 </style>
 
 <style id="bex-reference-card-final">
-/* Reference marketplace layout, using BodyExpertX's existing black/gold/silver palette only. */
-#serviceCards{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
-#serviceCards .bex-salon-premium-card{display:flex!important;flex-direction:column!important;overflow:hidden!important;border:1px solid #8b6926!important;border-radius:22px!important;background:#141414!important;box-shadow:0 7px 22px #0005!important}
-#serviceCards .bex-card-hero{position:relative!important;width:100%!important;aspect-ratio:1.48!important;overflow:hidden!important;background:#211b10!important}
+/* Compact BodyExpertX service card: retain existing black and gold brand styling. */
+#serviceCards{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+#serviceCards .bex-salon-premium-card{display:flex!important;flex-direction:column!important;overflow:hidden!important;border:1px solid #8b6926!important;border-radius:17px!important;background:#141414!important;box-shadow:0 5px 16px #0005!important}
+#serviceCards .bex-card-hero{position:relative!important;width:100%!important;aspect-ratio:1.9!important;overflow:hidden!important;background:#211b10!important}
 #serviceCards .bex-card-hero img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
-#serviceCards .bex-card-duration{position:absolute!important;left:0!important;bottom:0!important;padding:8px 13px!important;border-radius:0 14px 0 0!important;background:#101010ed!important;color:#f0d28a!important;font-size:13px!important;font-weight:750!important}
-#serviceCards .bex-salon-premium-card .service-body{padding:16px 17px 18px!important;display:flex!important;flex-direction:column!important}
-#serviceCards .bex-card-kicker{font-size:11px!important;letter-spacing:.1em!important;color:#e8c982!important;margin:0 0 7px!important}
-#serviceCards .bex-salon-premium-card h3{font-size:21px!important;line-height:1.25!important;color:#f7f3e8!important;margin:0 0 7px!important}
-#serviceCards .bex-salon-premium-card p{font-size:14px!important;line-height:1.48!important;color:#c9c1b0!important;min-height:0!important;margin:0 0 11px!important}
-#serviceCards .bex-card-review{display:flex!important;align-items:center!important;gap:7px!important;color:#d8d0bf!important;font-size:13px!important;margin:0 0 13px!important}
-#serviceCards .bex-card-review .star{color:#e8c982!important;font-size:17px!important}
-#serviceCards .bex-card-badges{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin:0 0 15px!important}
-#serviceCards .bex-card-badges span{display:inline-flex!important;align-items:center!important;border:1px solid #806b40!important;border-radius:10px!important;background:#211d14!important;color:#f0d28a!important;padding:7px 10px!important;font-size:12px!important;font-weight:750!important}
-#serviceCards .bex-card-booking{display:flex!important;align-items:center!important;gap:9px!important;margin:0 0 15px!important;padding:10px 12px!important;border-radius:12px!important;background:#211d14!important;border:1px solid #5d4b28!important;color:#e8dfcb!important;font-size:13px!important}
-#serviceCards .bex-card-booking .booking-mark{display:grid!important;place-items:center!important;width:29px!important;height:29px!important;flex:0 0 29px!important;border-radius:50%!important;background:#3a2e17!important;color:#f0d28a!important;font-weight:900!important}
-#serviceCards .bex-card-purchase{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;border-top:1px solid #4b402b!important;padding-top:14px!important}
-#serviceCards .bex-salon-price{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;border:0!important;background:transparent!important;padding:0!important}
-#serviceCards .bex-salon-price span{font-size:11px!important;color:#c2bdb0!important}
-#serviceCards .bex-salon-price b{font-size:25px!important;line-height:1.2!important;color:#f0d28a!important;white-space:nowrap!important}
-#serviceCards .bex-salon-price .bex-add-salon,#serviceCards .bex-salon-price .bex-qty-control{width:auto!important;min-width:126px!important;max-width:48%!important;margin:0!important;flex:0 0 auto!important}
-#serviceCards .bex-salon-price .bex-add-salon{padding:12px 16px!important;border:1px solid #d8b568!important;border-radius:12px!important;background:#d8b568!important;color:#17130a!important;font-size:14px!important;font-weight:850!important}
-#serviceCards .bex-salon-price .bex-qty-control{margin:0!important}
-#serviceCards .bex-salon-view-all{align-self:center!important;margin:14px auto 0!important;padding:7px 22px!important;border:1px solid #9b7a37!important;border-radius:22px!important;color:#e8c982!important;text-decoration:none!important;font-size:13px!important;font-weight:750!important}
+#serviceCards .bex-card-duration{position:absolute!important;left:0!important;bottom:0!important;padding:6px 10px!important;border-radius:0 10px 0 0!important;background:#101010ed!important;color:#f0d28a!important;font-size:11px!important;font-weight:750!important}
+#serviceCards .bex-salon-premium-card .service-body{padding:10px 12px 11px!important;display:flex!important;flex-direction:column!important;gap:0!important}
+#serviceCards .bex-card-kicker{font-size:9px!important;letter-spacing:.09em!important;color:#e8c982!important;margin:0 0 3px!important;line-height:1.2!important}
+#serviceCards .bex-salon-premium-card h3{font-size:clamp(15px,4.3vw,18px)!important;line-height:1.25!important;color:#f7f3e8!important;margin:0 0 4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#serviceCards .bex-salon-premium-card p{font-size:11px!important;line-height:1.35!important;color:#c9c1b0!important;min-height:0!important;margin:0 0 6px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#serviceCards .bex-card-review{display:flex!important;align-items:center!important;gap:5px!important;color:#d8d0bf!important;font-size:10px!important;margin:0 0 6px!important;line-height:1.2!important}
+#serviceCards .bex-card-review .star{color:#e8c982!important;font-size:13px!important}
+#serviceCards .bex-card-badges{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;margin:0 0 8px!important}
+#serviceCards .bex-card-badges span{display:inline-flex!important;align-items:center!important;border:1px solid #806b40!important;border-radius:7px!important;background:#211d14!important;color:#f0d28a!important;padding:4px 8px!important;font-size:10px!important;font-weight:750!important;line-height:1.2!important}
+#serviceCards .bex-card-badges span:not(:first-child){display:none!important}
+#serviceCards .bex-card-booking{display:none!important}
+#serviceCards .bex-card-purchase{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;border-top:1px solid #4b402b!important;padding-top:8px!important}
+#serviceCards .bex-salon-price{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:6px!important;min-width:0!important;border:0!important;background:transparent!important;padding:0!important}
+#serviceCards .bex-salon-price span{font-size:9px!important;color:#c2bdb0!important;white-space:nowrap!important}
+#serviceCards .bex-salon-price b{font-size:21px!important;line-height:1.15!important;color:#f0d28a!important;white-space:nowrap!important}
+#serviceCards .bex-card-purchase .bex-add-salon,#serviceCards .bex-card-purchase .bex-qty-control{width:auto!important;min-width:112px!important;max-width:48%!important;margin:0!important;flex:0 0 auto!important}
+#serviceCards .bex-card-purchase .bex-add-salon{padding:9px 13px!important;border:1px solid #d8b568!important;border-radius:999px!important;background:#d8b568!important;color:#17130a!important;font-size:12px!important;font-weight:850!important;white-space:nowrap!important}
+#serviceCards .bex-card-purchase .bex-qty-control{margin:0!important}
+#serviceCards .bex-salon-view-all{align-self:flex-end!important;margin:6px 0 0!important;padding:0!important;border:0!important;color:#e8c982!important;text-decoration:none!important;font-size:10px!important;font-weight:700!important;line-height:1.2!important}
 #serviceCards .bex-salon-premium-card[hidden]{display:none!important}
-@media(max-width:390px){#serviceCards .bex-card-purchase{gap:8px!important}#serviceCards .bex-salon-price b{font-size:22px!important}#serviceCards .bex-salon-price .bex-add-salon,#serviceCards .bex-salon-price .bex-qty-control{min-width:112px!important;padding-left:10px!important;padding-right:10px!important}}
+@media(max-width:390px){#serviceCards .bex-card-purchase{gap:7px!important}#serviceCards .bex-salon-price b{font-size:19px!important}#serviceCards .bex-card-purchase .bex-add-salon,#serviceCards .bex-card-purchase .bex-qty-control{min-width:104px!important;padding-left:10px!important;padding-right:10px!important}}
 @media(min-width:760px){#serviceCards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <style id="bex-reference-filter-and-quantity-fix">
@@ -877,7 +877,7 @@ selectedDepartment="SALON";activeSalonCategory="";document.getElementById("tierE
   const box=document.getElementById("serviceCards");if(!box)return;
   const items=(!category||category==="All")?data:data.filter(x=>category==="O3+ Facial"?x.name==="O3+ Shine & Glow Facial":category==="Korean Glow"?x.name==="Korean Facial & Sokora Aftercare Duo":category==="Mani-Pedi Care"?x.category==="Mani-Pedi":x.category===category);
   box.style.setProperty("display","grid","important");box.style.setProperty("visibility","visible","important");box.style.setProperty("opacity","1","important");
-  box.innerHTML=items.length?items.map(x=>'<article class="service bex-salon-premium-card"><div class="bex-card-hero"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=900&q=90" alt="'+x.alt+'"><span class="bex-card-duration">◷ '+x.duration+'</span></div><div class="service-body"><div class="bex-card-kicker">'+x.category.toUpperCase()+' · SALON</div><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="bex-card-review"><span class="star">★</span><span>BodyExpertX service · Customer reviews welcome</span></div><div class="bex-card-badges">'+x.badges.map(p=>'<span>'+p+'</span>').join('')+'</div><div class="bex-card-booking"><span class="booking-mark">✓</span><span>Home salon service · Booking available</span></div><div class="bex-card-purchase"><div class="bex-salon-price"><span>PRIME price</span><b>₹'+x.price.toLocaleString("en-IN")+'</b></div><button class="btn small bex-add-salon" type="button">Add to Cart</button></div><a class="bex-salon-view-all" href="female-salon-service-details.html?service='+x.slug+'&tier=PRIME">View All Details</a></div></article>').join(""):'<p class="bex-category-empty">Services coming soon in this category.</p>';
+  box.innerHTML=items.length?items.map(x=>'<article class="service bex-salon-premium-card"><div class="bex-card-hero"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=900&q=90" alt="'+x.alt+'"><span class="bex-card-duration">◷ '+x.duration+'</span></div><div class="service-body"><div class="bex-card-kicker">'+x.category.toUpperCase()+' · SALON</div><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="bex-card-review"><span class="star">★</span><span>Customer reviews</span></div><div class="bex-card-badges"><span>'+(x.badges&&x.badges[0]?x.badges[0]:'Service')+'</span></div><div class="bex-card-purchase"><div class="bex-salon-price"><span>PRIME</span><b>₹'+x.price.toLocaleString("en-IN")+'</b></div><button class="btn small bex-add-salon" type="button">Add to Cart</button></div><a class="bex-salon-view-all" href="female-salon-service-details.html?service='+x.slug+'&tier=PRIME">View Details ↗</a></div></article>').join(""):'<p class="bex-category-empty">Services coming soon in this category.</p>';
  }
  window.selectSalonServiceCategory=function(category){window.activeSalonCategory=category||"All";paint(window.activeSalonCategory);document.querySelectorAll("#salonCategoryMenu .salon-category-card").forEach(function(btn){btn.setAttribute("aria-pressed",String(btn.dataset.category===window.activeSalonCategory));});};
  const params=new URLSearchParams(window.location.search),requested=(params.get("service")||"").toLowerCase();
