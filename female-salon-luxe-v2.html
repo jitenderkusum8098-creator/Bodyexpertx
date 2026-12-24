@@ -603,6 +603,30 @@ img{max-width:100%}
 #salonCategoryMenu .salon-category-card:focus,#salonCategoryMenu .salon-category-card:focus-visible{outline:none!important;box-shadow:none!important}
 #salonCategoryMenu .salon-category-card[aria-pressed="true"]{outline:none!important;box-shadow:none!important;border-bottom:3px solid #d8b568!important}
 #salonCategoryMenu .salon-category-card[aria-pressed="true"] img{border:2px solid #e8c982!important;box-shadow:0 0 0 2px #e8c98222!important}
+</style><style id="bex-o3-product-showcase-style">
+#services .bex-o3-product-view{margin:14px 0 22px!important}
+#services .bex-o3-product-stage{overflow:hidden;border:1px solid #b99543;border-radius:18px;background:#f8f7f3;color:#171717;box-shadow:0 8px 24px #0003}
+#services .bex-o3-product-image-wrap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:270px;padding:12px;background:#f8f7f3}
+#services .bex-o3-product-image-wrap>img{display:block;width:100%;max-width:290px;height:265px;object-fit:contain;background:#fff;border-radius:10px}
+#services .bex-o3-angle-controls{display:flex;gap:8px;justify-content:center;margin-top:10px}
+#services .bex-o3-angle-controls button{padding:7px 13px;border:1px solid #c8b47d;border-radius:999px;background:#fff;color:#332b1b;font-size:11px;font-weight:750}
+#services .bex-o3-angle-controls button.is-active{background:#e8c982;border-color:#b99543}
+#services .bex-o3-product-name{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:0;border-top:1px solid #e5ddcb;background:#fff;color:#171717;text-align:left}
+#services .bex-o3-product-name span{display:flex;flex-direction:column;gap:3px;min-width:0}
+#services .bex-o3-product-name small{color:#9a7937;font-size:9px;font-weight:850;letter-spacing:.12em}
+#services .bex-o3-product-name strong{font-size:17px;line-height:1.2}
+#services .bex-o3-product-name em{font-size:11px;color:#686868;font-style:normal}
+#services .bex-o3-chevron{font-size:24px;color:#947331}
+#services .bex-o3-packages{margin:10px 0 0}
+#services .bex-o3-packages[hidden]{display:none!important}
+#services .bex-o3-package-card{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px;border:1px solid #806b40;border-radius:14px;background:linear-gradient(145deg,#211d14,#11100e);color:#f4e6c4}
+#services .bex-o3-package-card h3{margin:5px 0;font-size:15px;line-height:1.25;color:#f0d28a}
+#services .bex-o3-package-card p{margin:0;color:#c9c0ad;font-size:11px;line-height:1.35}
+#services .bex-o3-package-card>strong{color:#f0d28a;font-size:18px;white-space:nowrap}
+#services .bex-o3-package-tag{font-size:9px;letter-spacing:.08em;color:#d8b568;font-weight:850}
+#services .bex-o3-package-card>button{grid-column:1/-1;justify-self:start;padding:9px 16px;border:0;border-radius:999px;background:#e8c982;color:#17130a;font-size:12px;font-weight:850}
+#services.bex-o3-product-mode .bex-layout-filters,#services.bex-o3-product-mode .bex-layout-chips{display:none!important}
+@media(max-width:560px){#services .bex-o3-product-image-wrap{min-height:230px;padding:8px}#services .bex-o3-product-image-wrap>img{height:220px;max-width:250px}#services .bex-o3-product-name{padding:12px 13px}#services .bex-o3-product-name strong{font-size:15px}#services .bex-o3-package-card{padding:11px}}
 </style></head>
 <body>
 <div class="topbar">PROFESSIONAL MASSAGE & WELLNESS · HOME SERVICE AVAILABLE · MEHRAULI, NEW DELHI</div>
@@ -708,8 +732,16 @@ function renderServices(){
  serviceBox.classList.remove("salon-filtered");serviceBox.style.setProperty("display","grid","important");
  categoryMenu.innerHTML=categories.map(c=>'<button class="salon-category-card" data-category="'+c.name+'" type="button" aria-pressed="'+((!activeSalonCategory&&c.name==="All")||activeSalonCategory===c.name)+'" onclick="selectSalonServiceCategory(&quot;'+c.name+'&quot;)"><img loading="lazy" src="https://images.unsplash.com/'+c.img+'?auto=format&fit=crop&w=500&q=80" alt="'+c.alt+'"><span>'+c.name+'</span></button>').join("");
  const visibleServices=(!activeSalonCategory||activeSalonCategory==="All")?salonServices:salonServices.filter(item=>activeSalonCategory==="O3+ Facial"?(item.name==="O3+ Shine & Glow Facial"||item.name==="O3+ Bridal Radiance & Glow Facial"):activeSalonCategory==="Korean Glow"?item.name==="Korean Facial & Sokora Aftercare Duo":activeSalonCategory==="Mani-Pedi Care"?item.category==="Mani-Pedi":item.category===activeSalonCategory);
- if(!visibleServices.length){serviceBox.innerHTML='<p class="gender-price-note">No services in this category yet.</p>';}
- else serviceBox.innerHTML=visibleServices.map(item=>{
+ const showO3Product=activeSalonCategory==="Facial"||activeSalonCategory==="O3+ Facial";
+ let o3Showcase=document.getElementById("bexO3ProductShowcase");
+ if(!o3Showcase){o3Showcase=document.createElement("section");o3Showcase.id="bexO3ProductShowcase";o3Showcase.className="bex-o3-product-view";categoryMenu.insertAdjacentElement("afterend",o3Showcase);}
+ serviceBox.classList.toggle("bex-o3-product-mode",showO3Product);
+ o3Showcase.hidden=!showO3Product;
+ if(showO3Product){
+  o3Showcase.innerHTML='<div class="bex-o3-product-stage"><div class="bex-o3-product-image-wrap"><img id="bexO3ProductImage" src="https://raw.githubusercontent.com/jitenderkusum8098-creator/Bodyexpertx/main/assets/o3plus-bridal-front.jpg" alt="O3+ Bridal Facial Kit product packaging"><div class="bex-o3-angle-controls"><button type="button" class="is-active" onclick="setO3ProductAngle(0)">Front</button><button type="button" onclick="setO3ProductAngle(1)">Alternate view</button></div></div><button type="button" class="bex-o3-product-name" aria-expanded="false" onclick="toggleO3ProductPackages(this)"><span><small>O3+ PROFESSIONAL</small><strong>O3+ Bridal Facial Kit</strong><em>View available packages</em></span><b class="bex-o3-chevron">⌄</b></button></div><div id="bexO3Packages" class="bex-o3-packages" hidden><div class="bex-o3-package-card"><div><span class="bex-o3-package-tag">BRIDAL · 9 STEPS</span><h3>O3+ Bridal Radiance &amp; Glow Facial</h3><p>Premium 9-step facial · Approx. 1 hr 15 mins</p></div><strong>₹1,999</strong><button type="button" onclick="addSalonService(1999,\'O3+ Bridal Radiance &amp; Glow Facial\')">Add to Cart</button></div></div>';
+ }
+ const servicesToRender=showO3Product?visibleServices.filter(item=>item.name!=="O3+ Bridal Radiance & Glow Facial"):visibleServices;\n if(!servicesToRender.length){serviceBox.innerHTML='<p class="gender-price-note">No services in this category yet.</p>';}
+ else serviceBox.innerHTML=servicesToRender.map(item=>{
    const price=selectedCategory==="LUXE"?item.luxe:item.prime;
    const slug={"Rice Extract 10-Step Facial":"rice-facial","Korean Facial & Sokora Aftercare Duo":"korean-facial-duo","O3+ Shine & Glow Facial":"o3-glow-facial","Korean Mani & Pedi":"korean-mani-pedi","Full Arms + Full Legs + Underarms Waxing":"full-arms-legs-underarms","Full Arms, Underarms & Full Legs":"arms-underarms-legs"}[item.name];
    const isFacial=item.category==="Facial";
@@ -748,7 +780,9 @@ function renderServices(){
   </article>`).join("");
 }
 function currentGender(){return document.getElementById("recipientGender")?.value||"Male"}
-function selectSalonServiceCategory(category){activeSalonCategory=category||"";renderServices();const target=document.getElementById("serviceCards");if(target){target.scrollIntoView({behavior:"smooth",block:"start"});}}
+function selectSalonServiceCategory(category){activeSalonCategory=category||"";renderServices();const product=document.getElementById("bexO3ProductShowcase"),target=product&&!product.hidden?product:document.getElementById("serviceCards");if(target){target.scrollIntoView({behavior:"smooth",block:"start"});}}
+function setO3ProductAngle(index){const img=document.getElementById("bexO3ProductImage");if(!img)return;img.src=index===1?"https://raw.githubusercontent.com/jitenderkusum8098-creator/Bodyexpertx/main/assets/o3plus-bridal-angle2.jpg":"https://raw.githubusercontent.com/jitenderkusum8098-creator/Bodyexpertx/main/assets/o3plus-bridal-front.jpg";document.querySelectorAll(".bex-o3-angle-controls button").forEach((b,i)=>b.classList.toggle("is-active",i===index));}
+function toggleO3ProductPackages(button){const panel=document.getElementById("bexO3Packages");if(!panel)return;const open=panel.hidden;panel.hidden=!open;button.setAttribute("aria-expanded",String(open));const cue=button.querySelector(".bex-o3-chevron");if(cue)cue.textContent=open?"⌃":"⌄";}
 function toggleSalonDetails(button){const panel=document.getElementById(button.getAttribute("aria-controls"));if(!panel)return;const open=!panel.classList.contains("open");panel.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));const label=button.querySelector("span");if(label)label.textContent=open?"−":"＋";button.firstChild.textContent=open?"Hide Details ":"Know More ";}
 function addSalonService(price,serviceName="Haircut"){
  const itemName=serviceName+" ("+selectedCategory+")";
