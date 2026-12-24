@@ -189,6 +189,25 @@ input,select,textarea{font-size:16px;line-height:1.5}
 #serviceCards.salon-filtered{display:none!important}
 @media(max-width:560px){.salon-category-menu{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}.salon-category-card{border-radius:12px}.salon-category-card img{height:64px}.salon-category-card span{font-size:11px;padding:8px 3px}}
 .all-services-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}.all-services-heading{margin:0 0 16px;color:var(--gold2);font-size:22px;font-weight:850}#serviceCards{display:grid!important;visibility:visible!important;opacity:1!important}#serviceCards.salon-filtered{display:grid!important}.salon-category-card[aria-pressed="true"]{outline:2px solid var(--gold2);outline-offset:2px}
+
+/* Compact premium facial cards — preserve BodyExpertX black & gold theme */
+.facial-service{border:1px solid #8b6926!important;border-radius:18px!important;background:linear-gradient(160deg,#191714,#111113)!important;overflow:hidden}
+.facial-card-image{position:relative;height:174px;overflow:hidden;background:#211b10}
+.facial-card-image img{width:100%;height:100%;object-fit:cover;display:block}
+.facial-duration{position:absolute;left:10px;bottom:10px;padding:5px 10px;border:1px solid #d9aa35;border-radius:999px;background:#0b0b0de8;color:#f4d37a;font-size:12px;font-weight:800}
+.facial-service .service-body{padding:14px}
+.facial-service h3{font-size:17px;line-height:1.3;margin:0 0 6px;color:#f7f3e8}
+.facial-service p{font-size:12px;line-height:1.45;min-height:34px;margin:0 0 10px;color:#c2bdb0}
+.facial-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.facial-tags span{display:inline-flex;align-items:center;border:1px solid #66501f;border-radius:999px;background:#211a0d;color:#f2d991;padding:4px 8px;font-size:10px;font-weight:800;line-height:1.25}
+.facial-service .prices{margin:4px 0 8px}
+.facial-service .price-choice{padding:8px 10px;background:#201a0f;border-color:#55421d}
+.facial-service .price-choice>span{font-size:11px;color:#c2bdb0}
+.facial-service .price-choice b{font-size:22px;color:#f2c75b}
+.facial-service .bex-card-cart-control .btn{width:100%;padding:9px 12px;font-size:12px}
+.facial-service .bx-salon-detail-toggle{display:inline-flex;align-items:center;gap:5px;color:#f2c75b;font-size:12px;font-weight:800;text-decoration:none;border:1px solid #72551b;border-radius:999px;padding:6px 11px;margin-top:2px}
+@media(max-width:560px){.facial-card-image{height:185px}.facial-service .service-body{padding:13px}.facial-service h3{font-size:16px}}
+
 </style>
 <style id="bodyexpertx-premium-theme">
 :root{color-scheme:dark;--bg:#101010;--panel:#191919;--panel2:#22201b;--gold:#D8B568;--gold2:#E8C982;--text:#F7F4ED;--muted:#BDB8AD;--line:#39342A;--ink:#F7F4ED;--gold-light:#2B261B;--white:#F7F4ED}
@@ -545,9 +564,10 @@ function renderServices(){
  const addonBox=document.getElementById("addonCards");
  if(selectedDepartment==="SALON"){
  const salonServices=[
-  {category:"Facial",name:"Rice Extract 10-Step Facial",desc:"10 steps with FREE cleansing brush and lip balm. Rice extract care for a refreshed look.",prime:1299,luxe:1299,img:"photo-1570172619644-dfd03ed5d881",alt:"Woman receiving a facial treatment"},
-  {category:"Facial",name:"Korean Facial & Sokora Aftercare Duo",desc:"Includes Day & Nite Cream. Approx. 1 hour 15 minutes.",prime:1798,luxe:1798,img:"photo-1616394584738-fc6e612e71b9",alt:"Korean facial skincare treatment"},
-  {category:"Facial",name:"O3+ Shine & Glow Facial",desc:"7 steps with Sokora Day & Nite Sheet Mask. Approx. 1 hour 10 minutes.",prime:1399,luxe:1399,img:"photo-1512290923902-8a9f81dc236c",alt:"Glow facial treatment"},
+  {category:"Facial",name:"O3+ Bridal Radiance & Glow Facial",desc:"A premium 9-step O3+ facial for hydrated, refreshed and radiant-looking skin.",prime:1999,luxe:1999,img:"photo-1570172619644-dfd03ed5d881",alt:"Professional O3+ bridal facial treatment",duration:"1 hr 15 mins",stepsLabel:"9-Step Facial",skinLabel:"Normal · Dry · Oily · Combination"},
+  {category:"Facial",name:"Rice Extract 10-Step Facial",desc:"10 steps with FREE cleansing brush and lip balm. Rice extract care for a refreshed look.",prime:1299,luxe:1299,img:"photo-1570172619644-dfd03ed5d881",alt:"Woman receiving a facial treatment",duration:"1 hr 15 mins",stepsLabel:"10-Step Facial",skinLabel:"Skin suitability check"},
+  {category:"Facial",name:"Korean Facial & Sokora Aftercare Duo",desc:"Includes Day & Nite Cream. Approx. 1 hour 15 minutes.",prime:1798,luxe:1798,img:"photo-1616394584738-fc6e612e71b9",alt:"Korean facial skincare treatment",duration:"1 hr 15 mins",stepsLabel:"Korean Facial",skinLabel:"Skin suitability check"},
+  {category:"Facial",name:"O3+ Shine & Glow Facial",desc:"7 steps with Sokora Day & Nite Sheet Mask. Approx. 1 hour 10 minutes.",prime:1399,luxe:1399,img:"photo-1512290923902-8a9f81dc236c",alt:"Glow facial treatment",duration:"1 hr 10 mins",stepsLabel:"7-Step Facial",skinLabel:"Skin suitability check"},
   {category:"Mani-Pedi",name:"Korean Mani & Pedi",desc:"A combined manicure and pedicure care package.",prime:1081,luxe:1081,img:"photo-1604654894610-df63bc536371",alt:"Manicure and pedicure treatment"},
   {category:"Waxing",name:"Full Arms + Full Legs + Underarms Waxing",desc:"A complete waxing combo for arms, legs and underarms.",prime:899,luxe:899,img:"photo-1515377905703-c4788e51af15",alt:"Professional waxing service"},
   {category:"Waxing",name:"Full Arms, Underarms & Full Legs",desc:"Full-body waxing combination as shown in the reference menu.",prime:949,luxe:949,img:"photo-1519415510236-718bdfcd89c8",alt:"Professional beauty salon waxing"}
@@ -575,7 +595,16 @@ function renderServices(){
  else serviceBox.innerHTML=visibleServices.map(item=>{
    const price=selectedCategory==="LUXE"?item.luxe:item.prime;
    const slug={"Rice Extract 10-Step Facial":"rice-facial","Korean Facial & Sokora Aftercare Duo":"korean-facial-duo","O3+ Shine & Glow Facial":"o3-glow-facial","Korean Mani & Pedi":"korean-mani-pedi","Full Arms + Full Legs + Underarms Waxing":"full-arms-legs-underarms","Full Arms, Underarms & Full Legs":"arms-underarms-legs"}[item.name];
-   return '<article class="service"><img loading="lazy" src="https://images.unsplash.com/'+item.img+'?auto=format&fit=crop&w=720&q=85" alt="'+item.alt+'"><div class="service-body"><div class="tag">'+selectedCategory+' · SALON</div><h3>'+item.name+'</h3><p>'+item.desc+'</p><div class="prices"><div class="price-choice" style="grid-column:1/-1"><span>'+selectedCategory+' price</span><b>'+money(price)+'</b><div class="bex-card-cart-control"><button class="btn small" type="button" onclick="addSalonService('+price+',\''+item.name+'\')">Add to Cart</button></div></div></div><a class="bx-salon-detail-toggle" href="female-salon-service-details.html?service='+slug+'">View All <span aria-hidden="true">↗</span></a></div></article>';
+   const isFacial=item.category==="Facial";
+   const duration=item.duration||"Duration confirmed at booking";
+   const steps=item.stepsLabel||"Professional Facial";
+   const skin=item.skinLabel||"Skin suitability check";
+   return '<article class="service '+(isFacial?'facial-service':'')+'">'+
+    (isFacial?'<div class="facial-card-image"><img loading="lazy" src="https://images.unsplash.com/'+item.img+'?auto=format&fit=crop&w=720&q=90" alt="'+item.alt+'"><span class="facial-duration">◷ '+duration+'</span></div>':'<img loading="lazy" src="https://images.unsplash.com/'+item.img+'?auto=format&fit=crop&w=720&q=85" alt="'+item.alt+'">')+
+    '<div class="service-body"><div class="tag">'+selectedCategory+' · SALON</div><h3>'+item.name+'</h3><p>'+item.desc+'</p>'+
+    (isFacial?'<div class="facial-tags"><span>'+steps+'</span><span>'+skin+'</span></div>':'')+
+    '<div class="prices"><div class="price-choice" style="grid-column:1/-1"><span>'+selectedCategory+' price</span><b>'+money(price)+'</b><div class="bex-card-cart-control"><button class="btn small" type="button" onclick="addSalonService('+price+',\''+item.name+'\')">Add to Cart</button></div></div></div>'+
+    '<a class="bx-salon-detail-toggle" href="female-salon-service-details.html?service='+slug+'&tier='+selectedCategory+'">'+(isFacial?'Full Details':'View All')+' <span aria-hidden="true">↗</span></a></div></article>';
   }).join("");
  addonBox.innerHTML="";
  return;
