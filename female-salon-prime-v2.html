@@ -585,6 +585,24 @@ img{max-width:100%}
 #salonCategoryMenu .salon-category-card[aria-pressed="true"] img{border:2px solid #e8c982!important;box-shadow:0 0 0 2px #e8c98222!important}
 #salonCategoryMenu .salon-category-card[aria-pressed="true"] span{color:#e8c982!important;font-weight:800!important}
 @media(max-width:380px){#salonCategoryMenu{gap:9px!important}#salonCategoryMenu .salon-category-card{flex-basis:86px!important;width:86px!important;min-width:86px!important;max-width:86px!important}#salonCategoryMenu .salon-category-card img{flex-basis:76px!important;width:76px!important;height:76px!important;min-width:76px!important;max-width:76px!important}#salonCategoryMenu .salon-category-card span{font-size:12px!important}}
+</style><style id="bex-salon-compact-spacing-selection">
+/* Reduce the hero and remove excess vertical whitespace on mobile. */
+@media(max-width:560px){
+ .bex-female-salon-hero{grid-template-columns:1.3fr .7fr!important;min-height:158px!important;height:158px!important;margin:9px auto 8px!important;border-radius:14px!important}
+ .bex-female-salon-hero-image,.bex-female-salon-hero-image img{min-height:158px!important;height:158px!important}
+ .bex-female-salon-hero-copy{padding:9px 8px!important}
+ .bex-female-salon-hero-copy>span{font-size:6.5px!important;line-height:1.2!important;letter-spacing:.04em!important}
+ .bex-female-salon-hero-copy h2{font-size:clamp(15px,4.1vw,18px)!important;line-height:1.12!important;margin:5px 0!important}
+ .bex-female-salon-hero-copy p{font-size:9px!important;line-height:1.25!important}
+ #services{padding-top:5px!important;margin-top:0!important}
+ #services .wrap{padding-top:0!important}
+ #services .salon-category-title{margin-top:5px!important;margin-bottom:8px!important}
+ #salonCategoryMenu{margin-top:7px!important;margin-bottom:12px!important}
+}
+#salonCategoryMenu .salon-category-card{outline:none!important;-webkit-tap-highlight-color:transparent!important}
+#salonCategoryMenu .salon-category-card:focus,#salonCategoryMenu .salon-category-card:focus-visible{outline:none!important;box-shadow:none!important}
+#salonCategoryMenu .salon-category-card[aria-pressed="true"]{outline:none!important;box-shadow:none!important;border-bottom:3px solid #d8b568!important}
+#salonCategoryMenu .salon-category-card[aria-pressed="true"] img{border:2px solid #e8c982!important;box-shadow:0 0 0 2px #e8c98222!important}
 </style></head>
 <body>
 <div class="topbar">PROFESSIONAL MASSAGE & WELLNESS · HOME SERVICE AVAILABLE · MEHRAULI, NEW DELHI</div>
@@ -596,7 +614,7 @@ img{max-width:100%}
 <main id="home">
 <section class="bex-female-salon-hero" aria-label="Female to female salon service at home">
  <div class="bex-female-salon-hero-image"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=1100&amp;q=88" alt="Female beautician providing a facial treatment to a female customer at home" fetchpriority="high"></div>
- <div class="bex-female-salon-hero-copy"><span>BODYEXPERTX · FEMALE SALON</span><h2>Professional Female Salon at Home</h2><p>Expert Female Beauticians · Premium Beauty Care</p></div>
+ <div class="bex-female-salon-hero-copy"><span>BODYEXPERTX · FEMALE SALON</span><h2>Female Salon at Home</h2><p>Expert Female Beauticians · Premium Beauty Care</p></div>
 </section>
 
 <section class="brand-banner" aria-label="BodyExpertX branded massage room"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1800&q=90" alt="Premium massage room"><div class="banner-overlay"><div class="banner-logo"><span class="banner-logo-mark"><svg viewBox="0 0 100 100" role="img" aria-label="BodyExpertX X symbol"><defs><linearGradient id="silverX" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#b9bdc1"/><stop offset="1" stop-color="#73777c"/></linearGradient></defs><path d="M15 14 L36 14 L85 77 L65 87 Z" fill="url(#silverX)"/><path d="M84 14 L64 14 L15 77 L35 87 Z" fill="url(#silverX)"/></svg></span><span class="banner-logo-word">BODYEXPERT<span>X</span></span></div><p>EXPERT HANDS. BETTER YOU.</p></div></section>
@@ -726,7 +744,7 @@ function renderServices(){
   </article>`).join("");
 }
 function currentGender(){return document.getElementById("recipientGender")?.value||"Male"}
-function selectSalonServiceCategory(category){activeSalonCategory=category||"";renderServices();if(activeSalonCategory){document.getElementById("services").scrollIntoView({behavior:"smooth",block:"start"});}}
+function selectSalonServiceCategory(category){activeSalonCategory=category||"";renderServices();const target=document.getElementById("serviceCards");if(target){target.scrollIntoView({behavior:"smooth",block:"start"});}}
 function toggleSalonDetails(button){const panel=document.getElementById(button.getAttribute("aria-controls"));if(!panel)return;const open=!panel.classList.contains("open");panel.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));const label=button.querySelector("span");if(label)label.textContent=open?"−":"＋";button.firstChild.textContent=open?"Hide Details ":"Know More ";}
 function addSalonService(price,serviceName="Haircut"){
  const itemName=serviceName+" ("+selectedCategory+")";
