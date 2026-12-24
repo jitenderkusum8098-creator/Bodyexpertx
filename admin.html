@@ -52,14 +52,15 @@ h2{color:#17243a;font-size:19px}.muted,.sub{color:var(--muted)}
 .booking-row{background:#fff;border-color:#dfe6ef;box-shadow:0 3px 12px #17243a06}
 .booking-row h3{color:#17243a}.booking-field{color:#657187}
 #roleMsg{margin-bottom:14px}
-.admin-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
-.admin-nav{position:sticky;top:12px;background:#14233b;color:#fff;border-radius:16px;padding:12px;box-shadow:0 8px 24px #17243a12}
-.admin-nav-title{padding:10px 10px 14px;font-size:11px;letter-spacing:.15em;color:#aebbd0;font-weight:800}
-.admin-nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;border-radius:10px;padding:12px 10px;margin:3px 0;background:transparent;color:#d7dfeb;font:600 14px/1.3 inherit;cursor:pointer}
-.admin-nav button:hover{background:#213653;color:#fff}
-.admin-nav button.active{background:#f0c45d;color:#17243a;font-weight:850}
-.admin-nav .nav-icon{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#ffffff15;font-size:15px}
+.admin-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.admin-nav{position:static;background:#14233b;color:#fff;border-radius:16px;padding:12px;box-shadow:0 8px 24px #17243a12;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.admin-nav-title{grid-column:1/-1;padding:8px 10px 10px;font-size:11px;letter-spacing:.15em;color:#aebbd0;font-weight:800}
+.admin-nav button{display:flex;align-items:center;gap:9px;width:100%;min-height:54px;text-align:left;border:1px solid #34445d;border-radius:12px;padding:10px 12px;margin:0;background:#102039;color:#e2e9f3;font:600 13px/1.3 inherit;cursor:pointer;transition:background .18s,border-color .18s}
+.admin-nav button:hover{background:#203653;color:#fff}
+.admin-nav button.active{background:linear-gradient(135deg,#f0c45d,#d8a93d);border-color:#f0d17c;color:#17243a;font-weight:850;box-shadow:0 4px 12px #0002}
+.admin-nav .nav-icon{display:inline-grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:8px;background:#ffffff18;font-size:16px}
 #adminContent{min-width:0}
+@media(max-width:480px){.admin-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px}.admin-nav button{min-height:58px;padding:8px;font-size:12px;gap:6px}.admin-nav .nav-icon{flex-basis:23px;width:23px;height:23px}}
 #bookingManagement{border-top:3px solid #d5a23b}
 #bookingManagement> .row:first-child{align-items:center}
 .admin-view-title{font-size:12px;color:#748198;margin:0 0 10px}
@@ -81,13 +82,14 @@ h2{color:#17243a;font-size:19px}.muted,.sub{color:var(--muted)}
 <section id="roleMsg" class="msg"></section>
 <div id="adminLayout" class="admin-layout hidden">
 <nav id="adminNav" class="admin-nav" aria-label="Admin sections">
-  <div class="admin-nav-title">ADMIN MENU</div>
-  <button type="button" data-view="bookings" class="active"><span class="nav-icon">▤</span> Booking Operations</button>
-  <button type="button" data-view="zones"><span class="nav-icon">⌖</span> Zone Management</button>
-  <button type="button" data-view="therapists"><span class="nav-icon">♙</span> All Therapists</button>
-  <button type="button" data-view="ratings"><span class="nav-icon">★</span> Ratings & Reviews</button>
-  <button type="button" data-view="tracking"><span class="nav-icon">◉</span> Customer Tracking</button>
-  <button type="button" data-view="media"><span class="nav-icon">▶</span> Website Media</button>
+  <div class="admin-nav-title">BODYEXPERTX · MAIN WORKSPACE</div>
+  <button type="button" data-view="bookings" class="active" aria-expanded="true"><span class="nav-icon">▤</span> Booking Management</button>
+  <button type="button" data-view="therapists" aria-expanded="false"><span class="nav-icon">♙</span> Therapist Management</button>
+  <button type="button" data-view="zones" aria-expanded="false"><span class="nav-icon">⌖</span> City &amp; Zone Management</button>
+  <button type="button" data-view="ratings" aria-expanded="false"><span class="nav-icon">★</span> Ratings &amp; Reviews</button>
+  <button type="button" data-view="tracking" aria-expanded="false"><span class="nav-icon">◉</span> Customer Tracking</button>
+  <button type="button" data-view="media" aria-expanded="false"><span class="nav-icon">▧</span> Website Photo &amp; Video</button>
+  <button type="button" data-view="cardmedia" aria-expanded="false"><span class="nav-icon">▣</span> Service Card Banner Media</button>
 </nav>
 <div id="adminContent">
 <section id="adminTools" class="card hidden">
@@ -120,6 +122,21 @@ h2{color:#17243a;font-size:19px}.muted,.sub{color:var(--muted)}
 <div id="bexMediaMsg" class="msg hidden" role="status"></div>
 <hr style="margin:22px 0;border-color:var(--line)">
 <h3>Uploaded Media</h3><div id="bexMediaList" class="item-list"><div class="empty">Loading media…</div></div>
+</section>
+<section id="serviceCardMediaTools" class="card hidden">
+<h2>Service Card Banner · Photo &amp; Video Management</h2>
+<p class="muted small">Service card ke liye banner images aur short videos upload karein. Service name aur PRIME/LUXE select karke media ko manage karein.</p>
+<div class="grid">
+<label class="field"><span>Service / Card Name</span><input id="bexCardServiceKey" maxlength="160" placeholder="जैसे Rice Extract 10-Step Facial"></label>
+<label class="field"><span>Package Tier</span><select id="bexCardTier"><option value="Both">PRIME + LUXE दोनों</option><option value="Prime">PRIME</option><option value="Luxe">LUXE</option></select></label>
+<label class="field"><span>Media Title</span><input id="bexCardMediaTitle" maxlength="120" placeholder="जैसे Facial front banner"></label>
+<label class="field"><span>Photo / Video</span><input id="bexCardMediaFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"></label>
+</div>
+<p class="muted small">JPG / PNG / WebP / MP4 / WebM / MOV · Maximum 150 MB per file. Video autoplay नहीं होगा।</p>
+<div class="row"><button type="button" class="btn" id="bexCardMediaUpload">Upload Card Media</button><button type="button" class="btn alt" id="bexCardMediaRefresh">Refresh list</button></div>
+<div id="bexCardMediaMsg" class="msg hidden" role="status"></div>
+<hr style="margin:22px 0;border-color:var(--line)">
+<h3>Uploaded Service Card Media</h3><div id="bexCardMediaList" class="item-list"><div class="empty">Loading media…</div></div>
 </section>
 <section id="bookingManagement" class="card hidden">
 <div class="row"><div><h2>Booking Operations &amp; Business Overview</h2><p class="muted small">Live Supabase records. Cancelled bookings remain in history and are excluded from active jobs.</p></div><button id="bookingRefresh" class="btn alt right">Refresh data</button></div>
@@ -161,20 +178,24 @@ $("login").onclick=async()=>{try{await doLogin()}catch(e){msg("authMsg",e.messag
 $("signup").onclick=async()=>{clearMsg("authMsg");const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<8){msg("authMsg","Email भरें और कम से कम 8 characters का password रखें।");return}const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:"https://jitenderkusum8098-creator.github.io/Bodyexpertx/rating-dashboard.html"}});if(error){msg("authMsg",error.message);return}msg("authMsg",data.session?"Account बना। अब sign in करें।":"Confirmation email भेजा गया है। Email verify करने के बाद sign in करें।")};
 $("signOut").onclick=async()=>{await sb.auth.signOut();session=null;role=null;$("dashboard").classList.add("hidden");$("authCard").classList.remove("hidden");$("signOut").classList.add("hidden")};
 function showAdminView(view){
- if(view==="media"&&role==="admin")loadBexWebsiteMedia().catch(e=>{msg("bexMediaMsg",e.message)});
+ const current=document.querySelector("#adminNav [data-view].active")?.dataset.view||"";
+ if(current===view)view=null;
  const groups={
   bookings:["bookingManagement"],
   zones:["zoneTools","assignmentTools"],
   therapists:["adminTools","serviceIdTools","therapistListCard","linkTools"],
   ratings:["ratingsSection"],
   tracking:["customerTrackingSection"],
-  media:["websiteMediaTools"]
+  media:["websiteMediaTools"],
+  cardmedia:["serviceCardMediaTools"]
  };
- const all=["bookingManagement","zoneTools","assignmentTools","adminTools","serviceIdTools","therapistListCard","linkTools","ratingsSection","customerTrackingSection","websiteMediaTools"];
+ const all=["bookingManagement","zoneTools","assignmentTools","adminTools","serviceIdTools","therapistListCard","linkTools","ratingsSection","customerTrackingSection","websiteMediaTools","serviceCardMediaTools"];
  all.forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});
- (groups[view]||groups.bookings).forEach(id=>{const el=$(id);if(el)el.classList.remove("hidden")});
- document.querySelectorAll("#adminNav [data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
- const content=$("adminContent");if(content)content.scrollIntoView({behavior:"smooth",block:"start"});
+ if(view)(groups[view]||[]).forEach(id=>{const el=$(id);if(el)el.classList.remove("hidden")});
+ document.querySelectorAll("#adminNav [data-view]").forEach(b=>{const active=!!view&&b.dataset.view===view;b.classList.toggle("active",active);b.setAttribute("aria-expanded",String(active))});
+ if(view==="media"&&role==="admin")loadBexWebsiteMedia().catch(e=>{msg("bexMediaMsg",e.message)});
+ if(view==="cardmedia"&&role==="admin")loadBexServiceCardMedia().catch(e=>{msg("bexCardMediaMsg",e.message)});
+ if(view){const content=$("adminContent");if(content)content.scrollIntoView({behavior:"smooth",block:"start"})}
 }
 document.querySelectorAll("#adminNav [data-view]").forEach(b=>b.addEventListener("click",()=>showAdminView(b.dataset.view)));
 async function loadDashboard(){const {data:{session:s}}=await sb.auth.getSession();session=s;if(!s){$("dashboard").classList.add("hidden");$("authCard").classList.remove("hidden");$("signOut").classList.add("hidden");return}
@@ -380,6 +401,48 @@ $("newPhoto").onchange=()=>{const f=$("newPhoto").files[0];if(!f){$("photoPrevie
 $("createTherapist").onclick=async()=>{clearMsg("createMsg");try{const name=$("newName").value.trim(),phone=$("newPhone").value.trim(),experience_years=Number($("newExperience").value),gender=$("newGender").value;if(!name||phone.replace(/\D/g,"").length<10)throw new Error("Therapist का नाम और सही mobile number भरें।");if(!Number.isFinite(experience_years)||experience_years<0||experience_years>60)throw new Error("Experience 0 से 60 साल के बीच भरें।");let photo_url=null;const file=$("newPhoto").files[0];if(file){if(!file.type.startsWith("image/")||file.size>5242880)throw new Error("Photo 5 MB से छोटी image होनी चाहिए।");const path="therapists/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {error:upErr}=await sb.storage.from("therapist-photos").upload(path,file,{upsert:false,contentType:file.type});if(upErr)throw upErr;photo_url=sb.storage.from("therapist-photos").getPublicUrl(path).data.publicUrl}if(!$("newTherapistCode").value)generateTherapistCode();const d=await edge("admin-create-therapist",{display_name:name,phone,photo_url,experience_years,gender,therapist_code:$("newTherapistCode").value});msg("createMsg",d.message+" Unique ID: "+d.therapist.therapist_code);$("newName").value="";$("newPhone").value="";$("newGender").value="";$("newExperience").value="0";$("newPhoto").value="";$("newTherapistCode").value="";$("photoPreviewWrap").classList.add("hidden");await loadAdmin()}catch(e){msg("createMsg",e.message)}};
 $("makeLink").onclick=async()=>{clearMsg("linkMsg");$("linkOutput").classList.add("hidden");try{if(!$("therapistSelect").value)throw new Error("पहले therapist चुनें।");const d=await edge("admin-create-link",{therapist_id:$("therapistSelect").value});const link=location.origin+location.pathname.replace(/[^/]*$/,"")+"therapist-rating.html?token="+d.token;$("linkText").textContent=link;const t=d.therapist;const ratingText=t.average_rating===null?"अभी कोई approved rating नहीं":t.average_rating+"/5 ("+t.rating_count+" ratings)";const shareText="नमस्ते! BodyExpertX Therapist Profile\nName: "+t.display_name+"\nBodyExpertX ID: "+(t.therapist_code||"ID उपलब्ध नहीं")+"\nRating: "+ratingText+"\nExperience: "+Number(t.experience_years||0)+" years\n\nTherapist की photo और पूरी profile देखने तथा private feedback देने के लिए link खोलें: "+link;$("whatsappLink").href="https://wa.me/?text="+encodeURIComponent(shareText);$("linkOutput").classList.remove("hidden");msg("linkMsg","Link तैयार है। इसे customer को WhatsApp पर भेजें।")}catch(e){msg("linkMsg",e.message)}};
 $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText($("linkText").textContent);$("copyLink").textContent="Copied!"}catch(e){msg("linkMsg","Link को select करके copy करें।")}};
+
+async function loadBexServiceCardMedia(){
+ const list=$("bexCardMediaList");list.innerHTML='<div class="empty">Loading…</div>';
+ const {data,error}=await sb.from("bex_service_card_media").select("*").order("service_key").order("sort_order").order("created_at",{ascending:false});
+ if(error)throw error;
+ if(!data?.length){list.innerHTML='<div class="empty">अभी कोई service card media upload नहीं हुआ।</div>';return}
+ list.replaceChildren();
+ for(const item of data){
+  const card=document.createElement("article");card.className="item";
+  const h=document.createElement("h3");h.textContent=item.service_key+" · "+item.tier;card.append(h);
+  const title=document.createElement("p");title.className="muted small";title.textContent=item.title+" · "+item.media_type+" · "+(item.is_published?"Published":"Hidden");card.append(title);
+  const url=sb.storage.from("bex-website-media").getPublicUrl(item.storage_path).data.publicUrl;
+  if(item.media_type==="video"){const v=document.createElement("video");v.src=url;v.controls=true;v.preload="metadata";v.playsInline=true;v.style.cssText="width:min(100%,300px);max-height:320px;border-radius:12px;background:#111";card.append(v)}
+  else{const img=document.createElement("img");img.src=url;img.alt=item.title;img.style.cssText="width:min(100%,300px);max-height:260px;object-fit:contain;background:#f5f5f5;border-radius:12px";card.append(img)}
+  const actions=document.createElement("div");actions.className="row";
+  const toggle=document.createElement("button");toggle.className="btn alt";toggle.textContent=item.is_published?"Hide":"Publish";toggle.onclick=async()=>{try{const {error}=await sb.from("bex_service_card_media").update({is_published:!item.is_published}).eq("id",item.id);if(error)throw error;await loadBexServiceCardMedia()}catch(e){msg("bexCardMediaMsg",e.message)}};actions.append(toggle);
+  const del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=async()=>{if(!confirm("Is service card media ko delete karein?"))return;try{const {error}=await sb.from("bex_service_card_media").delete().eq("id",item.id);if(error)throw error;const {error:se}=await sb.storage.from("bex-website-media").remove([item.storage_path]);if(se)console.warn("Storage cleanup failed",se);await loadBexServiceCardMedia()}catch(e){msg("bexCardMediaMsg",e.message)}};actions.append(del);card.append(actions);list.append(card);
+ }
+}
+$("bexCardMediaUpload").onclick=async()=>{
+ const status=$("bexCardMediaMsg");status.classList.add("hidden");status.textContent="";
+ try{
+  if(role!=="admin")throw new Error("Sirf admin media upload kar sakta hai.");
+  const serviceKey=$("bexCardServiceKey").value.trim(),tier=$("bexCardTier").value,title=$("bexCardMediaTitle").value.trim(),file=$("bexCardMediaFile").files[0];
+  if(!serviceKey||!title||!file)throw new Error("Service name, media title aur file select karein.");
+  const isImage=file.type.startsWith("image/"),valid=["image/jpeg","image/png","image/webp","video/mp4","video/webm","video/quicktime"].includes(file.type);
+  if(!valid)throw new Error("JPG, PNG, WebP, MP4, WebM ya MOV file chunein.");
+  if(file.size>157286400)throw new Error("File 150 MB se badi hai.");
+  const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const safeKey=serviceKey.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"service";
+  const path="service-cards/"+safeKey+"/"+crypto.randomUUID()+"."+ext;
+  $("bexCardMediaUpload").disabled=true;$("bexCardMediaUpload").textContent="Uploading…";
+  const {error:up}=await sb.storage.from("bex-website-media").upload(path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});if(up)throw up;
+  const {error:ins}=await sb.from("bex_service_card_media").insert({service_key:serviceKey,tier,title,media_type:isImage?"image":"video",storage_path:path,mime_type:file.type,created_by:session.user.id,is_published:true});
+  if(ins){await sb.storage.from("bex-website-media").remove([path]);throw ins}
+  $("bexCardMediaTitle").value="";$("bexCardMediaFile").value="";
+  status.textContent="Service card media upload ho gaya aur library mein save hai.";status.classList.remove("hidden");
+  await loadBexServiceCardMedia();
+ }catch(e){status.textContent=e.message||"Upload nahi ho paya.";status.classList.remove("hidden")}
+ finally{$("bexCardMediaUpload").disabled=false;$("bexCardMediaUpload").textContent="Upload Card Media"}
+};
+$("bexCardMediaRefresh").onclick=()=>loadBexServiceCardMedia().catch(e=>msg("bexCardMediaMsg",e.message));
 
 async function loadBexWebsiteMedia(){
  const list=$("bexMediaList");list.innerHTML='<div class="empty">Loading…</div>';
