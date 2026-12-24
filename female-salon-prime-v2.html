@@ -625,7 +625,7 @@ img{max-width:100%}
 #services .bex-o3-package-card>strong{color:#f0d28a;font-size:18px;white-space:nowrap}
 #services .bex-o3-package-tag{font-size:9px;letter-spacing:.08em;color:#d8b568;font-weight:850}
 #services .bex-o3-package-card>button{grid-column:1/-1;justify-self:start;padding:9px 16px;border:0;border-radius:999px;background:#e8c982;color:#17130a;font-size:12px;font-weight:850}
-#services.bex-o3-product-mode .bex-layout-filters,#services.bex-o3-product-mode .bex-layout-chips{display:none!important}
+#bexLayoutFilters,.bex-layout-chips{display:none!important}
 @media(max-width:560px){#services .bex-o3-product-image-wrap{min-height:230px;padding:8px}#services .bex-o3-product-image-wrap>img{height:220px;max-width:250px}#services .bex-o3-product-name{padding:12px 13px}#services .bex-o3-product-name strong{font-size:15px}#services .bex-o3-package-card{padding:11px}}
 </style></head>
 <body>
@@ -734,9 +734,10 @@ function renderServices(){
  document.getElementById("services").classList.toggle("bex-o3-product-mode",showO3Product);
  o3Showcase.hidden=!showO3Product;
  if(showO3Product){
-  o3Showcase.innerHTML='<div class="bex-o3-product-stage"><div class="bex-o3-product-image-wrap"><img id="bexO3ProductImage" src="https://raw.githubusercontent.com/jitenderkusum8098-creator/Bodyexpertx/main/assets/o3plus-bridal-front.jpg" alt="O3+ Bridal Facial Kit product packaging"><div class="bex-o3-angle-controls"><button type="button" class="is-active" onclick="setO3ProductAngle(0)">Front</button><button type="button" onclick="setO3ProductAngle(1)">Alternate view</button></div></div><button type="button" class="bex-o3-product-name" aria-expanded="false" onclick="toggleO3ProductPackages(this)"><span><small>O3+ PROFESSIONAL</small><strong>O3+ Bridal Facial Kit</strong><em>View available packages</em></span><b class="bex-o3-chevron">⌄</b></button></div><div id="bexO3Packages" class="bex-o3-packages" hidden><div class="bex-o3-package-card"><div><span class="bex-o3-package-tag">BRIDAL · 9 STEPS</span><h3>O3+ Bridal Radiance &amp; Glow Facial</h3><p>Premium 9-step facial · Approx. 1 hr 15 mins</p></div><strong>₹1,999</strong><button type="button" onclick="addSalonService(1999,\'O3+ Bridal Radiance &amp; Glow Facial\')">Add to Cart</button></div></div>';
+  o3Showcase.innerHTML='<div class="bex-o3-product-stage"><div class="bex-o3-product-image-wrap"><img id="bexO3ProductImage" src="https://raw.githubusercontent.com/jitenderkusum8098-creator/Bodyexpertx/main/assets/o3plus-bridal-front.jpg" alt="O3+ Bridal Facial Kit product packaging" draggable="false"><div class="bex-o3-angle-controls"><button type="button" class="is-active" onclick="setO3ProductAngle(0)">Front</button><button type="button" onclick="setO3ProductAngle(1)">Side view</button></div></div><button type="button" class="bex-o3-product-name" aria-expanded="false" onclick="toggleO3ProductPackages(this)"><span><small>O3+ PROFESSIONAL</small><strong>O3+ Bridal Facial Kit</strong><em>Tap to explore facial packages</em></span><b class="bex-o3-chevron">⌄</b></button></div><div id="bexO3Packages" class="bex-o3-packages" hidden><div class="bex-o3-package-card"><div><span class="bex-o3-package-tag">BRIDAL · 9 STEPS</span><h3>O3+ Bridal Radiance &amp; Glow Facial</h3><p>O3+ Bridal Radiance & Glow · 9 steps · Approx. 1 hr 15 mins</p></div><strong>₹1,999</strong><button type="button" onclick="addSalonService(1999,\'O3+ Bridal Radiance &amp; Glow Facial\')">Add to Cart</button></div></div>';
  }
- const servicesToRender=showO3Product?visibleServices.filter(item=>item.name!=="O3+ Bridal Radiance & Glow Facial"):visibleServices;\n if(!servicesToRender.length){serviceBox.innerHTML='<p class="gender-price-note">No services in this category yet.</p>';}
+ const servicesToRender=showO3Product?visibleServices.filter(item=>item.name!=="O3+ Bridal Radiance & Glow Facial"):visibleServices;
+ if(!servicesToRender.length){serviceBox.innerHTML='<p class="gender-price-note">No services in this category yet.</p>';}
  else serviceBox.innerHTML=servicesToRender.map(item=>{
    const price=selectedCategory==="LUXE"?item.luxe:item.prime;
    const slug={"Rice Extract 10-Step Facial":"rice-facial","Korean Facial & Sokora Aftercare Duo":"korean-facial-duo","O3+ Shine & Glow Facial":"o3-glow-facial","Korean Mani & Pedi":"korean-mani-pedi","Full Arms + Full Legs + Underarms Waxing":"full-arms-legs-underarms","Full Arms, Underarms & Full Legs":"arms-underarms-legs"}[item.name];
@@ -1268,30 +1269,6 @@ html body #booking #cartItems .bex-salon-cart-row .bex-salon-line-total{
 
 
 
-<script id="bex-reference-layout-controls">
-(function(){
- const menu=document.getElementById("salonCategoryMenu"),box=document.getElementById("serviceCards");
- if(!menu||!box||document.getElementById("bexLayoutFilters"))return;
- const filters=document.createElement("div");filters.id="bexLayoutFilters";filters.className="bex-layout-filters";
- filters.innerHTML='<select id="bexLayoutConcern" aria-label="Filter by concern"><option value="all">Concerns · All</option><option value="glow">Glow & brightness</option><option value="hydration">Hydration</option><option value="hair">Hair removal</option><option value="nails">Nail care</option></select><select id="bexLayoutSkin" aria-label="Filter by skin type"><option value="all">Skin type · All</option><option value="oily">Oily</option><option value="dry">Dry</option><option value="normal">Normal</option><option value="combination">Combination</option></select>';
- const chips=document.createElement("div");chips.className="bex-layout-chips";chips.innerHTML='<button class="bex-layout-chip" type="button" data-mode="all" aria-pressed="true">Top Selling</button><button class="bex-layout-chip" type="button" data-mode="facial" aria-pressed="false">Premium Facial</button><button class="bex-layout-chip" type="button" data-mode="combo" aria-pressed="false">Combos</button>';
- menu.insertAdjacentElement("afterend",filters);filters.insertAdjacentElement("afterend",chips);
- let mode="all";
- function apply(){
-  const concern=document.getElementById("bexLayoutConcern").value,skin=document.getElementById("bexLayoutSkin").value;
-  box.querySelectorAll(".service").forEach(card=>{
-   const t=(card.innerText||"").toLowerCase(),isFacial=card.classList.contains("facial-service")||/facial/.test(t);
-   const concernOK=concern==="all"||(concern==="glow"&&/glow|radiance|bright/.test(t))||(concern==="hydration"&&/hydration|hydrated|moist/.test(t))||(concern==="hair"&&/waxing|hair removal/.test(t))||(concern==="nails"&&/mani|pedi|nail/.test(t));
-   const skinOK=skin==="all"||t.includes(skin);
-   const modeOK=mode==="all"||(mode==="facial"&&isFacial)||(mode==="combo"&&/duo|combo|\+/.test(t));
-   card.hidden=!(concernOK&&skinOK&&modeOK);
-  });
- }
- filters.addEventListener("change",apply);
- chips.addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;mode=b.dataset.mode;chips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));apply();});
- const observer=new MutationObserver(apply);observer.observe(box,{childList:true});
- apply();
-})();
-</script>
+
 <script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
 </body></html>
