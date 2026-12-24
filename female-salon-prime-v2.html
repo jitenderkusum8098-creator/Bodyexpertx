@@ -731,7 +731,7 @@ function renderServices(){
  const showO3Product=activeSalonCategory==="Facial"||activeSalonCategory==="O3+ Facial";
  let o3Showcase=document.getElementById("bexO3ProductShowcase");
  if(!o3Showcase){o3Showcase=document.createElement("section");o3Showcase.id="bexO3ProductShowcase";o3Showcase.className="bex-o3-product-view";categoryMenu.insertAdjacentElement("afterend",o3Showcase);}
- serviceBox.classList.toggle("bex-o3-product-mode",showO3Product);
+ document.getElementById("services").classList.toggle("bex-o3-product-mode",showO3Product);
  o3Showcase.hidden=!showO3Product;
  if(showO3Product){
   o3Showcase.innerHTML='<div class="bex-o3-product-stage"><div class="bex-o3-product-image-wrap"><img id="bexO3ProductImage" src="https://raw.githubusercontent.com/jitenderkusum8098-creator/Bodyexpertx/main/assets/o3plus-bridal-front.jpg" alt="O3+ Bridal Facial Kit product packaging"><div class="bex-o3-angle-controls"><button type="button" class="is-active" onclick="setO3ProductAngle(0)">Front</button><button type="button" onclick="setO3ProductAngle(1)">Alternate view</button></div></div><button type="button" class="bex-o3-product-name" aria-expanded="false" onclick="toggleO3ProductPackages(this)"><span><small>O3+ PROFESSIONAL</small><strong>O3+ Bridal Facial Kit</strong><em>View available packages</em></span><b class="bex-o3-chevron">⌄</b></button></div><div id="bexO3Packages" class="bex-o3-packages" hidden><div class="bex-o3-package-card"><div><span class="bex-o3-package-tag">BRIDAL · 9 STEPS</span><h3>O3+ Bridal Radiance &amp; Glow Facial</h3><p>Premium 9-step facial · Approx. 1 hr 15 mins</p></div><strong>₹1,999</strong><button type="button" onclick="addSalonService(1999,\'O3+ Bridal Radiance &amp; Glow Facial\')">Add to Cart</button></div></div>';
