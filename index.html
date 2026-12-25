@@ -2017,7 +2017,7 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     .select("id,section,title,description,media_type,storage_path,sort_order,created_at")
     .eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
    if(error)throw error;
-   const heroItems=(data||[]).filter(x=>x.section==="photos"&&x.media_type==="image"&&x.storage_path);
+   const heroItems=(data||[]).filter(x=>x.section==="hero"&&x.media_type==="image"&&x.storage_path);
    const hero=document.getElementById("bxHomeHeroCarousel");
    if(hero&&heroItems.length){
     const heroImg=hero.querySelector(":scope > img");
