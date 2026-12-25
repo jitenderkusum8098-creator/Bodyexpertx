@@ -1345,7 +1345,7 @@ body:has(#bexSalonProductGallery:not([hidden])) #bexSalonProductGallery .bex-sal
     '<div class="facial-card-image"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=900&q=90" alt="'+x.alt+'"></div>'+
     '<div class="service-body"><div class="facial-duration-row">◷ '+x.duration+'</div>'+
     '<h3>'+x.name+'</h3><p>'+x.desc+'</p>'+
-    (x.benefits?'<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0">'+x.benefits.map(function(v){return '<span style="display:flex;align-items:center;min-height:34px;padding:7px 9px;border:1px solid #8f7438;border-radius:10px;color:#e8d28b;font-size:12px;line-height:1.25">'+v+'</span>';}).join('')+'</div>':'')+
+    (x.benefits?'<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;row-gap:3px;margin:8px 0;color:#fff;font-size:12px;line-height:1.35">'+x.benefits.map(function(v){return '<span style="display:block;padding:0;border:0;background:none;color:#fff;font-size:12px;line-height:1.35">• '+v+'</span>';}).join('')+'</div>':'')+
     '<div class="facial-reviews">★ Customer reviews</div><div class="facial-steps">'+x.step+'</div>'+
     '<div class="facial-price-line">'+tier+' <strong>₹'+x.price.toLocaleString("en-IN")+'</strong>'+
     '<button class="btn small" type="button" onclick="addSalonService('+x.price+',\''+x.name.replace(/'/g,"\\'")+'\')">Add to Cart</button></div>'+
