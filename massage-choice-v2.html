@@ -124,6 +124,27 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 .quick-carousel-wrap{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden}
 .quick-carousel{display:flex;width:100%;max-width:100%;min-width:0;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-padding-inline:2px}
 .quick-card{flex-shrink:0}
+/* Refined mobile carousel presentation: one complete card per swipe */
+.quick-carousel-wrap{margin:8px 0 16px;padding:0;overflow:hidden}
+.quick-carousel-heading{margin:0 4px 12px;font-size:15px;line-height:1.35}
+.quick-carousel-heading span{font-size:11px;letter-spacing:.03em}
+.quick-carousel{gap:12px;padding:3px 3px 14px;scroll-snap-type:x mandatory;scroll-padding-inline:3px;overscroll-behavior-x:contain}
+.quick-card{flex:0 0 min(100%,310px);width:min(100%,310px);min-height:190px;padding:18px;gap:12px;border-radius:20px!important;scroll-snap-align:start;scroll-snap-stop:always}
+.quick-title{font-size:clamp(28px,8vw,34px);line-height:1.15}
+.quick-desc{font-size:14px;line-height:1.55;max-width:100%;overflow-wrap:anywhere}
+.quick-action{font-size:12px;padding-top:12px}
+.activity-quick-card{min-height:180px}
+.activity-quick-card strong{font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.activity-quick-card .quick-emoji{font-size:32px;line-height:1.2}
+.activity-quick-card .quick-desc{font-size:13px}
+.quick-card:focus{outline:none}
+.quick-card:focus-visible{outline:3px solid var(--gold2,#E8C982);outline-offset:2px}
+@media(max-width:430px){
+ .quick-carousel-wrap{margin:6px 0 14px}
+ .quick-card{flex-basis:100%;width:100%;min-height:178px;padding:17px}
+ .activity-quick-card{min-height:170px}
+ .quick-carousel-heading{font-size:14px}
+}
 </style>
 </head>
 <body>
