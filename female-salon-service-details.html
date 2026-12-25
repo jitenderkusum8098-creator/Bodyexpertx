@@ -47,15 +47,15 @@ if (!s) {
   root.innerHTML = '<section class="section"><h2>Service not found</h2><p>Please return to the Female Salon service menu and select a service.</p><a class="btn secondary" href="' + menuUrl + '">Back to services</a></section>';
 } else if (key === "o3-bridal-radiance") {
   const steps = [
-    ["Skin preparation & cleansing","Dampen the face, apply Brightening Cleansing Foam, gently cleanse with circular movements and rinse."],
-    ["D-Tan Pack","Apply evenly, leave for up to 10 minutes, then wipe off."],
-    ["Brightening Tonic","Apply and gently tap until absorbed."],
-    ["Professional facial massage","Apply Brightening Massage Cream. Your BodyExpertX female salon partner uses smooth, rhythmic circular movements over the forehead, cheeks and jawline, with controlled gentle pressure and attention to your comfort."],
-    ["Brightening Serum","Apply evenly and massage gently until absorbed."],
-    ["Power Mask 2030","Mix Facial Power Mask Gel 2030 with Power Mask Powder 2030 into a smooth paste. Apply for 15–20 minutes, then peel off."],
-    ["Arbutin Gel Serum","Apply and massage gently until absorbed."],
-    ["Arbutin Mask","Mix 20g powder with 30ml water (1:2 ratio). Apply for 15–20 minutes, then peel off."],
-    ["Brightening Cream SPF 30","Finish with Brightening Cream SPF 30."]
+    ["Brightening Cleansing Foam","Apply to a damp face, massage in circular motions and rinse off."],
+    ["D-Tan Pack","Apply to the face, leave for up to 10 minutes and wipe off."],
+    ["Brightening Tonic","Apply to the face and tap gently until absorbed."],
+    ["Brightening Massage Cream","Apply to the face and massage in circular motions."],
+    ["Brightening Serum","Apply to the face and massage until absorbed."],
+    ["Facial Power Mask Gel 2030 + Power Mask Powder 2030","Mix together to form a smooth paste. Apply for 15–20 minutes and peel off."],
+    ["Arbutin Gel Serum","Apply to the face and massage until absorbed."],
+    ["Arbutin Mask","Mix with water in a 1:2 ratio (20g + 30ml). Apply for 15–20 minutes and peel off."],
+    ["Brightening Cream SPF 30","Use as the final step to seal the facial."]
   ];
   const stepMarkup = steps.map((step,i) => '<li><span class="step-number">' + String(i+1).padStart(2,"0") + '</span><div><h3>' + escapeHtml(step[0]) + '</h3><p>' + escapeHtml(step[1]) + '</p></div></li>').join("");
   const ingredientMarkup = (s.ingredients || []).map(item => '<h3 style="color:var(--gold2);margin:14px 0 4px">' + escapeHtml(item.name) + '</h3><p>' + escapeHtml(item.description) + '</p>').join("");
@@ -63,14 +63,18 @@ if (!s) {
     <article class="hero"><div class="body">
       <span class="tag">${tier} · FEMALE SALON · HOME VISIT</span>
       <h1 class="title">${escapeHtml(s.name)}</h1>
-      <p class="desc">O3+ Bridal Facial Kit for Radiant &amp; Glowing Skin</p>
+      <p class="desc">O3+ Bridal Facial Kit for Radiant &amp; Glowing Skin (120g, Single Use)</p>
       <div class="price"><strong>${escapeHtml(s.price)}</strong><span style="color:var(--muted)">${escapeHtml(s.time)}</span></div>
-      <section class="section"><h2>Suitable Skin Type</h2><p><strong style="color:var(--gold2)">All Skin Types</strong> — as stated in the product information.</p></section>
-      <section class="section"><h2>Benefits</h2><ul><li>Hydrating</li><li>Lightening</li><li>Brightening</li><li>Cleansing</li></ul><p class="note">These are the benefits stated in the O3+ kit information.</p></section>
+      <section class="section"><h2>Benefits</h2><ul>
+        <li>Brightens the skin.</li><li>Intensive hydration and moisturization.</li>
+        <li>Anti-aging benefits.</li><li>Promotes a healthy glow.</li>
+        <li>Helps remove dull, tanned and pigmented skin.</li>
+        <li>Hydrating, Lightening, Brightening and Cleansing.</li>
+      </ul></section>
+      <section class="section"><h2>Suitable Skin Type</h2><p><strong style="color:var(--gold2)">All Skin Types</strong></p></section>
+      <section class="section"><h2>Number of Steps</h2><p><strong style="color:var(--gold2)">10-step regimen</strong> is stated in the product highlights. The Directions shown on the product listing contain <strong>9 numbered application steps</strong>, listed below.</p></section>
+      <section class="section"><h2>Directions – 9 Listed Steps</h2><ol class="steps">${stepMarkup}</ol></section>
       <section class="section"><h2>Key Ingredients</h2>${ingredientMarkup}</section>
-      <section class="section"><h2>How Your BodyExpertX Female Salon Partner Performs the Facial</h2><ol class="steps">${stepMarkup}</ol></section>
-      <section class="section"><h2>Special Attention to Professional Facial Massage</h2><p>The massage is performed with O3+ Brightening Massage Cream. The partner works across the forehead, cheeks and jawline using smooth, rhythmic, controlled circular movements. She maintains gentle, comfortable pressure and avoids hurried rubbing, giving attention to the customer's comfort.</p><p>This careful, hands-on approach is an important part of the BodyExpertX facial experience.</p></section>
-      <section class="section"><h2>About the O3+ Bridal Facial Kit</h2><p>${escapeHtml(s.about)}</p><p class="note">The product information describes a 10-step regimen, while the listed application directions contain nine main stages.</p></section>
       <div class="actions"><a class="btn primary" href="${menuUrl}">Book this facial</a><a class="btn secondary" href="${menuUrl}">Back to services</a></div>
     </div></article>`;
 } else {
@@ -89,6 +93,6 @@ if (!s) {
     </div></article>`;
 }
 
-</script>>
+</script>
 <script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
 </body></html>
