@@ -1342,10 +1342,36 @@ html body #booking #cartItems .bex-salon-cart-row .bex-salon-line-total{
  html body #booking #cartItems .bex-salon-cart-row .bex-salon-quantity button{flex-basis:29px!important;width:29px!important;min-width:29px!important;max-width:29px!important;height:29px!important;min-height:29px!important}
  html body #booking #cartItems .bex-salon-cart-row .bex-salon-line-total{font-size:18px!important}
 }
+
+/* Facial product photos: larger carousel tiles and tap-to-zoom viewer */
+.bex-facial-brand-card{flex:0 0 calc((100% - 10px)/2)!important}
+.bex-facial-brand-thumb{aspect-ratio:1/1!important;overflow:hidden!important;cursor:zoom-in!important;touch-action:manipulation}
+.bex-facial-brand-uploaded{inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;transform:scale(1.32)!important;transform-origin:center!important;cursor:zoom-in!important}
+.bex-facial-brand-card strong{font-size:clamp(14px,3.8vw,17px)!important;padding:10px 2px 4px!important}
+.bex-facial-image-viewer{position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.94);box-sizing:border-box}
+.bex-facial-image-viewer.is-open{display:flex}
+.bex-facial-image-viewer img{display:block;max-width:100%;max-height:82vh;width:auto;height:auto;object-fit:contain;border:1px solid #d8b75f;border-radius:14px;background:#151515;box-shadow:0 12px 50px rgba(0,0,0,.6)}
+.bex-facial-image-viewer button{position:absolute;top:18px;right:18px;width:44px;height:44px;border:1px solid #d8b75f;border-radius:50%;background:#17130a;color:#f2d58c;font-size:30px;line-height:1;cursor:pointer}
+@media(min-width:700px){.bex-facial-brand-card{flex-basis:calc((100% - 20px)/3)!important}.bex-facial-brand-thumb{aspect-ratio:1/1.05!important}}
 </style>
 
 
 
 
 <script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
+
+<script id="bex-facial-product-image-viewer">
+(function(){
+ if(window.__bexFacialViewerReady)return;window.__bexFacialViewerReady=true;
+ const viewer=document.createElement("div");viewer.className="bex-facial-image-viewer";viewer.id="bexFacialImageViewer";viewer.setAttribute("role","dialog");viewer.setAttribute("aria-modal","true");viewer.setAttribute("aria-label","Facial product image preview");
+ const image=document.createElement("img");image.alt="Facial product enlarged view";
+ const close=document.createElement("button");close.type="button";close.setAttribute("aria-label","Close image");close.textContent="×";
+ viewer.append(image,close);document.body.appendChild(viewer);
+ function hide(){viewer.classList.remove("is-open");image.removeAttribute("src");document.body.style.overflow="";}
+ function show(source,alt){image.src=source;image.alt=alt||"Facial product enlarged view";viewer.classList.add("is-open");document.body.style.overflow="hidden";}
+ document.addEventListener("click",function(event){const img=event.target.closest(".bex-facial-brand-uploaded");if(img&&img.currentSrc){event.preventDefault();show(img.currentSrc,img.alt);}});
+ close.addEventListener("click",hide);viewer.addEventListener("click",function(event){if(event.target===viewer)hide();});document.addEventListener("keydown",function(event){if(event.key==="Escape"&&viewer.classList.contains("is-open"))hide();});
+ document.addEventListener("error",function(event){if(event.target.matches&&event.target.matches(".bex-facial-brand-uploaded")){event.target.style.display="none";}},true);
+})();
+</script>
 </body></html>
