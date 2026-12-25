@@ -1045,6 +1045,17 @@ selectedDepartment="SALON";activeSalonCategory="";document.getElementById("tierE
  function paint(category){
   const box=document.getElementById("serviceCards");if(!box)return;
   const items=(!category||category==="All")?data:data.filter(x=>category==="O3+ Facial"?x.name==="O3+ Shine & Glow Facial":category==="Korean Glow"?x.name==="Korean Facial & Sokora Aftercare Duo":category==="Mani-Pedi Care"?x.category==="Mani-Pedi":x.category===category);
+  const brandPanel=document.getElementById("bexO3ProductShowcase");
+  const showBrands=category==="Facial";
+  if(brandPanel){
+   brandPanel.hidden=!showBrands;
+   brandPanel.style.setProperty("display",showBrands?"block":"none","important");
+   brandPanel.style.setProperty("visibility","visible","important");
+   if(showBrands){
+    const brands=["O3+","VLCC","Lotus Herbals","Kaya","Mamaearth","POND’S","Neutrogena","Simple","Lakmé"];
+    brandPanel.innerHTML='<div class="bex-facial-brand-head"><h3>Facial Brands</h3><span>Swipe to explore</span></div><div class="bex-facial-brand-carousel-wrap"><button class="bex-facial-brand-arrow" type="button" aria-label="Previous brands" onclick="scrollFacialBrands(-1)">‹</button><div class="bex-facial-brand-track" id="bexFacialBrandTrack">'+brands.map((name,index)=>'<article class="bex-facial-brand-card"><span class="bex-facial-brand-thumb" data-brand-index="'+index+'" role="img" aria-label="'+name+' facial products"></span><strong>'+name+'</strong></article>').join("")+'</div><button class="bex-facial-brand-arrow" type="button" aria-label="Next brands" onclick="scrollFacialBrands(1)">›</button></div><div class="bex-facial-brand-dots" id="bexFacialBrandDots"><button class="active" type="button" aria-label="Brand page 1" onclick="goFacialBrandPage(0)"></button><button type="button" aria-label="Brand page 2" onclick="goFacialBrandPage(1)"></button><button type="button" aria-label="Brand page 3" onclick="goFacialBrandPage(2)"></button></div>';
+   }
+  }
   box.style.setProperty("display","grid","important");box.style.setProperty("visibility","visible","important");box.style.setProperty("opacity","1","important");
   box.innerHTML=items.length?items.map(x=>'<article class="service bex-salon-premium-card"><div class="bex-card-hero"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=900&q=90" alt="'+x.alt+'"><span class="bex-card-duration">◷ '+x.duration+'</span></div><div class="service-body"><div class="bex-card-kicker">'+x.category.toUpperCase()+' · SALON</div><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="bex-card-review"><span class="star">★</span><span>Customer reviews</span></div><div class="bex-card-badges"><span>'+(x.badges&&x.badges[0]?x.badges[0]:'Service')+'</span></div><div class="bex-card-purchase"><div class="bex-salon-price"><span>PRIME</span><b>₹'+x.price.toLocaleString("en-IN")+'</b></div><button class="btn small bex-add-salon" type="button">Add to Cart</button></div><a class="bex-salon-view-all" href="female-salon-service-details.html?service='+x.slug+'&tier=PRIME">View Details ↗</a></div></article>').join(""):'<p class="bex-category-empty">Services coming soon in this category.</p>';
  }
