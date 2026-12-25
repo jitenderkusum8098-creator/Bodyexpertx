@@ -163,6 +163,25 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
  .activity-quick-card strong{font-size:13px}
  .quick-desc{font-size:11px}
 }
+/* Extra-compact two-up carousel cards */
+.quick-carousel-wrap{margin:4px 0 10px}
+.quick-carousel-heading{margin-bottom:8px;font-size:13px}
+.quick-carousel{gap:8px;padding:2px 2px 9px}
+.quick-card{flex:0 0 calc((100% - 8px)/2);width:calc((100% - 8px)/2);min-height:132px;padding:10px;gap:6px;border-radius:15px!important}
+.quick-kicker{font-size:8px;letter-spacing:.09em}
+.quick-title{font-size:clamp(18px,5vw,23px);line-height:1.1}
+.quick-desc{font-size:10px;line-height:1.3}
+.quick-action{font-size:9px;padding-top:5px;letter-spacing:0}
+.activity-quick-card{min-height:145px;gap:6px}
+.activity-quick-card strong{font-size:12px;line-height:1.25}
+.activity-quick-card .quick-emoji{font-size:22px}
+.activity-quick-card .quick-desc{font-size:10px;line-height:1.3}
+@media(max-width:380px){
+ .quick-card{min-height:124px;padding:9px}
+ .activity-quick-card{min-height:138px}
+ .activity-quick-card strong{font-size:11px}
+ .quick-desc{font-size:9px}
+}
 </style>
 </head>
 <body>
