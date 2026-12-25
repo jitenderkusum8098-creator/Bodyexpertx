@@ -698,7 +698,7 @@ function renderServices(){
     return '<article class="service facial-service">'+
      '<div class="facial-card-image"><img loading="lazy" src="https://images.unsplash.com/'+item.img+'?auto=format&fit=crop&w=900&q=90" alt="'+item.alt+'"></div>'+
      '<div class="service-body"><div class="facial-duration-row">◷ '+duration+'</div>'+
-     '<div class="tag">FACIAL · SALON</div><h3>'+item.name+'</h3><p>'+item.desc+'</p>'+
+     '<h3>'+item.name+'</h3><p>'+item.desc+'</p>'+
      '<div class="facial-reviews">★ Customer reviews</div><div class="facial-steps">'+steps+'</div>'+
      '<div class="facial-price-line">'+selectedCategory+' <strong>'+money(price)+'</strong></div>'+
      '<div class="bex-card-cart-control"><button class="btn small" type="button" onclick="addSalonService('+price+',\''+item.name+'\')">Add to Cart</button></div>'+
@@ -984,7 +984,7 @@ selectedDepartment="SALON";activeSalonCategory="";document.getElementById("tierE
   });
   const brandPanel=document.getElementById("bexO3ProductShowcase");if(brandPanel){brandPanel.hidden=true;brandPanel.style.setProperty("display","none","important");}
   box.style.setProperty("display","grid","important");box.style.setProperty("visibility","visible","important");box.style.setProperty("opacity","1","important");
-  box.innerHTML=items.length?items.map(x=>'<article class="service bex-salon-premium-card"><div class="bex-card-hero"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=900&q=90" alt="'+x.alt+'"><span class="bex-card-duration">◷ '+x.duration+'</span></div><div class="service-body"><div class="bex-card-kicker">'+x.category.toUpperCase()+' · SALON</div><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="bex-card-review"><span class="star">★</span><span>Customer reviews</span></div><div class="bex-card-badges"><span>'+(x.badges&&x.badges[0]?x.badges[0]:'Service')+'</span></div><div class="bex-card-purchase"><div class="bex-salon-price"><span>PRIME</span><b>₹'+x.price.toLocaleString("en-IN")+'</b></div><button class="btn small bex-add-salon" type="button">Add to Cart</button></div><a class="bex-salon-view-all" href="female-salon-service-details.html?service='+x.slug+'&tier=PRIME">View Details ↗</a></div></article>').join(""):'<p class="bex-category-empty">Services coming soon in this category.</p>';
+  box.innerHTML=items.length?items.map(x=>'<article class="service bex-salon-premium-card"><div class="bex-card-hero"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=900&q=90" alt="'+x.alt+'"><span class="bex-card-duration">◷ '+x.duration+'</span></div><div class="service-body"><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="bex-card-review"><span class="star">★</span><span>Customer reviews</span></div><div class="bex-card-badges"><span>'+(x.badges&&x.badges[0]?x.badges[0]:'Service')+'</span></div><div class="bex-card-purchase"><div class="bex-salon-price"><span>PRIME</span><b>₹'+x.price.toLocaleString("en-IN")+'</b></div><button class="btn small bex-add-salon" type="button">Add to Cart</button></div><a class="bex-salon-view-all" href="female-salon-service-details.html?service='+x.slug+'&tier=PRIME">View Details ↗</a></div></article>').join(""):'<p class="bex-category-empty">Services coming soon in this category.</p>';
   renderSalonProductGallery(category||"All");
  }
  window.selectSalonServiceCategory=function(category){window.activeSalonCategory=category||"All";paint(window.activeSalonCategory);document.querySelectorAll("#salonCategoryMenu .salon-category-card").forEach(function(btn){btn.setAttribute("aria-pressed",String(bexSalonNorm(btn.dataset.category)===bexSalonNorm(window.activeSalonCategory)));});const heading=document.querySelector(".all-services-heading");if(heading)heading.textContent=window.activeSalonCategory==="All"?"All Salon Services":window.activeSalonCategory+" Services";document.getElementById("serviceMenuTitle").textContent=window.activeSalonCategory==="All"?"All Salon Services":window.activeSalonCategory+" Services";};
@@ -1319,7 +1319,7 @@ body:has(#bexSalonProductGallery:not([hidden])) #bexSalonProductGallery .bex-sal
    return '<article class="service facial-service bex-salon-premium-card">'+
     '<div class="facial-card-image"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=900&q=90" alt="'+x.alt+'"></div>'+
     '<div class="service-body"><div class="facial-duration-row">◷ '+x.duration+'</div>'+
-    '<div class="tag">'+x.category.toUpperCase()+' · SALON</div><h3>'+x.name+'</h3><p>'+x.desc+'</p>'+
+    '<h3>'+x.name+'</h3><p>'+x.desc+'</p>'+
     '<div class="facial-reviews">★ Customer reviews</div><div class="facial-steps">'+x.step+'</div>'+
     '<div class="facial-price-line">'+tier+' <strong>₹'+x.price.toLocaleString("en-IN")+'</strong>'+
     '<button class="btn small" type="button" onclick="addSalonService('+x.price+',\''+x.name.replace(/'/g,"\\'")+'\')">Add to Cart</button></div>'+
