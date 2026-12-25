@@ -213,6 +213,24 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
  .activity-quick-card strong{font-size:11px}
  .quick-desc{font-size:9px}
 }
+/* Visually group each booking path with its own choices */
+.booking-choice-group{display:flex;flex-direction:column;gap:10px;min-width:0;width:100%;padding:12px;border:1px solid #51472f;border-radius:21px;background:linear-gradient(145deg,rgba(35,33,28,.94),rgba(20,20,19,.98));box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.booking-choice-group>.choice{width:100%;border:0!important;border-radius:14px!important;background:rgba(255,255,255,.035)!important;padding:9px!important;box-shadow:none!important}
+.booking-choice-group>.choice .art{width:64px;height:64px;flex:0 0 64px;font-size:27px}
+.booking-choice-group>.choice h2{font-size:15px;line-height:1.25}
+.booking-choice-group>.choice p{font-size:11px;line-height:1.4}
+.booking-choice-group .quick-carousel-wrap{margin:0;width:100%}
+.booking-choice-group .quick-carousel-heading{margin:0 2px 7px;font-size:12px}
+.booking-choice-group .quick-carousel{padding-bottom:3px}
+.booking-choice-group .quick-card{min-height:112px}
+.activity-booking-group{border-color:#51472f}
+.activity-booking-group .activity-quick-card{min-height:125px}
+@media(max-width:380px){
+ .booking-choice-group{padding:9px;gap:8px;border-radius:18px}
+ .booking-choice-group>.choice .art{width:56px;height:56px;flex-basis:56px;font-size:24px}
+ .booking-choice-group>.choice h2{font-size:13px}
+ .booking-choice-group>.choice p{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -223,6 +241,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
     <h1 class="title">How Would You Like to Book Your Massage?</h1>
     <p class="sub">Choose the booking path that suits you. Both PRIME and LUXE options will be available.</p>
     <div class="cards">
+      <div class="booking-choice-group direct-booking-group">
       <button class="choice" id="direct">
         <div class="art" aria-hidden="true">🛏️</div><div><h2>Book a Massage Directly</h2><p>If you already know which massage you want, go straight to our services and booking.</p></div>
       </button>
@@ -241,6 +260,8 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
           </a>
         </div>
       </div>
+      </div>
+      <div class="booking-choice-group activity-booking-group">
       <button class="choice" id="guided">
         <div class="art" aria-hidden="true">🏃</div><div><h2>Choose a Massage Based on Your Activity</h2><p>Select your activity or need to learn which muscle groups may be focused on during your session.</p></div>
       </button>
@@ -252,6 +273,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
           <button class="quick-card activity-quick-card" type="button" data-need="sports"><span class="quick-emoji">🏅</span><strong>Gym / Sports Recovery</strong><span class="quick-desc">Explore options based on your activity.</span><span class="quick-action">CHOOSE <b>→</b></span></button>
           <button class="quick-card activity-quick-card" type="button" data-need="help"><span class="quick-emoji">🧑‍⚕️</span><strong>Help Choosing a Massage</strong><span class="quick-desc">Get guidance on choosing an option.</span><span class="quick-action">CHOOSE <b>→</b></span></button>
         </div>
+      </div>
       </div>
     </div>
     <p class="city-note"><strong>Service Area:</strong> This BodyExpertX booking service is currently available only to customers in Delhi. Your service address must be within Delhi.</p>
