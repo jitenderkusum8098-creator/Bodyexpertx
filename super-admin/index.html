@@ -243,7 +243,7 @@ body[data-current-page="zones"] #page-zones .cardhead{display:flex!important;ali
 
 </section>
 <section id="page-facial-brands" class="hidden">
-<div class="card"><div class="cardhead"><div><h3>💄 Facial Brand Product Photos</h3><p class="small muted">यहाँ से Facial Brands carousel की हर तस्वीर अलग-अलग बदलें या हटाएँ। बदलाव PRIME और LUXE दोनों पर दिखेंगे।</p></div><button type="button" class="btn" id="facialBrandReload">↻ Refresh</button></div>
+<div class="card"><div class="cardhead"><div><h3>💄 Facial Brand Product Photos</h3><p class="small muted">Product photo upload करें। AI background हटाकर केवल product को BodyExpertX के अपने background पर दिखाएगा। Brand name भी यहीं बदलें। PRIME और LUXE दोनों पर लागू होगा।</p></div><button type="button" class="btn" id="facialBrandReload">↻ Refresh</button></div>
 <div class="msg hidden" id="facialBrandMsg" role="status"></div>
 <div class="grid" id="facialBrandAdminGrid"><div class="empty">Brand photos load हो रही हैं…</div></div>
 </div></section>
@@ -426,25 +426,50 @@ const FACIAL_BRAND_ITEMS=[
  {slug:"simple",name:"Simple",label:"Simple facial product photo"},
  {slug:"lakme",name:"Lakmé",label:"Lakmé facial product photo"}
 ];
+const FACIAL_BRAND_META_PATH="facial-brands/brands.json";
+async function loadFacialBrandNames(){
+ try{const response=await fetch(db.storage.from("bex-website-media").getPublicUrl(FACIAL_BRAND_META_PATH).data.publicUrl+"?v="+Date.now());if(response.ok){const names=await response.json();FACIAL_BRAND_ITEMS.forEach(item=>{if(typeof names[item.slug]==="string"&&names[item.slug].trim())item.name=names[item.slug].trim()})}}catch(e){console.warn("Facial brand names could not be loaded",e)}
+}
+async function saveFacialBrandNames(){
+ const names=Object.fromEntries(FACIAL_BRAND_ITEMS.map(item=>[item.slug,item.name]));
+ const {error}=await db.storage.from("bex-website-media").upload(FACIAL_BRAND_META_PATH,new Blob([JSON.stringify(names)],{type:"application/json"}),{upsert:true,contentType:"application/json",cacheControl:"0"});
+ if(error)throw error;
+}
 function facialBrandPath(item){return "facial-brands/"+item.slug+".webp"}
 function facialBrandPublicUrl(item){return db.storage.from("bex-website-media").getPublicUrl(facialBrandPath(item)).data.publicUrl}
+let facialBgRemoverPromise=null;
+async function facialRemoveBackground(file,onProgress){
+ if(!facialBgRemoverPromise)facialBgRemoverPromise=import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm").then(mod=>mod.default||mod.removeBackground);
+ const removeBackground=await facialBgRemoverPromise;
+ if(typeof removeBackground!=="function")throw Error("AI background remover load नहीं हुआ।");
+ return await removeBackground(file,{model:"isnet_quint8",output:{format:"image/webp",quality:.92},progress:(key,current,total)=>{if(onProgress&&total)onProgress(Math.round(current/total*100))}});
+}
 async function loadFacialBrandAdmin(){
  const grid=$("facialBrandAdminGrid");if(!grid)return;
- grid.innerHTML='<div class="empty">Brand photos check हो रही हैं…</div>';
- grid.innerHTML=FACIAL_BRAND_ITEMS.map(item=>'<div class="card" style="display:flex;flex-direction:column;gap:10px;min-width:0"><div style="font-weight:800">'+esc(item.name)+'</div><img data-brand-preview="'+item.slug+'" src="'+esc(facialBrandPublicUrl(item))+'?v='+Date.now()+'" alt="'+esc(item.label)+'" style="width:100%;height:150px;object-fit:contain;background:#fff;border-radius:12px" onerror="this.style.display=\'none\'"><div class="small muted">JPG / PNG / WebP · अधिकतम 8 MB</div><input type="file" accept="image/jpeg,image/png,image/webp" data-brand-file="'+item.slug+'"><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary" data-brand-upload="'+item.slug+'">Upload / Change Photo</button><button type="button" class="danger" data-brand-delete="'+item.slug+'">Delete Photo</button></div></div>').join("");
+ await loadFacialBrandNames();
+ grid.innerHTML=FACIAL_BRAND_ITEMS.map(item=>'<div class="card" style="display:flex;flex-direction:column;gap:10px;min-width:0"><img data-brand-preview="'+item.slug+'" src="'+esc(facialBrandPublicUrl(item))+'?v='+Date.now()+'" alt="'+esc(item.label)+'" style="width:100%;height:150px;object-fit:contain;background:#171717;border:1px solid #b8944b;border-radius:12px" onerror="this.style.display=\'none\'"><label>Brand Name</label><input type="text" maxlength="50" value="'+esc(item.name)+'" data-brand-name="'+item.slug+'"><div class="small muted">Product photo: JPG / PNG / WebP · अधिकतम 8 MB. AI background removal के बाद transparent WebP बनेगी।</div><input type="file" accept="image/jpeg,image/png,image/webp" data-brand-file="'+item.slug+'"><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="gold" data-brand-save="'+item.slug+'">Save Brand Name</button><button type="button" class="primary" data-brand-upload="'+item.slug+'">Remove Background & Upload</button><button type="button" class="danger" data-brand-delete="'+item.slug+'">Delete Photo</button></div></div>').join("");
+ grid.querySelectorAll("[data-brand-save]").forEach(btn=>btn.onclick=async()=>{
+  const item=FACIAL_BRAND_ITEMS.find(x=>x.slug===btn.dataset.brandSave),field=grid.querySelector('[data-brand-name="'+item.slug+'"]');
+  try{const name=field.value.trim();if(!name)throw Error("Brand name खाली नहीं हो सकता।");item.name=name;btn.disabled=true;btn.textContent="Saving…";await saveFacialBrandNames();showMsg("facialBrandMsg",name+" का नाम save हो गया। PRIME और LUXE दोनों में दिखेगा।")}
+  catch(e){showMsg("facialBrandMsg",e.message||"Brand name save नहीं हुआ।",true)}
+  finally{btn.disabled=false;btn.textContent="Save Brand Name"}
+ });
  grid.querySelectorAll("[data-brand-upload]").forEach(btn=>btn.onclick=async()=>{
   const item=FACIAL_BRAND_ITEMS.find(x=>x.slug===btn.dataset.brandUpload),input=grid.querySelector('[data-brand-file="'+item.slug+'"]'),file=input?.files?.[0];
   try{
-   if(!file)throw Error("पहले "+item.name+" की फोटो चुनें।");
+   if(!file)throw Error("पहले "+item.name+" की product photo चुनें।");
    if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("केवल JPG, PNG या WebP फोटो चुनें।");
    if(file.size>8*1024*1024)throw Error("फोटो 8 MB से छोटी होनी चाहिए।");
-   btn.disabled=true;btn.textContent="Uploading…";clearMsg("facialBrandMsg");
-   const bitmap=await createImageBitmap(file);const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;canvas.getContext("2d").drawImage(bitmap,0,0);bitmap.close();const webp=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.9));if(!webp)throw Error("Image को WebP में convert नहीं कर पाए।");const {error}=await db.storage.from("bex-website-media").upload(facialBrandPath(item),webp,{upsert:true,contentType:"image/webp",cacheControl:"0"});
+   btn.disabled=true;btn.textContent="AI processing…";clearMsg("facialBrandMsg");
+   const webp=await facialRemoveBackground(file,p=>{btn.textContent="Removing background "+p+"%…"});
+   if(!webp||webp.size<100)throw Error("Background removal से valid image नहीं बनी।");
+   btn.textContent="Uploading…";
+   const {error}=await db.storage.from("bex-website-media").upload(facialBrandPath(item),webp,{upsert:true,contentType:"image/webp",cacheControl:"0"});
    if(error)throw error;
-   showMsg("facialBrandMsg",item.name+" की फोटो upload हो गई। PRIME और LUXE दोनों में दिखेगी।");
+   showMsg("facialBrandMsg",item.name+" की product photo से background हटाकर upload कर दी गई। BodyExpertX का अपना background दिखेगा।");
    await loadFacialBrandAdmin();
-  }catch(e){showMsg("facialBrandMsg",e.message||"Photo upload नहीं हुई।",true)}
-  finally{btn.disabled=false;btn.textContent="Upload / Change Photo"}
+  }catch(e){showMsg("facialBrandMsg",(e.message||"Photo upload नहीं हुई।")+" अगर पहली बार है तो AI model load होने के लिए internet और कुछ समय चाहिए।",true)}
+  finally{btn.disabled=false;btn.textContent="Remove Background & Upload"}
  });
  grid.querySelectorAll("[data-brand-delete]").forEach(btn=>btn.onclick=async()=>{
   const item=FACIAL_BRAND_ITEMS.find(x=>x.slug===btn.dataset.brandDelete);
