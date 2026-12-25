@@ -683,7 +683,7 @@ const services=[
 {name:"BodyExpertX Signature Gym Recovery",desc:"A recovery-focused massage for active people and gym-goers.",p60:899,p90:1299,img:"photo-1517836357463-d25dfeac3438"}
 ];
 const addons=[{name:"Head Massage",desc:"A short session focused on head and scalp comfort.",minutes:20,price:199,img:"photo-1599447421416-3414500d18a5"},{name:"Foot Massage",desc:"A relaxing session focused on tired feet.",minutes:20,price:199,img:"photo-1518611012118-696072aa579a"},{name:"Head & Shoulder Massage",desc:"Focused care for head, neck and shoulder tension.",minutes:40,price:449,img:"photo-1544161515-4ab6ce6db874"}];
-let cart=[],couponApplied=false,offerMode=false,appliedCoupon="",selectedCategory="PRIME",selectedDepartment="SALON",activeSalonCategory="";
+let cart=[],couponApplied=false,offerMode=false,appliedCoupon="",selectedCategory="PRIME",selectedDepartment="SALON",activeSalonCategory="";const bxPackageParams=new URLSearchParams(location.search),bxPackageName=(bxPackageParams.get("package")||"").trim(),bxPackagePrice=Number(bxPackageParams.get("package_price")||0);
 const money=n=>"₹"+n.toLocaleString("en-IN");
 const photo=(id,w=720)=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+w+"&q=80";
 function selectDepartment(department){selectedDepartment="SALON";document.getElementById("tierChooser").hidden=false;document.getElementById("tierEyebrow").textContent="SALON EXPERIENCE";document.getElementById("tierDescription").textContent="Choose PRIME or LUXE to view salon services and booking.";document.getElementById("primeDescription").textContent="Haircut ₹120 · Shaving ₹80 · Combo ₹180.";document.getElementById("luxeDescription").textContent="Haircut ₹160 · Shaving ₹120 · Combo ₹259.";document.getElementById("primePrice").textContent="Haircut ₹120 · Shaving ₹80 · Combo ₹180";document.getElementById("luxePrice").textContent="Haircut ₹160 · Shaving ₹120 · Combo ₹259";document.getElementById("tierNote").textContent="Home Visit only · Female Beautician · Prices match your screenshots.";selectCategory(selectedCategory,false);document.getElementById("tierChooser").scrollIntoView({behavior:"smooth",block:"start"});}
@@ -790,7 +790,7 @@ function addSalonService(price,serviceName="Haircut"){
  const imageEl=card&&card.querySelector("img");
  const imageUrl=imageEl?(imageEl.currentSrc||imageEl.src||imageEl.getAttribute("src")||""):"";
  if(existing){existing.quantity=(Number(existing.quantity)||1)+1;if(!existing.imageUrl&&imageUrl)existing.imageUrl=imageUrl;}
- else{cart.push({name:itemName,duration:0,basePrice:price,price:price,quantity:1,type:"salon",category:"SALON · "+selectedCategory,imageUrl:imageUrl});}
+ else{const packageMatch=bxPackagePrice>0&&bxPackageName.toLowerCase().replace(/[^a-z0-9]/g,"")===serviceName.toLowerCase().replace(/[^a-z0-9]/g,"");const finalPrice=packageMatch?bxPackagePrice:price;cart.push({name:itemName,duration:0,basePrice:finalPrice,price:finalPrice,quantity:1,type:"salon",category:"SALON · "+selectedCategory,imageUrl:imageUrl});}
  couponApplied=false;offerMode=false;renderCart();showCartFeedback(serviceName+" · "+(existing?existing.quantity:1)+" added to cart.");
 }
 window.addSalonService=addSalonService;
