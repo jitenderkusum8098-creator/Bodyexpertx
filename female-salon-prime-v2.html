@@ -1485,4 +1485,29 @@ body:has(#bexSalonProductGallery:not([hidden])) #bexSalonProductGallery .bex-sal
 }
 </style>
 
+
+<style id="bex-compact-plus-cart-buttons-20261225">
+/* Compact + cart action on customer-facing service/product cards only. */
+#serviceCards .bex-card-cart-control .btn,
+#serviceCards .bex-add-salon,
+#serviceCards .bex-card-purchase .btn,
+#addonCards .btn,
+.addon .btn.small {
+  display:inline-grid!important;place-items:center!important;
+  width:42px!important;min-width:42px!important;max-width:42px!important;
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  padding:0!important;margin:6px 0 0!important;border-radius:50%!important;
+  font-size:0!important;line-height:1!important;flex:0 0 42px!important;
+  box-shadow:0 3px 12px #d9aa3530!important;
+}
+#serviceCards .bex-card-cart-control .btn::after,
+#serviceCards .bex-add-salon::after,
+#serviceCards .bex-card-purchase .btn::after,
+#addonCards .btn::after,
+.addon .btn.small::after {
+  content:"+";font-size:27px!important;font-weight:500!important;line-height:1!important;
+}
+#serviceCards .bex-card-cart-control{display:flex!important;align-items:center!important;justify-content:flex-end!important;width:auto!important;margin:0!important}
+#serviceCards .bex-card-purchase{align-items:center!important}
+</style>
 </body></html>
