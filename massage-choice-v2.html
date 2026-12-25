@@ -115,6 +115,15 @@ hr{border-color:#39342A!important}
 .activity-quick-card strong{font-size:15px;line-height:1.35;color:var(--gold2,#E8C982)}
 .activity-quick-card .quick-emoji{font-size:27px}
 @media(max-width:430px){.quick-card{flex-basis:205px;min-height:150px;padding:13px}.quick-carousel-heading{font-size:13px}}
+/* Keep horizontal overflow inside each carousel only */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.wrap,main.wrap,#screen-start,.cards{width:100%;max-width:100%;min-width:0}
+.cards{grid-template-columns:minmax(0,1fr)}
+.cards>*{min-width:0;max-width:100%}
+.choice{width:100%;max-width:100%;min-width:0}
+.quick-carousel-wrap{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden}
+.quick-carousel{display:flex;width:100%;max-width:100%;min-width:0;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-padding-inline:2px}
+.quick-card{flex-shrink:0}
 </style>
 </head>
 <body>
