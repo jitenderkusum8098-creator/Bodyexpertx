@@ -1567,20 +1567,14 @@ body:has(#bexSalonProductGallery:not([hidden])) #bexSalonProductGallery .bex-sal
    const heading=card.querySelector("h3");
    if(!heading||heading.textContent.trim()!=="O3+ Bridal Radiance & Glow Facial")return;
    const body=card.querySelector(".service-body")||card;
-   if(!body.querySelector(".bex-o3-live-benefits")){
-    const grid=document.createElement("div");
-    grid.className="bex-o3-live-benefits";
-    grid.setAttribute("aria-label","O3+ Bridal Facial benefits");
-    labels.forEach(function(label){const span=document.createElement("span");span.textContent=label;grid.appendChild(span);});
-    const desc=body.querySelector("p");
-    if(desc&&desc.parentNode)desc.insertAdjacentElement("afterend",grid);else body.insertBefore(grid,body.firstChild);
-   }
+   const oldBenefits=body.querySelector(".bex-o3-live-benefits");
+   if(oldBenefits)oldBenefits.remove();
    if(!body.querySelector(".bex-o3-live-skin")){
     const skin=document.createElement("div");
     skin.className="bex-o3-live-skin";
     skin.textContent="Skin Type: All Skin Types";
-    const grid=body.querySelector(".bex-o3-live-benefits");
-    if(grid)grid.insertAdjacentElement("afterend",skin);else body.insertBefore(skin,body.firstChild);
+    const desc=body.querySelector("p");
+    if(desc)desc.insertAdjacentElement("afterend",skin);else body.appendChild(skin);
    }
   });
  }
