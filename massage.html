@@ -1633,9 +1633,9 @@ article.service .bx-massage-photo img {
 .bex-report-book-heading{margin:10px 0;color:#f0d58e!important;font-size:clamp(27px,5vw,40px)!important;letter-spacing:.015em!important;line-height:1.15}
 .bex-report-book-intro{max-width:590px;margin:0 auto 24px!important;color:#c5c0b5!important;font-size:15px!important;line-height:1.7}
 .bex-report-book-stage{display:flex;justify-content:center;perspective:1500px;padding:12px 0 22px}
-.bex-report-book{position:relative;width:min(390px,82vw);aspect-ratio:.735;transform-style:preserve-3d;filter:drop-shadow(20px 28px 22px #0009);transform:rotateY(-12deg) rotateX(2deg);will-change:transform;cursor:grab;touch-action:pan-y;user-select:none}
+.bex-report-book{position:relative;width:min(390px,82vw);aspect-ratio:.735;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;filter:drop-shadow(20px 28px 22px #0009);transform:rotateY(-12deg) rotateX(2deg);will-change:transform;cursor:grab;touch-action:pan-y;user-select:none}
 .bex-report-book.is-dragging{cursor:grabbing}
-.bex-report-book-back{position:absolute;inset:0 0 0 7%;padding:7% 7% 6%;box-sizing:border-box;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 40%,#252a31 0%,#111820 48%,#070b11 100%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;color:#f4d88d;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;backface-visibility:hidden;transform:rotateY(180deg) translateZ(3px)}
+.bex-report-book-back{position:absolute;inset:0 0 0 7%;padding:7% 7% 6%;box-sizing:border-box;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 40%,#252a31 0%,#111820 48%,#070b11 100%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;color:#f4d88d;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-transform:rotateY(180deg) translateZ(3px);transform:rotateY(180deg) translateZ(3px);z-index:2}
 .bex-report-book-back .bex-back-brand{display:flex;align-items:center;gap:7px;font-size:clamp(12px,3vw,17px);font-weight:950;letter-spacing:.07em;color:#f5d78a}
 .bex-report-book-back .bex-back-brand .bex-report-book-mark{width:30px;height:30px;font-size:20px}
 .bex-report-book-back h3{margin:2px 0 0;font-family:Georgia,serif;font-size:clamp(17px,4.4vw,25px);line-height:1.1;color:#f4d88d}
@@ -1647,7 +1647,7 @@ article.service .bx-massage-photo img {
 .bex-report-book-back .bex-back-footer{font-family:Georgia,serif;font-style:italic;color:#e9c66c;font-size:clamp(9px,2.3vw,12px);line-height:1.25}
 .bex-report-book-back .bex-back-disclaimer{font-size:clamp(7px,1.8vw,9px);line-height:1.25;color:#bdb6a8}
 .bex-report-book-spine{position:absolute;left:0;top:0;bottom:0;width:8%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(90deg,#05080d,#303039 48%,#090b10);border:1px solid #c4a04e;border-right:0;border-radius:9px 0 0 9px;box-shadow:inset -5px 0 8px #0009}
-.bex-report-book-spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;font-weight:900;letter-spacing:.15em;color:#e5c36d;white-space:nowrap}.bex-report-book-cover{position:absolute;inset:0 0 0 7%;padding:8% 7% 7%;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 40%,#252a31 0%,#111820 48%,#070b11 100%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#f4d88d;text-align:center;overflow:hidden;backface-visibility:hidden;transform:translateZ(3px)}
+.bex-report-book-spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;font-weight:900;letter-spacing:.15em;color:#e5c36d;white-space:nowrap}.bex-report-book-cover{position:absolute;inset:0 0 0 7%;padding:8% 7% 7%;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 40%,#252a31 0%,#111820 48%,#070b11 100%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#f4d88d;text-align:center;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(3px);z-index:3}
 .bex-report-book-brand{display:flex;align-items:center;gap:9px;font-weight:950;letter-spacing:.08em;font-size:clamp(15px,4vw,21px);color:#f5d78a}
 .bex-report-book-mark{display:grid;place-items:center;width:42px;height:42px;border:2px solid #d8b568;border-radius:50%;color:#fff;font-size:29px;font-weight:950;text-shadow:0 2px 4px #000}
 .bex-report-book-sub{font-size:9px;letter-spacing:.18em;color:#d8b568;margin-top:5px}
@@ -2553,21 +2553,25 @@ body[data-bx-flow-stage="booking"] #booking{display:block!important}
 <script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
 <script id="bex-report-book-touch-rotate">
 (function(){
- const book=document.querySelector('#massage-report-book .bex-report-book');
- if(!book || book.dataset.touchRotateReady) return;
- book.dataset.touchRotateReady='1';
- let active=false,lastX=0,lastY=0,rotY=-12,rotX=2;
- const render=()=>{book.style.transform='rotateY('+rotY+'deg) rotateX('+rotX+'deg)';};
- const down=e=>{active=true;lastX=e.clientX;lastY=e.clientY;book.classList.add('is-dragging');if(book.setPointerCapture)book.setPointerCapture(e.pointerId);};
- const move=e=>{if(!active)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;rotY+=dx*.85;rotX=Math.max(-14,Math.min(14,rotX-dy*.35));render();};
- const up=()=>{active=false;book.classList.remove('is-dragging');};
- book.addEventListener('pointerdown',down);
- book.addEventListener('pointermove',move);
- book.addEventListener('pointerup',up);
- book.addEventListener('pointercancel',up);
- book.addEventListener('lostpointercapture',up);
- book.setAttribute('role','img');
- book.setAttribute('aria-label','Touch and drag to rotate the BodyExpertX Massage Report book 360 degrees');
+ function init(){
+  const book=document.querySelector('#massage-report-book .bex-report-book');
+  if(!book || book.dataset.touchRotateReady) return;
+  book.dataset.touchRotateReady='1';
+  let active=false,lastX=0,lastY=0,rotY=-12,rotX=2;
+  const render=()=>{book.style.transform='rotateY('+rotY+'deg) rotateX('+rotX+'deg)';};
+  const down=e=>{active=true;lastX=e.clientX;lastY=e.clientY;book.classList.add('is-dragging');try{book.setPointerCapture(e.pointerId)}catch(_){}};
+  const move=e=>{if(!active)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;rotY+=dx*.85;rotX=Math.max(-14,Math.min(14,rotX-dy*.35));render();};
+  const up=()=>{active=false;book.classList.remove('is-dragging');};
+  book.addEventListener('pointerdown',down);
+  book.addEventListener('pointermove',move);
+  book.addEventListener('pointerup',up);
+  book.addEventListener('pointercancel',up);
+  book.addEventListener('lostpointercapture',up);
+  book.style.transformStyle='preserve-3d';
+  book.setAttribute('role','group');
+  book.setAttribute('aria-label','Touch and drag to rotate the BodyExpertX Massage Report book and view the benefits on its back cover');
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
 
