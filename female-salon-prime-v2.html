@@ -1143,7 +1143,15 @@ selectedDepartment="SALON";activeSalonCategory="";document.getElementById("tierE
  ];
  function paint(category){
   const box=document.getElementById("serviceCards");if(!box)return;
-  const items=bexSalonServicesForCategory(category||"All");
+  const selected=String(category||"All").trim().toLowerCase();
+  const items=selected==="all"?data:data.filter(item=>{
+   const name=String(item.name||"").toLowerCase(),serviceCategory=String(item.category||"").trim().toLowerCase();
+   if(selected==="o3+ facial")return name.includes("o3+");
+   if(selected==="korean glow")return name.includes("korean");
+   if(selected==="mani-pedi care"||selected==="mani-pedi"||selected==="manicure"||selected==="pedicure")return serviceCategory==="mani-pedi"||serviceCategory==="mani-pedi care";
+   if(selected==="facial")return serviceCategory==="facial";
+   return serviceCategory===selected;
+  });
   const brandPanel=document.getElementById("bexO3ProductShowcase");if(brandPanel){brandPanel.hidden=true;brandPanel.style.setProperty("display","none","important");}
   box.style.setProperty("display","grid","important");box.style.setProperty("visibility","visible","important");box.style.setProperty("opacity","1","important");
   box.innerHTML=items.length?items.map(x=>'<article class="service bex-salon-premium-card"><div class="bex-card-hero"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=900&q=90" alt="'+x.alt+'"><span class="bex-card-duration">◷ '+x.duration+'</span></div><div class="service-body"><div class="bex-card-kicker">'+x.category.toUpperCase()+' · SALON</div><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="bex-card-review"><span class="star">★</span><span>Customer reviews</span></div><div class="bex-card-badges"><span>'+(x.badges&&x.badges[0]?x.badges[0]:'Service')+'</span></div><div class="bex-card-purchase"><div class="bex-salon-price"><span>PRIME</span><b>₹'+x.price.toLocaleString("en-IN")+'</b></div><button class="btn small bex-add-salon" type="button">Add to Cart</button></div><a class="bex-salon-view-all" href="female-salon-service-details.html?service='+x.slug+'&tier=PRIME">View Details ↗</a></div></article>').join(""):'<p class="bex-category-empty">Services coming soon in this category.</p>';
