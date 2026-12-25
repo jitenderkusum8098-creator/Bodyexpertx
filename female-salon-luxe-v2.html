@@ -1301,4 +1301,56 @@ body:has(#bexSalonProductGallery:not([hidden])) #bexSalonProductGallery .bex-sal
  document.addEventListener("error",function(event){if(event.target.matches&&event.target.matches(".bex-facial-brand-uploaded")){event.target.style.display="none";}},true);
 })();
 </script>
+<script id="bex-salon-final-render-recovery-20261225">
+(function(){
+ const data=[{"category":"Facial","name":"O3+ Bridal Radiance & Glow Facial","desc":"A premium 9-step O3+ facial for hydrated, refreshed and radiant-looking skin.","price":1999,"img":"photo-1570172619644-dfd03ed5d881","alt":"Professional O3+ bridal facial treatment","slug":"o3-bridal-radiance","duration":"1 hr 15 mins","step":"9-Step Facial"},{"category":"Facial","name":"Rice Extract 10-Step Facial","desc":"10 steps with FREE cleansing brush and lip balm. Rice extract care for a refreshed look.","price":1299,"img":"photo-1570172619644-dfd03ed5d881","alt":"Woman receiving a facial treatment","slug":"rice-facial","duration":"1 hr 15 mins","step":"10-Step Facial"},{"category":"Facial","name":"Korean Facial & Sokora Aftercare Duo","desc":"Includes Day & Nite Cream. Approx. 1 hour 15 minutes.","price":1798,"img":"photo-1616394584738-fc6e612e71b9","alt":"Korean facial skincare treatment","slug":"korean-facial-duo","duration":"1 hr 15 mins","step":"Korean Facial"},{"category":"Facial","name":"O3+ Shine & Glow Facial","desc":"7 steps with Sokora Day & Nite Sheet Mask. Approx. 1 hr 10 mins.","price":1399,"img":"photo-1512290923902-8a9f81dc236c","alt":"Glow facial treatment","slug":"o3-glow-facial","duration":"1 hr 10 mins","step":"7-Step Facial"},{"category":"Mani-Pedi","name":"Korean Mani & Pedi","desc":"A combined manicure and pedicure care package.","price":1081,"img":"photo-1604654894610-df63bc536371","alt":"Manicure and pedicure treatment","slug":"korean-mani-pedi","duration":"Duration confirmed at booking","step":"Manicure · Pedicure"},{"category":"Waxing","name":"Full Arms + Full Legs + Underarms Waxing","desc":"A complete waxing combo for arms, legs and underarms.","price":899,"img":"photo-1515377905703-c4788e51af15","alt":"Professional waxing service","slug":"full-arms-legs-underarms","duration":"Duration confirmed at booking","step":"Full Arms · Full Legs"},{"category":"Waxing","name":"Full Arms, Underarms & Full Legs","desc":"Full arms waxing combination.","price":949,"img":"photo-1519415510236-718bdfcd89c8","alt":"Professional beauty salon waxing","slug":"arms-underarms-legs","duration":"Duration confirmed at booking","step":"Waxing Combo"}];
+ const tier="LUXE";
+ function paint(category){
+  const box=document.getElementById("serviceCards");
+  if(!box)return;
+  const key=String(category||"All").trim().toLowerCase();
+  const items=key==="all"?data:data.filter(function(item){
+   if(key==="o3+ facial")return item.name.toLowerCase().includes("o3+");
+   if(key==="korean glow")return item.name.toLowerCase().includes("korean");
+   if(key==="mani-pedi care")return item.category==="Mani-Pedi";
+   return item.category.toLowerCase()===key;
+  });
+  box.hidden=false;
+  box.style.setProperty("display","grid","important");
+  box.style.setProperty("visibility","visible","important");
+  box.style.setProperty("opacity","1","important");
+  box.innerHTML=items.map(function(x){
+   return '<article class="service facial-service bex-salon-premium-card">'+
+    '<div class="facial-card-image"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=900&q=90" alt="'+x.alt+'"></div>'+
+    '<div class="service-body"><div class="facial-duration-row">◷ '+x.duration+'</div>'+
+    '<div class="tag">'+x.category.toUpperCase()+' · SALON</div><h3>'+x.name+'</h3><p>'+x.desc+'</p>'+
+    '<div class="facial-reviews">★ Customer reviews</div><div class="facial-steps">'+x.step+'</div>'+
+    '<div class="facial-price-line">'+tier+' <strong>₹'+x.price.toLocaleString("en-IN")+'</strong></div>'+
+    '<div class="bex-card-cart-control"><button class="btn small bex-add-salon" type="button" data-salon-name="'+x.name.replace(/"/g,"&quot;")+'" data-salon-price="'+x.price+'">Add to Cart</button></div>'+
+    '<a class="bx-salon-detail-toggle" href="female-salon-service-details.html?service='+x.slug+'&tier='+tier+'">View Details ↗</a></div></article>';
+  }).join("");
+  const heading=document.querySelector(".all-services-heading");
+  if(heading)heading.textContent=key==="all"?"All Salon Services":category+" Services";
+  try{if(typeof window.renderSalonProductGallery==="function")window.renderSalonProductGallery(category||"All");}catch(e){console.warn("Salon product gallery recovery",e);}
+ }
+ window.selectSalonServiceCategory=function(category){
+  const selected=category||"All";
+  paint(selected);
+  document.querySelectorAll("#salonCategoryMenu .salon-category-card").forEach(function(btn){
+   btn.setAttribute("aria-pressed",String((btn.dataset.category||"").toLowerCase()===selected.toLowerCase()));
+  });
+  const title=document.getElementById("serviceMenuTitle");
+  if(title)title.textContent=selected==="All"?"All Salon Services":selected+" Services";
+ };
+ document.addEventListener("click",function(event){
+  const button=event.target.closest("#serviceCards .bex-add-salon");
+  if(!button)return;
+  if(typeof window.addSalonService==="function"){
+   event.preventDefault();window.addSalonService(Number(button.dataset.salonPrice),button.dataset.salonName||"Salon service");
+  }
+ });
+ function start(){paint("All");}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
 </body></html>
