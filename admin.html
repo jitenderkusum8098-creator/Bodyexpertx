@@ -84,6 +84,7 @@ h2{color:#17243a;font-size:19px}.muted,.sub{color:var(--muted)}
 <nav id="adminNav" class="admin-nav" aria-label="Admin sections">
   <div class="admin-nav-title">BODYEXPERTX · MAIN WORKSPACE</div>
   <a class="btn" href="./package-manager.html" style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:54px;border:1px solid #d8aa43;border-radius:12px;background:linear-gradient(135deg,#f0c45d,#d8a93d);color:#17120a;font-weight:850;text-decoration:none">▧ &nbsp; PACKAGE &amp; BANNER MANAGEMENT</a>
+  <button type="button" data-view="massageReports" aria-expanded="false"><span class="nav-icon">▧</span> Massage Report Requests</button>
   <button type="button" data-view="bookings" aria-expanded="false"><span class="nav-icon">▤</span> Booking Management</button>
   <button type="button" data-view="therapists" aria-expanded="false"><span class="nav-icon">♙</span> Therapist Management</button>
   <button type="button" data-view="zones" aria-expanded="false"><span class="nav-icon">⌖</span> City &amp; Zone Management</button>
@@ -140,6 +141,12 @@ h2{color:#17243a;font-size:19px}.muted,.sub{color:var(--muted)}
 <hr style="margin:22px 0;border-color:var(--line)">
 <h3>Uploaded Service Card Media</h3><div id="bexCardMediaList" class="item-list"><div class="empty">Loading media…</div></div>
 </section>
+<section id="massageReportRequests" class="card hidden">
+<div class="row"><div><h2>Massage Report Requests</h2><p class="muted small">ग्राहकों द्वारा भरी गई Massage Report जानकारी · Latest 100 submissions</p></div><button type="button" id="massageReportRefresh" class="btn alt right">Refresh</button></div>
+<div class="booking-filters"><input id="massageReportSearch" placeholder="नाम या मोबाइल से खोजें"><select id="massageReportSort"><option value="newest">Latest first</option><option value="oldest">Oldest first</option></select></div>
+<div id="massageReportList" class="item-list"><div class="empty">Massage report requests देखने के लिए Refresh करें।</div></div>
+<div id="massageReportMsg" class="msg hidden" role="status"></div>
+</section>
 <section id="bookingManagement" class="card hidden">
 <div class="row"><div><h2>Booking Operations &amp; Business Overview</h2><p class="muted small">Live Supabase records. Cancelled bookings remain in history and are excluded from active jobs.</p></div><button id="bookingRefresh" class="btn alt right">Refresh data</button></div>
 <div id="bookingStats" class="kpi-grid"></div>
@@ -179,11 +186,36 @@ async function doLogin(){clearMsg("authMsg");const email=$("email").value.trim()
 $("login").onclick=async()=>{try{await doLogin()}catch(e){msg("authMsg",e.message)}};
 $("signup").onclick=async()=>{clearMsg("authMsg");const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<8){msg("authMsg","Email भरें और कम से कम 8 characters का password रखें।");return}const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:"https://jitenderkusum8098-creator.github.io/Bodyexpertx/rating-dashboard.html"}});if(error){msg("authMsg",error.message);return}msg("authMsg",data.session?"Account बना। अब sign in करें।":"Confirmation email भेजा गया है। Email verify करने के बाद sign in करें।")};
 $("signOut").onclick=async()=>{await sb.auth.signOut();session=null;role=null;$("dashboard").classList.add("hidden");$("authCard").classList.remove("hidden");$("signOut").classList.add("hidden")};
+async function loadMassageReportRequests(){
+ const box=$("massageReportList");if(!box)return;box.innerHTML='<div class="empty">Loading customer reports…</div>';clearMsg("massageReportMsg");
+ try{
+  const ascending=$("massageReportSort")?.value==="oldest";
+  const {data,error}=await sb.from("bex_massage_report_requests").select("*").order("created_at",{ascending}).limit(100);
+  if(error)throw error;
+  const q=($("massageReportSearch")?.value||"").trim().toLowerCase();
+  const rows=(data||[]).filter(r=>!q||String(r.customer_name||"").toLowerCase().includes(q)||String(r.mobile||"").includes(q));
+  if(!rows.length){box.innerHTML='<div class="empty">कोई Massage Report request नहीं मिली।</div>';return}
+  box.replaceChildren();
+  for(const r of rows){
+   const card=document.createElement("article");card.className="item";
+   const date=new Date(r.created_at).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+   const fields=[
+    ["Mobile",r.mobile],["Age / Gender",[r.age||"—",r.gender||"—"].join(" / ")],["Work",r.work_type],["Daily hours",r.daily_hours||"—"],["Work posture",r.work_posture],["Pain areas",(r.body_areas||[]).join(", ")||"—"],["Pain level",(r.pain_level??"—")+"/10"],["Issue duration",r.issue_duration||"—"],["Sensation",r.sensation||"—"],["Frequency",r.frequency||"—"],["Pain triggers",(r.pain_triggers||[]).join(", ")||"—"],["Previous massage",r.previous_massage||"—"],["Massage goal",r.massage_goal||"—"],["Customer notes",r.notes||"—"]
+   ];
+   card.innerHTML='<div class="booking-top"><div><h3>'+esc(r.customer_name)+'</h3><div class="muted small">'+esc(date)+' · '+esc(r.id)+'</div></div><span class="status-pill">Pain '+esc(String(r.pain_level))+'/10</span></div><div class="booking-detail" style="margin-top:12px">'+fields.map(([k,v])=>'<div class="item"><strong>'+esc(k)+'</strong><div class="muted small">'+esc(String(v))+'</div></div>').join("")+'</div>';
+   box.append(card);
+  }
+ }catch(e){box.innerHTML='<div class="empty">Reports load नहीं हो सकीं।</div>';msg("massageReportMsg",e.message)}
+}
+$("massageReportRefresh").onclick=()=>loadMassageReportRequests();
+$("massageReportSort").onchange=()=>loadMassageReportRequests();
+$("massageReportSearch").oninput=()=>loadMassageReportRequests();
 function showAdminView(view){
  const current=document.querySelector("#adminNav [data-view].active")?.dataset.view||"";
  if(current===view)view=null;
  const groups={
   bookings:["bookingManagement"],
+  massageReports:["massageReportRequests"],
   zones:["zoneTools","assignmentTools"],
   therapists:["adminTools","serviceIdTools","therapistListCard","linkTools"],
   ratings:["ratingsSection"],
@@ -191,10 +223,11 @@ function showAdminView(view){
   media:["websiteMediaTools"],
   cardmedia:["serviceCardMediaTools"]
  };
- const all=["bookingManagement","zoneTools","assignmentTools","adminTools","serviceIdTools","therapistListCard","linkTools","ratingsSection","customerTrackingSection","websiteMediaTools","serviceCardMediaTools"];
+ const all=["bookingManagement","massageReportRequests","zoneTools","assignmentTools","adminTools","serviceIdTools","therapistListCard","linkTools","ratingsSection","customerTrackingSection","websiteMediaTools","serviceCardMediaTools"];
  all.forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});
  if(view)(groups[view]||[]).forEach(id=>{const el=$(id);if(el)el.classList.remove("hidden")});
  document.querySelectorAll("#adminNav [data-view]").forEach(b=>{const active=!!view&&b.dataset.view===view;b.classList.toggle("active",active);b.setAttribute("aria-expanded",String(active))});
+ if(view==="massageReports"&&role==="admin")loadMassageReportRequests();
  if(view==="media"&&role==="admin")loadBexWebsiteMedia().catch(e=>{msg("bexMediaMsg",e.message)});
  if(view==="cardmedia"&&role==="admin")loadBexServiceCardMedia().catch(e=>{msg("bexCardMediaMsg",e.message)});
  if(view){const content=$("adminContent");if(content)content.scrollIntoView({behavior:"smooth",block:"start"})}
