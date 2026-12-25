@@ -105,6 +105,11 @@ hr{border-color:#39342A!important}
  #screen-start .title{font-size:25px;line-height:1.24;letter-spacing:-.02em}
  #screen-start .sub{font-size:15px;line-height:1.55}
 }
+/* Keep the main booking question on a single line */
+#screen-start .title{white-space:nowrap;width:100%;max-width:none;font-size:clamp(13px,4.35vw,27px);line-height:1.25;letter-spacing:-.035em;margin:8px 0 12px}
+@media(max-width:430px){
+ #screen-start .title{font-size:clamp(13px,4.25vw,18px);white-space:nowrap}
+}
 </style>
 </head>
 <body>
