@@ -1625,33 +1625,37 @@ article.service .bx-massage-photo img {
 @media(max-width:600px){.bex-tier-compare{padding:18px 12px}.bex-compare-head h2{font-size:27px}.bex-compare-head p{font-size:13px}.bex-compare-table{gap:10px}.bex-compare-row{border-radius:13px}.bex-compare-row>div{padding:11px 7px 11px 31px;font-size:11px;line-height:1.45}.bex-compare-row .bex-feature{padding:10px 11px;font-size:12px}.bex-compare-row>div.bex-status-yes,.bex-compare-row>div.bex-status-no{padding-left:29px}.bex-compare-row>div.bex-status-yes:before,.bex-compare-row>div.bex-status-no:before{left:7px;top:12px;width:16px;height:16px;font-size:10px}.bex-compare-labels>div{font-size:11px;padding:11px 5px}}
 </style>
 <style id="bex-massage-report-book">
-.bex-report-book-section{padding:34px 0 42px;background:linear-gradient(180deg,#111 0%,#17130c 100%);border-bottom:1px solid #6b501b;overflow:hidden}
-.bex-report-book-wrap{width:min(900px,92%);margin:auto;text-align:center}
-.bex-report-book-kicker{color:#d8b568;font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}
-.bex-report-book-heading{margin:8px 0 8px;color:#f0d58e;font-size:clamp(22px,4vw,32px);letter-spacing:.04em}
-.bex-report-book-intro{max-width:560px;margin:0 auto 24px;color:#c5c0b5;font-size:13px;line-height:1.65}
-.bex-report-book-stage{display:flex;justify-content:center;perspective:1200px;padding:10px 0 18px}
-.bex-report-book{position:relative;width:min(330px,78vw);aspect-ratio: .76;transform:rotateY(-9deg) rotateX(2deg);transform-style:preserve-3d;filter:drop-shadow(18px 24px 20px #0009);transition:transform .35s ease}
-.bex-report-book:hover{transform:rotateY(-3deg) translateY(-5px)}
-.bex-report-book-spine{position:absolute;left:0;top:0;bottom:0;width:8%;background:linear-gradient(90deg,#050505,#28231a 48%,#090909);border:1px solid #b68b35;border-right:0;border-radius:8px 0 0 8px;box-shadow:inset -5px 0 8px #0009}
-.bex-report-book-cover{position:absolute;inset:0 0 0 7%;padding:8% 7% 7%;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 44%,#30220d 0%,#17130d 38%,#08090a 78%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#f4d88d;text-align:center;overflow:hidden}
-.bex-report-book-brand{display:flex;align-items:center;gap:8px;font-weight:950;letter-spacing:.08em;font-size:clamp(13px,3.8vw,19px)}
-.bex-report-book-mark{display:grid;place-items:center;width:34px;height:34px;border:2px solid #d8b568;border-radius:50%;color:#fff;font-size:24px;font-weight:950;text-shadow:0 2px 4px #000}
-.bex-report-book-sub{font-size:8px;letter-spacing:.18em;color:#d8b568;margin-top:3px}
-.bex-report-book-rule{width:82%;height:1px;background:linear-gradient(90deg,transparent,#e7c46d,transparent)}
-.bex-report-book-title{font-family:Georgia,serif;font-weight:700;font-size:clamp(24px,7vw,39px);line-height:1.04;letter-spacing:.04em;text-shadow:0 3px 8px #000}
-.bex-report-book-tag{background:linear-gradient(90deg,#a87922,#f5d77d,#a87922);color:#17120a;padding:5px 12px;border-radius:999px;font-size:10px;font-weight:850}
-.bex-report-book-photo{width:88%;height:31%;border-radius:8px;overflow:hidden;border:1px solid #b88b35;position:relative;background:#1b1710}
+/* JKTour24-inspired premium book showcase */
+.bex-report-book-section{position:relative;padding:48px 0 54px;background:radial-gradient(ellipse at 50% 25%,#fffdf6 0%,#f8f3e5 58%,#eee4cd 100%)!important;border-block:1px solid #c8a85e!important;overflow:hidden;color:#172638!important}
+.bex-report-book-section:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background:linear-gradient(115deg,transparent 0 48%,#d8c38e 48.2%,transparent 48.6%),radial-gradient(ellipse at 50% 100%,#d8c18b,transparent 48%)}
+.bex-report-book-wrap{position:relative;width:min(900px,92%);margin:auto;text-align:center}
+.bex-report-book-kicker{color:#92712b!important;font-size:11px;font-weight:950;letter-spacing:.2em;text-transform:uppercase}
+.bex-report-book-heading{margin:10px 0;color:#172b40!important;font-size:clamp(27px,5vw,40px)!important;letter-spacing:.015em!important;line-height:1.15}
+.bex-report-book-intro{max-width:590px;margin:0 auto 26px!important;color:#5d5a50!important;font-size:15px!important;line-height:1.7}
+.bex-report-book-stage{display:flex;justify-content:center;perspective:1500px;padding:12px 0 22px}
+.bex-report-book{position:relative;width:min(430px,84vw);aspect-ratio:.735;transform:rotateY(-8deg) rotateX(1deg);transform-style:preserve-3d;filter:drop-shadow(20px 28px 22px #4a3a1d55);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.bex-report-book:hover{transform:rotateY(0deg) translateY(-7px) scale(1.015)}
+.bex-report-book-spine{position:absolute;left:0;top:0;bottom:0;width:8%;background:linear-gradient(90deg,#05080d,#303039 48%,#090b10);border:1px solid #c4a04e;border-right:0;border-radius:9px 0 0 9px;box-shadow:inset -5px 0 8px #0009}
+.bex-report-book-cover{position:absolute;inset:0 0 0 7%;padding:8% 7% 7%;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 40%,#252a31 0%,#111820 48%,#070b11 100%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#f4d88d;text-align:center;overflow:hidden}
+.bex-report-book-brand{display:flex;align-items:center;gap:9px;font-weight:950;letter-spacing:.08em;font-size:clamp(15px,4vw,21px);color:#f5d78a}
+.bex-report-book-mark{display:grid;place-items:center;width:42px;height:42px;border:2px solid #d8b568;border-radius:50%;color:#fff;font-size:29px;font-weight:950;text-shadow:0 2px 4px #000}
+.bex-report-book-sub{font-size:9px;letter-spacing:.18em;color:#d8b568;margin-top:5px}
+.bex-report-book-rule{width:84%;height:1px;background:linear-gradient(90deg,transparent,#e7c46d,transparent)}
+.bex-report-book-title{font-family:Georgia,serif;font-weight:700;font-size:clamp(30px,8vw,48px);line-height:1.04;letter-spacing:.045em;text-shadow:0 3px 8px #000}
+.bex-report-book-tag{background:linear-gradient(90deg,#a87922,#f5d77d,#a87922);color:#17120a;padding:7px 15px;border-radius:999px;font-size:11px;font-weight:900}
+.bex-report-book-photo{width:88%;height:30%;border-radius:8px;overflow:hidden;border:1px solid #b88b35;position:relative;background:#1b1710;box-shadow:0 8px 20px #0007}
 .bex-report-book-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) contrast(1.06)}
 .bex-report-book-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#090909b8)}
 .bex-report-book-features{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:92%}
-.bex-report-book-features span{font-size:8px;line-height:1.3;color:#f4d88d;border-right:1px solid #80632d;padding:0 2px}
+.bex-report-book-features span{font-size:9px;line-height:1.35;color:#f4d88d;border-right:1px solid #80632d;padding:0 2px}
 .bex-report-book-features span:last-child{border:0}
-.bex-report-book-features b{display:block;font-size:15px;margin-bottom:3px}
-.bex-report-book-footer{font-family:Georgia,serif;font-style:italic;font-size:10px;color:#e9c66c;letter-spacing:.04em}
-.bex-report-book-wave{width:100%;height:9px;background:linear-gradient(175deg,transparent 35%,#d6ae50 38%,#f5d77d 50%,transparent 54%);opacity:.9}
-.bex-report-book-note{color:#bdb6a8;font-size:11px;line-height:1.55;margin:12px auto 0;max-width:520px}
-@media(max-width:560px){.bex-report-book-section{padding:27px 0 32px}.bex-report-book-intro{font-size:12px;margin-bottom:17px}.bex-report-book{width:min(290px,76vw)}}
+.bex-report-book-features b{display:block;font-size:17px;margin-bottom:4px}
+.bex-report-book-footer{font-family:Georgia,serif;font-style:italic;font-size:11px;color:#f0cf77;letter-spacing:.04em}
+.bex-report-book-wave{width:100%;height:10px;background:linear-gradient(175deg,transparent 35%,#d6ae50 38%,#f5d77d 50%,transparent 54%);opacity:.9}
+.bex-report-book-note{color:#665b43!important;font-size:13px!important;line-height:1.65;margin:18px auto 0!important;max-width:570px}
+.bex-report-book-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:23px auto 0;padding:14px 25px;border:1px solid #b58b36;border-radius:999px;background:linear-gradient(135deg,#fff8df,#ead39a);color:#172638!important;font-size:14px;font-weight:850;text-decoration:none;box-shadow:0 6px 18px #92712b24}
+.bex-report-book-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px #92712b38}
+@media(max-width:560px){.bex-report-book-section{padding:35px 0 40px}.bex-report-book-intro{font-size:13px!important;margin-bottom:18px!important}.bex-report-book{width:min(390px,86vw)}.bex-report-book-stage{padding:8px 0 16px}.bex-report-book-note{font-size:12px!important}.bex-report-book-cta{font-size:12px;padding:12px 19px}}
 @media(prefers-reduced-motion:reduce){.bex-report-book{transition:none}}
 </style>
 
@@ -1693,7 +1697,7 @@ article.service .bx-massage-photo img {
  <div class="bex-report-book-wrap">
   <div class="bex-report-book-kicker">Exclusive LUXE Experience</div>
   <h2 class="bex-report-book-heading" id="bexReportBookTitle">Your Massage Report</h2>
-  <p class="bex-report-book-intro">A premium session record that helps you understand your massage experience and track your progress over time.</p>
+  <p class="bex-report-book-intro">आपकी मसाज का प्रीमियम रिकॉर्ड — दर्द में बदलाव, मांसपेशियों की स्थिति और हर सेशन के बाद आपकी प्रगति को समझने के लिए।</p>
   <div class="bex-report-book-stage">
    <div class="bex-report-book" role="img" aria-label="Premium black and gold BodyExpertX Massage Report hardcover book">
     <div class="bex-report-book-spine"></div>
@@ -1717,7 +1721,8 @@ article.service .bx-massage-photo img {
     </div>
    </div>
   </div>
-  <p class="bex-report-book-note">Included with LUXE. Report details are based on the customer's feedback and therapist's session observations; this is not a medical diagnosis.</p>
+  <p class="bex-report-book-note">LUXE बुकिंग के साथ शामिल। रिपोर्ट ग्राहक के फीडबैक और थेरेपिस्ट के सेशन ऑब्जर्वेशन पर आधारित होगी; यह मेडिकल डायग्नोसिस नहीं है।</p>
+  <a class="bex-report-book-cta" href="#massageComparison">✦ LUXE के फायदे देखें <span aria-hidden="true">→</span></a>
  </div>
 </section>
 
