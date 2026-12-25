@@ -1633,8 +1633,8 @@ article.service .bx-massage-photo img {
 .bex-report-book-heading{margin:10px 0;color:#f0d58e!important;font-size:clamp(27px,5vw,40px)!important;letter-spacing:.015em!important;line-height:1.15}
 .bex-report-book-intro{max-width:590px;margin:0 auto 24px!important;color:#c5c0b5!important;font-size:15px!important;line-height:1.7}
 .bex-report-book-stage{display:flex;justify-content:center;perspective:1500px;padding:12px 0 22px}
-.bex-report-book{position:relative;width:min(390px,82vw);aspect-ratio:.735;transform-style:preserve-3d;filter:drop-shadow(20px 28px 22px #0009);animation:bexBookTurn 12s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
-.bex-report-book:hover{animation-play-state:paused}
+.bex-report-book{position:relative;width:min(390px,82vw);aspect-ratio:.735;transform-style:preserve-3d;filter:drop-shadow(20px 28px 22px #0009);transform:rotateY(-12deg) rotateX(2deg);will-change:transform;cursor:grab;touch-action:pan-y;user-select:none}
+.bex-report-book.is-dragging{cursor:grabbing}
 .bex-report-book:after{content:"BODYEXPERTX  •  MASSAGE REPORT  •  YOUR WELLNESS RECORD";position:absolute;inset:0 0 0 7%;display:flex;align-items:center;justify-content:center;padding:12%;box-sizing:border-box;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 40%,#252a31 0%,#111820 48%,#070b11 100%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;color:#d8b568;font-family:Georgia,serif;font-size:clamp(15px,3vw,23px);font-weight:700;letter-spacing:.12em;text-align:center;transform:rotateY(180deg) translateZ(2px);backface-visibility:hidden}
 .bex-report-book-spine{position:absolute;left:0;top:0;bottom:0;width:8%;background:linear-gradient(90deg,#05080d,#303039 48%,#090b10);border:1px solid #c4a04e;border-right:0;border-radius:9px 0 0 9px;box-shadow:inset -5px 0 8px #0009}
 .bex-report-book-cover{position:absolute;inset:0 0 0 7%;padding:8% 7% 7%;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 40%,#252a31 0%,#111820 48%,#070b11 100%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#f4d88d;text-align:center;overflow:hidden;backface-visibility:hidden;transform:translateZ(3px)}
@@ -1656,9 +1656,9 @@ article.service .bx-massage-photo img {
 .bex-report-book-note{color:#bdb6a8!important;font-size:13px!important;line-height:1.65;margin:18px auto 0!important;max-width:570px}
 .bex-report-book-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:23px auto 0;padding:14px 25px;border:1px solid #b58b36;border-radius:999px;background:linear-gradient(135deg,#f3d06a,#c99728);color:#17130a!important;font-size:14px;font-weight:850;text-decoration:none;box-shadow:0 6px 18px #92712b24}
 .bex-report-book-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px #92712b38}
-@keyframes bexBookTurn{0%,12%{transform:rotateY(-12deg) rotateX(2deg)}50%{transform:rotateY(180deg) rotateX(1deg)}88%,100%{transform:rotateY(348deg) rotateX(2deg)}}
+
 @media(max-width:560px){.bex-report-book-section{padding:32px 0 38px}.bex-report-book-intro{font-size:13px!important;margin-bottom:18px!important}.bex-report-book{width:min(360px,82vw)}.bex-report-book-stage{padding:8px 0 16px}.bex-report-book-note{font-size:12px!important}.bex-report-book-cta{font-size:12px;padding:12px 19px}}
-@media(prefers-reduced-motion:reduce){.bex-report-book{animation:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.bex-report-book{transition:none}}
 </style>
 
 </head>
@@ -2514,5 +2514,25 @@ body[data-bx-flow-stage="booking"] #booking{display:block!important}
 <script src="./customer-tracking.js" defer></script>
 <script src="./bex-cart-system.js"></script>
 <script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
+<script id="bex-report-book-touch-rotate">
+(function(){
+ const book=document.querySelector('#massage-report-book .bex-report-book');
+ if(!book || book.dataset.touchRotateReady) return;
+ book.dataset.touchRotateReady='1';
+ let active=false,lastX=0,lastY=0,rotY=-12,rotX=2;
+ const render=()=>{book.style.transform='rotateY('+rotY+'deg) rotateX('+rotX+'deg)';};
+ const down=e=>{active=true;lastX=e.clientX;lastY=e.clientY;book.classList.add('is-dragging');if(book.setPointerCapture)book.setPointerCapture(e.pointerId);};
+ const move=e=>{if(!active)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;rotY+=dx*.85;rotX=Math.max(-14,Math.min(14,rotX-dy*.35));render();};
+ const up=()=>{active=false;book.classList.remove('is-dragging');};
+ book.addEventListener('pointerdown',down);
+ book.addEventListener('pointermove',move);
+ book.addEventListener('pointerup',up);
+ book.addEventListener('pointercancel',up);
+ book.addEventListener('lostpointercapture',up);
+ book.setAttribute('role','img');
+ book.setAttribute('aria-label','Touch and drag to rotate the BodyExpertX Massage Report book 360 degrees');
+})();
+</script>
+
 </body>
 </html>
