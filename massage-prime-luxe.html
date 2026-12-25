@@ -352,6 +352,38 @@ img{max-width:100%}
  .category-grid>.category-card p,.category-grid>.category-card .tier-feature-list li{font-size:9px!important}
 }
 </style>
+<style id="bex-prime-luxe-comparison">
+.bex-tier-compare{margin:28px 0 24px;padding:24px;border:1px solid #66512d;border-radius:22px;background:linear-gradient(145deg,#191816,#111);box-shadow:0 12px 30px #0005}
+.bex-compare-head{text-align:center;margin:0 auto 20px;max-width:680px}
+.bex-compare-kicker{font-size:10px;letter-spacing:.2em;font-weight:900;color:#d8b568}
+.bex-compare-head h2{margin:8px 0;color:#e8c982;font-size:clamp(24px,4vw,34px);letter-spacing:.06em}
+.bex-compare-head p{margin:0;color:#c5c0b5;font-size:14px;line-height:1.6}
+.bex-compare-table{border:1px solid #39342a;border-radius:14px;overflow:hidden}
+.bex-compare-row{display:grid;grid-template-columns:1.05fr 1fr 1.15fr;border-top:1px solid #39342a;background:#171615}
+.bex-compare-row:first-child{border-top:0}
+.bex-compare-row>div{padding:12px 14px;color:#d2cec5;font-size:13px;line-height:1.5;border-left:1px solid #39342a}
+.bex-compare-row>div:first-child{border-left:0}
+.bex-compare-row .bex-feature{color:#f3e7c9;font-weight:800}
+.bex-compare-labels{background:#292216}
+.bex-compare-labels>div{color:#e8c982;font-size:11px;font-weight:900;letter-spacing:.1em}
+.bex-compare-labels>div:nth-child(3),.bex-luxe-cell{background:rgba(216,181,104,.07);color:#f0d58e!important}
+.bex-compare-note{margin:16px 2px 0;color:#aaa397;font-size:12px;line-height:1.6}
+.bex-compare-note strong{color:#e8c982}
+@media(max-width:600px){
+ .bex-tier-compare{margin:22px -2px 20px;padding:14px 10px;border-radius:16px}
+ .bex-compare-head{margin-bottom:14px}
+ .bex-compare-head p{font-size:12px}
+ .bex-compare-row{grid-template-columns:1fr 1fr}
+ .bex-compare-labels{grid-template-columns:1fr 1fr}
+ .bex-compare-row>div{padding:9px 8px;font-size:11px;line-height:1.4}
+ .bex-compare-row .bex-feature{grid-column:1/-1;padding:9px 9px 5px;background:#201d17;border-left:0;color:#e8c982;font-size:11px}
+ .bex-compare-labels>div:first-child{display:none}
+ .bex-compare-labels>div{font-size:10px}
+ .bex-compare-labels>div:nth-child(2),.bex-compare-labels>div:nth-child(3){text-align:center}
+ .bex-compare-row>div:nth-child(2){border-left:0}
+ .bex-compare-note{font-size:10px}
+}
+</style>
 </head>
 <body>
 <div class="topbar">PROFESSIONAL MASSAGE & WELLNESS · HOME SERVICE AVAILABLE · MEHRAULI, NEW DELHI</div>
@@ -378,7 +410,35 @@ img{max-width:100%}
 <div class="category-grid">
 <button type="button" class="category-card active" id="primeCategory" onclick="selectCategory('PRIME')" aria-pressed="true"><span class="category-number">01 · PRIME</span><h2>PRIME</h2><p id="primeDescription"><strong>Therapist experience: 6 months–2 years</strong><br>Professional massage focused on relaxation and comfort.<br><strong>Massage Report: Not included</strong></p><span class="category-price" id="primePrice">Starting at ₹699</span><span class="category-select">EXPLORE PRIME</span></button>
 <button type="button" class="category-card" id="luxeCategory" onclick="selectCategory('LUXE')" aria-pressed="false"><span class="category-number">02 · LUXE</span><h2>LUXE</h2><p id="luxeDescription"><strong>Therapist experience: 2+ years</strong><br>Personalized premium massage experience.<br><strong>Includes Detailed Massage Report + aftercare tips</strong></p><span class="category-price" id="luxePrice">Starting at ₹1,999</span><span class="category-select">EXPLORE LUXE</span></button>
-</div><p class="category-caption" id="tierNote" style="margin-top:16px">PRIME: 6 months–2 years of therapist experience; no Massage Report. LUXE: 2+ years of therapist experience; Detailed Massage Report included.</p></div>
+</div>
+<section class="bex-tier-compare" id="massageComparison" aria-labelledby="bexCompareTitle">
+  <div class="bex-compare-head">
+    <div class="bex-compare-kicker">KNOW WHAT YOU ARE BOOKING</div>
+    <h2 id="bexCompareTitle">PRIME vs LUXE</h2>
+    <p>Both offer professional care. LUXE adds more personal attention, priority service and premium comforts.</p>
+  </div>
+  <div class="bex-compare-table" role="table" aria-label="Prime and Luxe massage comparison">
+    <div class="bex-compare-row bex-compare-labels" role="row">
+      <div role="columnheader">SERVICE FEATURE</div><div role="columnheader">PRIME</div><div role="columnheader">LUXE</div>
+    </div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Therapist experience</div><div role="cell">6 months–2 years</div><div class="bex-luxe-cell" role="cell">2+ years experienced therapist</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Booking priority</div><div role="cell">Standard booking</div><div class="bex-luxe-cell" role="cell">VIP client booking priority</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Therapist assignment</div><div role="cell">Available Prime therapist</div><div class="bex-luxe-cell" role="cell">Selected, experienced Luxe therapist</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Arrival commitment</div><div role="cell">Scheduled arrival</div><div class="bex-luxe-cell" role="cell">Priority scheduling with on-time arrival commitment</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Cancellation support</div><div role="cell">Standard booking support</div><div class="bex-luxe-cell" role="cell">Priority support and prompt assistance if plans change</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Hygiene standards</div><div role="cell">Standard hygiene protocol</div><div class="bex-luxe-cell" role="cell">Enhanced hygiene checklist, sanitized equipment and fresh linen</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Therapist presentation</div><div role="cell">Professional appearance</div><div class="bex-luxe-cell" role="cell">Premium grooming and clean uniform standards</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Consultation</div><div role="cell">Basic service consultation</div><div class="bex-luxe-cell" role="cell">Personalized pre-session consultation</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Massage planning</div><div role="cell">Standard massage routine</div><div class="bex-luxe-cell" role="cell">Session plan tailored to your preferences</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Pressure & comfort</div><div role="cell">Based on your preference</div><div class="bex-luxe-cell" role="cell">Personalized pressure and comfort check-ins</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Massage table / bed</div><div role="cell">Not included</div><div class="bex-luxe-cell" role="cell">Included with LUXE</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Detailed massage report</div><div role="cell">Not included</div><div class="bex-luxe-cell" role="cell">Included, with session summary and preferences</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Aftercare guidance</div><div role="cell">General guidance</div><div class="bex-luxe-cell" role="cell">Personalized post-session care tips</div></div>
+    <div class="bex-compare-row" role="row"><div class="bex-feature" role="rowheader">Customer support</div><div role="cell">Standard support</div><div class="bex-luxe-cell" role="cell">Priority customer support</div></div>
+  </div>
+  <div class="bex-compare-note"><strong>Our promise:</strong> Professional conduct, customer consent and essential hygiene standards apply to every booking. LUXE includes enhanced service checks and priority arrangements. Arrival times can be affected by traffic or unexpected delays.</div>
+</section>
+<p class="category-caption" id="tierNote" style="margin-top:16px">PRIME: 6 months–2 years of therapist experience; no Massage Report. LUXE: 2+ years of therapist experience; Detailed Massage Report included.</p></div>
 </div></section>
 
 
@@ -425,7 +485,7 @@ const addons=[{name:"Head Massage",desc:"A short session focused on head and sca
 let cart=[],couponApplied=false,offerMode=false,appliedCoupon="",selectedCategory="PRIME",selectedDepartment="MASSAGE";
 const money=n=>"₹"+n.toLocaleString("en-IN");
 const photo=(id,w=720)=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+w+"&q=80";
-function selectDepartment(department){selectedDepartment=department==="SALON"?"SALON":"MASSAGE";document.getElementById("massageCategory").classList.toggle("active",selectedDepartment==="MASSAGE");document.getElementById("salonCategory").classList.toggle("active",selectedDepartment==="SALON");document.getElementById("massageCategory").setAttribute("aria-pressed",String(selectedDepartment==="MASSAGE"));document.getElementById("salonCategory").setAttribute("aria-pressed",String(selectedDepartment==="SALON"));document.getElementById("tierChooser").hidden=false;document.getElementById("tierEyebrow").textContent=selectedDepartment+" EXPERIENCE";document.getElementById("tierDescription").textContent=selectedDepartment==="MASSAGE"?"Choose your massage experience.":"Choose your salon experience.";document.getElementById("primeDescription").innerHTML=selectedDepartment==="MASSAGE"?"<strong>Therapist experience: 6 months–2 years</strong><br>Professional massage focused on relaxation and comfort.<br><strong>Massage Report: Not included</strong>":"Everyday salon grooming at accessible prices.";document.getElementById("luxeDescription").innerHTML=selectedDepartment==="MASSAGE"?"<strong>Therapist experience: 2+ years</strong><br>Personalized premium massage experience.<br><strong>Includes Detailed Massage Report + aftercare tips</strong>":"Premium salon grooming and styling.";document.getElementById("primePrice").textContent=selectedDepartment==="MASSAGE"?"Starting at ₹699":"Haircut ₹120";document.getElementById("luxePrice").textContent=selectedDepartment==="MASSAGE"?"Starting at ₹1,999":"Haircut ₹160";document.getElementById("tierNote").textContent=selectedDepartment==="MASSAGE"?(selectedCategory==="LUXE"?"LUXE Massage Report included: session summary, areas focused on, pressure preference, comfort feedback and personalized aftercare tips. It can help personalize future sessions; it is not a medical diagnosis.":"Massage Report is not included with PRIME. Available with LUXE only."):"Salon haircut: PRIME ₹120 · LUXE ₹160. Other salon services will be added when finalised.";selectCategory(selectedCategory,false);document.getElementById("tierChooser").scrollIntoView({behavior:"smooth",block:"start"});}
+function selectDepartment(department){selectedDepartment=department==="SALON"?"SALON":"MASSAGE";document.getElementById("massageComparison").hidden=selectedDepartment!=="MASSAGE";document.getElementById("massageCategory").classList.toggle("active",selectedDepartment==="MASSAGE");document.getElementById("salonCategory").classList.toggle("active",selectedDepartment==="SALON");document.getElementById("massageCategory").setAttribute("aria-pressed",String(selectedDepartment==="MASSAGE"));document.getElementById("salonCategory").setAttribute("aria-pressed",String(selectedDepartment==="SALON"));document.getElementById("tierChooser").hidden=false;document.getElementById("tierEyebrow").textContent=selectedDepartment+" EXPERIENCE";document.getElementById("tierDescription").textContent=selectedDepartment==="MASSAGE"?"Choose your massage experience.":"Choose your salon experience.";document.getElementById("primeDescription").innerHTML=selectedDepartment==="MASSAGE"?"<strong>Therapist experience: 6 months–2 years</strong><br>Professional massage focused on relaxation and comfort.<br><strong>Massage Report: Not included</strong>":"Everyday salon grooming at accessible prices.";document.getElementById("luxeDescription").innerHTML=selectedDepartment==="MASSAGE"?"<strong>Therapist experience: 2+ years</strong><br>Personalized premium massage experience.<br><strong>Includes Detailed Massage Report + aftercare tips</strong>":"Premium salon grooming and styling.";document.getElementById("primePrice").textContent=selectedDepartment==="MASSAGE"?"Starting at ₹699":"Haircut ₹120";document.getElementById("luxePrice").textContent=selectedDepartment==="MASSAGE"?"Starting at ₹1,999":"Haircut ₹160";document.getElementById("tierNote").textContent=selectedDepartment==="MASSAGE"?(selectedCategory==="LUXE"?"LUXE Massage Report included: session summary, areas focused on, pressure preference, comfort feedback and personalized aftercare tips. It can help personalize future sessions; it is not a medical diagnosis.":"Massage Report is not included with PRIME. Available with LUXE only."):"Salon haircut: PRIME ₹120 · LUXE ₹160. Other salon services will be added when finalised.";selectCategory(selectedCategory,false);document.getElementById("tierChooser").scrollIntoView({behavior:"smooth",block:"start"});}
 function selectCategory(category,scroll=true){selectedCategory=category==="LUXE"?"LUXE":"PRIME";document.getElementById("services").style.display="block";document.getElementById("add-ons").style.display=selectedDepartment==="MASSAGE"?"block":"none";document.getElementById("booking").style.display="block";document.getElementById("primeCategory").classList.toggle("active",selectedCategory==="PRIME");document.getElementById("luxeCategory").classList.toggle("active",selectedCategory==="LUXE");document.getElementById("primeCategory").setAttribute("aria-pressed",String(selectedCategory==="PRIME"));document.getElementById("luxeCategory").setAttribute("aria-pressed",String(selectedCategory==="LUXE"));document.getElementById("selectedCategoryLabel").textContent=selectedDepartment+" · "+selectedCategory;document.getElementById("serviceMenuTitle").textContent=selectedCategory+" "+(selectedDepartment==="MASSAGE"?"Massage Menu":"Salon Menu");document.getElementById("serviceMenuDescription").textContent=selectedDepartment==="MASSAGE"?(selectedCategory==="LUXE"?"Enjoy the same massage menu with ₹1,000 added to each massage session.":"Choose your treatment and session length. Select any service to add it to your booking."):(selectedCategory==="LUXE"?"Choose salon services in the LUXE range. Haircut is ₹150.":"Choose salon services in the PRIME range. Haircut is ₹99.");renderServices();if(scroll)document.getElementById("services").scrollIntoView({behavior:"smooth",block:"start"});}
 function renderServices(){
  const serviceBox=document.getElementById("serviceCards");
