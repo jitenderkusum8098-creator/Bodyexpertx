@@ -745,12 +745,14 @@ async function renderSalonProductGallery(category){
  let panel=document.getElementById("bexSalonProductGallery");
  if(!panel){panel=document.createElement("section");panel.id="bexSalonProductGallery";panel.className="bex-salon-product-gallery";menu.insertAdjacentElement("afterend",panel);}
  panel.hidden=false;panel.style.display="block";
- panel.innerHTML='<div class="bex-facial-brand-head"><h3>Salon Products</h3><span>Swipe to explore</span></div><div class="bex-salon-products-grid"><p class="gender-price-note">Products loading…</p></div>';
+ panel.innerHTML='<div class="bex-facial-brand-head"><h3>Salon Products</h3><span>Products</span></div><div class="bex-salon-products-grid"><p class="gender-price-note">Products loading…</p></div>';
  try{const response=await fetch(BEX_SALON_PRODUCT_META+"?v="+Date.now());const data=response.ok?await response.json():[];bexSalonProductsCache=Array.isArray(data)?data:[]}catch(error){console.warn("Salon products could not load",error);bexSalonProductsCache=[]}
- const visible=(!category||category==="All")?bexSalonProductsCache:bexSalonProductsCache.filter(item=>item.category===category);
+ let legacyFacial=[];if(!category||category==="All"||category==="Facial"){try{const nr=await fetch("https://myjstwbpmbrhaiwytpnq.supabase.co/storage/v1/object/public/bex-website-media/facial-brands/brands.json?v="+Date.now());const names=nr.ok?await nr.json():{};const defaults=[["o3-plus","O3+"],["vlcc","VLCC"],["lotus-herbals","Lotus Herbals"],["kaya","Kaya"],["mamaearth","Mamaearth"],["ponds","POND’S"],["neutrogena","Neutrogena"],["simple","Simple"],["lakme","Lakmé"]];legacyFacial=defaults.map(([slug,name])=>({id:slug,name:names[slug]||name,category:"Facial",legacy:true}));}catch(e){console.warn("Existing facial products unavailable",e)}}
+ const filtered=(!category||category==="All")?bexSalonProductsCache:bexSalonProductsCache.filter(item=>item.category===category);const visible=[...legacyFacial,...filtered];
  const grid=panel.querySelector(".bex-salon-products-grid");
  if(!visible.length){panel.hidden=true;panel.style.display="none";return}
- grid.innerHTML=visible.map(item=>'<article class="bex-salon-product-tile"><div class="bex-salon-product-photo"><img loading="lazy" decoding="async" src="https://myjstwbpmbrhaiwytpnq.supabase.co/storage/v1/object/public/bex-website-media/salon-products/'+encodeURIComponent(item.id)+'.webp?v='+encodeURIComponent(item.updated_at||item.id)+'" alt="'+String(item.name||"Salon product").replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"></div><strong>'+String(item.name||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</strong></article>').join("");
+ panel.hidden=false;panel.style.display="block";
+ grid.innerHTML=visible.map(item=>'<article class="bex-salon-product-tile"><div class="bex-salon-product-photo"><img class="bex-facial-brand-uploaded" loading="lazy" decoding="async" src="'+(item.legacy?"https://myjstwbpmbrhaiwytpnq.supabase.co/storage/v1/object/public/bex-website-media/facial-brands/"+item.id+".webp":"https://myjstwbpmbrhaiwytpnq.supabase.co/storage/v1/object/public/bex-website-media/salon-products/"+encodeURIComponent(item.id)+".webp?v="+encodeURIComponent(item.updated_at||item.id))+'" alt="'+String(item.name||"Salon product").replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"></div><strong>'+String(item.name||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</strong></article>').join("");
 }
 function renderServices(){
  const serviceBox=document.getElementById("serviceCards");
@@ -1379,7 +1381,7 @@ body:has(#bexO3ProductShowcase:not([hidden])) #services,
 body:has(#bexO3ProductShowcase:not([hidden])) #serviceCards{background:#000!important}
 body:has(#bexO3ProductShowcase:not([hidden])) .bex-facial-brand-view{background:#000!important}
 
-.bex-salon-product-gallery{margin:24px 0 30px;background:#000!important;color:#f2d58c}.bex-salon-products-grid{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:3px 2px 12px}.bex-salon-products-grid::-webkit-scrollbar{display:none}.bex-salon-product-tile{flex:0 0 42%;min-width:0;text-align:center;color:#f2d58c;scroll-snap-align:start}.bex-salon-product-photo{width:100%;aspect-ratio:1/1;background:#151515;border:1px solid rgba(211,178,91,.65);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.bex-salon-product-photo img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}.bex-salon-product-tile strong{display:block;font-size:14px;line-height:1.35;padding:9px 3px 0}@media(min-width:700px){.bex-salon-product-tile{flex-basis:20%}}
+.bex-salon-product-gallery{margin:24px 0 30px;background:#000!important;color:#f2d58c}.bex-salon-products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.bex-salon-product-tile{min-width:0;text-align:center;color:#f2d58c}.bex-salon-product-photo{width:100%;aspect-ratio:1/1;background:transparent;border:1px solid rgba(211,178,91,.45);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.bex-salon-product-photo img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}.bex-salon-product-tile strong{display:block;font-size:15px;line-height:1.35;padding:9px 3px 0}
 </style>
 
 
