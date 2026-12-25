@@ -811,7 +811,21 @@ function currentGender(){return document.getElementById("recipientGender")?.valu
 function scrollFacialBrands(direction){const track=document.getElementById("bexFacialBrandTrack");if(track)track.scrollBy({left:direction*track.clientWidth,behavior:"smooth"});}
 function goFacialBrandPage(page){const track=document.getElementById("bexFacialBrandTrack");if(!track)return;track.scrollTo({left:Math.min(page*track.clientWidth,track.scrollWidth-track.clientWidth),behavior:"smooth"});updateFacialBrandDots();}
 function updateFacialBrandDots(){const track=document.getElementById("bexFacialBrandTrack"),dots=document.querySelectorAll("#bexFacialBrandDots button");if(!track||!dots.length)return;const page=Math.min(dots.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth)));dots.forEach((dot,index)=>dot.classList.toggle("active",index===page));}
-function selectSalonServiceCategory(category){activeSalonCategory=category||"";renderServices();const product=document.getElementById("bexO3ProductShowcase"),target=product&&!product.hidden?product:document.getElementById("serviceCards");if(target){target.scrollIntoView({behavior:"smooth",block:"start"});}}
+function ensureFacialBrandCarousel(){
+ const menu=document.getElementById("salonCategoryMenu");
+ if(!menu)return;
+ let panel=document.getElementById("bexO3ProductShowcase");
+ if(!panel){panel=document.createElement("section");panel.id="bexO3ProductShowcase";panel.className="bex-facial-brand-view";menu.insertAdjacentElement("afterend",panel);}
+ const show=activeSalonCategory==="Facial";
+ panel.hidden=!show;
+ panel.style.display=show?"block":"none";
+ if(!show)return;
+ if(panel.dataset.ready==="yes")return;
+ const brands=["O3+","VLCC","Lotus Herbals","Kaya","Mamaearth","POND’S","Neutrogena","Simple","Lakmé"];
+ panel.innerHTML='<div class="bex-facial-brand-head"><h3>Facial Brands</h3><span>Swipe to explore</span></div><div class="bex-facial-brand-carousel-wrap"><button class="bex-facial-brand-arrow" type="button" aria-label="Previous brands" onclick="scrollFacialBrands(-1)">‹</button><div class="bex-facial-brand-track" id="bexFacialBrandTrack">'+brands.map((name,index)=>'<article class="bex-facial-brand-card"><span class="bex-facial-brand-thumb" data-brand-index="'+index+'" role="img" aria-label="'+name+' facial products"></span><strong>'+name+'</strong></article>').join("")+'</div><button class="bex-facial-brand-arrow" type="button" aria-label="Next brands" onclick="scrollFacialBrands(1)">›</button></div><div class="bex-facial-brand-dots" id="bexFacialBrandDots"><button class="active" type="button" aria-label="Brand page 1" onclick="goFacialBrandPage(0)"></button><button type="button" aria-label="Brand page 2" onclick="goFacialBrandPage(1)"></button><button type="button" aria-label="Brand page 3" onclick="goFacialBrandPage(2)"></button></div>';
+ panel.dataset.ready="yes";
+}
+function selectSalonServiceCategory(category){activeSalonCategory=category||"";renderServices();ensureFacialBrandCarousel();const product=document.getElementById("bexO3ProductShowcase"),target=product&&!product.hidden?product:document.getElementById("serviceCards");if(target){target.scrollIntoView({behavior:"smooth",block:"start"});}}
 function setO3ProductAngle(index){const img=document.getElementById("bexO3ProductImage");if(!img)return;img.src=index===1?"https://raw.githubusercontent.com/jitenderkusum8098-creator/Bodyexpertx/main/assets/o3plus-bridal-angle2.jpg":"https://raw.githubusercontent.com/jitenderkusum8098-creator/Bodyexpertx/main/assets/o3plus-bridal-front.jpg";document.querySelectorAll(".bex-o3-angle-controls button").forEach((b,i)=>b.classList.toggle("is-active",i===index));}
 function toggleO3ProductPackages(button){const panel=document.getElementById("bexO3Packages");if(!panel)return;const open=panel.hidden;panel.hidden=!open;button.setAttribute("aria-expanded",String(open));const cue=button.querySelector(".bex-o3-chevron");if(cue)cue.textContent=open?"⌃":"⌄";}
 function toggleSalonDetails(button){const panel=document.getElementById(button.getAttribute("aria-controls"));if(!panel)return;const open=!panel.classList.contains("open");panel.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));const label=button.querySelector("span");if(label)label.textContent=open?"−":"＋";button.firstChild.textContent=open?"Hide Details ":"Know More ";}
