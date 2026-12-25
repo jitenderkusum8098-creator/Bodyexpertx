@@ -1064,7 +1064,7 @@ selectedDepartment="SALON";activeSalonCategory="";document.getElementById("tierE
   const box=document.getElementById("serviceCards");if(!box)return;
   const items=(!category||category==="All")?data:data.filter(x=>category==="O3+ Facial"?(x.name==="O3+ Shine & Glow Facial"||x.name==="O3+ Bridal Radiance & Glow Facial"):category==="Korean Glow"?x.name==="Korean Facial & Sokora Aftercare Duo":category==="Mani-Pedi Care"?x.category==="Mani-Pedi":x.category===category);
   const brandPanel=document.getElementById("bexO3ProductShowcase");
-  const showBrands=category==="Facial";
+  const showBrands=!category||category==="All"||category==="Facial";
   if(brandPanel){
    brandPanel.hidden=!showBrands;
    brandPanel.style.setProperty("display",showBrands?"block":"none","important");
