@@ -231,6 +231,22 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
  .booking-choice-group>.choice h2{font-size:13px}
  .booking-choice-group>.choice p{font-size:10px}
 }
+/* Compact three-across activity carousel; keep PRIME/LUXE two-across */
+.direct-booking-group .quick-card{flex-basis:calc((100% - 9px)/2);width:calc((100% - 9px)/2);min-height:106px;padding:9px}
+.direct-booking-group .quick-title{font-size:clamp(17px,4.7vw,21px)}
+.direct-booking-group .quick-desc{font-size:9px;line-height:1.3}
+.direct-booking-group .quick-action{font-size:8px}
+.activity-booking-group .quick-carousel{gap:7px}
+.activity-booking-group .activity-quick-card{flex:0 0 calc((100% - 14px)/3);width:calc((100% - 14px)/3);min-height:126px;padding:8px 7px;gap:5px;border-radius:12px!important}
+.activity-booking-group .activity-quick-card .quick-emoji{font-size:19px}
+.activity-booking-group .activity-quick-card strong{font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+.activity-booking-group .activity-quick-card .quick-desc{font-size:9px;line-height:1.25}
+.activity-booking-group .activity-quick-card .quick-action{font-size:8px;padding-top:3px}
+@media(max-width:380px){
+ .activity-booking-group .activity-quick-card{min-height:118px;padding:7px 6px}
+ .activity-booking-group .activity-quick-card strong{font-size:9px}
+ .activity-booking-group .activity-quick-card .quick-desc{font-size:8px}
+}
 </style>
 </head>
 <body>
