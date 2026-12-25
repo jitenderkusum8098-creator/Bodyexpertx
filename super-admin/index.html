@@ -136,7 +136,7 @@ body[data-current-page="zones"] #page-zones .cardhead{display:flex!important;ali
 <aside class="sidebar"><div class="brand"><div class="logo">BX</div><div><h1 style="font-size:16px;margin:0">BodyExpertX</h1><p>SUPER ADMIN</p></div></div>
 <div class="nav-title">Main Workspace</div><div class="navlist">
 <button class="navbtn active" data-page="overview">📊 Dashboard</button><button class="navbtn" data-page="bookings">📅 Booking Management</button><button class="navbtn" data-page="customers">👥 Register Customer</button><button class="navbtn" data-page="tracking">📈 Customer Tracking</button><button class="navbtn" data-page="massage-reports">📝 Massage Report Forms</button><button class="navbtn" data-page="therapists">🧑‍⚕️ Therapist Management</button><button class="navbtn" data-page="therapist-finance">💰 Therapist Commission & Wallet</button>
-<button class="navbtn" data-page="website-media">🖼️ Photo & Video Management</button><button class="navbtn" type="button" onclick="window.location.href='../package-manager.html'">▧ Package &amp; Banner Management</button><button class="navbtn" data-page="zones">📍 City &amp; Zone Management</button>
+<button class="navbtn" data-page="website-media">🖼️ Photo & Video Management</button><button class="navbtn" data-page="facial-brands">💄 Facial Brand Photos</button><button class="navbtn" type="button" onclick="window.location.href='../package-manager.html'">▧ Package &amp; Banner Management</button><button class="navbtn" data-page="zones">📍 City &amp; Zone Management</button>
 <button class="navbtn" data-page="offers">🏷️ Offers &amp; Coupons Management</button><div class="navgroup" id="partnerNavGroup"><button type="button" class="navbtn navgroup-toggle" id="partnerNavToggle" aria-expanded="false" aria-controls="partnerSubmenu"><span class="navgroup-label">💼 BEX Partner Management</span><span class="navgroup-chevron" aria-hidden="true">▼</span></button><div class="navsubmenu" id="partnerSubmenu" hidden><button class="navbtn" data-page="partners">💼 BEX Partners</button><button class="navbtn" data-page="earnings">💰 Partner Earnings</button><button class="navbtn" data-page="referrals">👥 Referrals</button><button class="navbtn" data-page="payments">💳 Payments</button><button class="navbtn" data-page="qr">🔳 QR & Links</button><button class="navbtn" data-page="settings">⚙️ Settings</button></div></div></div>
 
 </aside>
@@ -242,6 +242,11 @@ body[data-current-page="zones"] #page-zones .cardhead{display:flex!important;ali
 <div class="card"><h3>मौजूदा Commission Rules</h3><div id="commissionRulesList"><div class="empty">नियम लोड हो रहे हैं…</div></div></div>
 
 </section>
+<section id="page-facial-brands" class="hidden">
+<div class="card"><div class="cardhead"><div><h3>💄 Facial Brand Product Photos</h3><p class="small muted">यहाँ से Facial Brands carousel की हर तस्वीर अलग-अलग बदलें या हटाएँ। बदलाव PRIME और LUXE दोनों पर दिखेंगे।</p></div><button type="button" class="btn" id="facialBrandReload">↻ Refresh</button></div>
+<div class="msg hidden" id="facialBrandMsg" role="status"></div>
+<div class="grid" id="facialBrandAdminGrid"><div class="empty">Brand photos load हो रही हैं…</div></div>
+</div></section>
 <section id="page-website-media" class="hidden">
 <div class="card"><div class="cardhead"><div><h3>🖼️ Website Photo & Video Management</h3><p class="small muted">Homepage के तीनों carousels का media यहीं से upload और manage करें।</p></div><button type="button" class="btn" id="bexMediaReload">↻ Refresh</button></div>
 <div class="grid">
@@ -410,6 +415,52 @@ $("therapistEditForm").onsubmit=async e=>{e.preventDefault();const btn=$("saveTh
  window.bexSendTrackingSession=()=>sendSession(frame.contentWindow);
 })();
 
+const FACIAL_BRAND_ITEMS=[
+ {slug:"o3-plus",name:"O3+",label:"O3+ facial product photo"},
+ {slug:"vlcc",name:"VLCC",label:"VLCC facial product photo"},
+ {slug:"lotus-herbals",name:"Lotus Herbals",label:"Lotus Herbals facial product photo"},
+ {slug:"kaya",name:"Kaya",label:"Kaya facial product photo"},
+ {slug:"mamaearth",name:"Mamaearth",label:"Mamaearth facial product photo"},
+ {slug:"ponds",name:"POND’S",label:"POND’S facial product photo"},
+ {slug:"neutrogena",name:"Neutrogena",label:"Neutrogena facial product photo"},
+ {slug:"simple",name:"Simple",label:"Simple facial product photo"},
+ {slug:"lakme",name:"Lakmé",label:"Lakmé facial product photo"}
+];
+function facialBrandPath(item){return "facial-brands/"+item.slug+".webp"}
+function facialBrandPublicUrl(item){return db.storage.from("bex-website-media").getPublicUrl(facialBrandPath(item)).data.publicUrl}
+async function loadFacialBrandAdmin(){
+ const grid=$("facialBrandAdminGrid");if(!grid)return;
+ grid.innerHTML='<div class="empty">Brand photos check हो रही हैं…</div>';
+ grid.innerHTML=FACIAL_BRAND_ITEMS.map(item=>'<div class="card" style="display:flex;flex-direction:column;gap:10px;min-width:0"><div style="font-weight:800">'+esc(item.name)+'</div><img data-brand-preview="'+item.slug+'" src="'+esc(facialBrandPublicUrl(item))+'?v='+Date.now()+'" alt="'+esc(item.label)+'" style="width:100%;height:150px;object-fit:contain;background:#fff;border-radius:12px" onerror="this.style.display=\'none\'"><div class="small muted">JPG / PNG / WebP · अधिकतम 8 MB</div><input type="file" accept="image/jpeg,image/png,image/webp" data-brand-file="'+item.slug+'"><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary" data-brand-upload="'+item.slug+'">Upload / Change Photo</button><button type="button" class="danger" data-brand-delete="'+item.slug+'">Delete Photo</button></div></div>').join("");
+ grid.querySelectorAll("[data-brand-upload]").forEach(btn=>btn.onclick=async()=>{
+  const item=FACIAL_BRAND_ITEMS.find(x=>x.slug===btn.dataset.brandUpload),input=grid.querySelector('[data-brand-file="'+item.slug+'"]'),file=input?.files?.[0];
+  try{
+   if(!file)throw Error("पहले "+item.name+" की फोटो चुनें।");
+   if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("केवल JPG, PNG या WebP फोटो चुनें।");
+   if(file.size>8*1024*1024)throw Error("फोटो 8 MB से छोटी होनी चाहिए।");
+   btn.disabled=true;btn.textContent="Uploading…";clearMsg("facialBrandMsg");
+   const {error}=await db.storage.from("bex-website-media").upload(facialBrandPath(item),file,{upsert:true,contentType:file.type,cacheControl:"0"});
+   if(error)throw error;
+   showMsg("facialBrandMsg",item.name+" की फोटो upload हो गई। PRIME और LUXE दोनों में दिखेगी।");
+   await loadFacialBrandAdmin();
+  }catch(e){showMsg("facialBrandMsg",e.message||"Photo upload नहीं हुई।",true)}
+  finally{btn.disabled=false;btn.textContent="Upload / Change Photo"}
+ });
+ grid.querySelectorAll("[data-brand-delete]").forEach(btn=>btn.onclick=async()=>{
+  const item=FACIAL_BRAND_ITEMS.find(x=>x.slug===btn.dataset.brandDelete);
+  if(!confirm(item.name+" की uploaded photo delete करें?"))return;
+  try{
+   btn.disabled=true;btn.textContent="Deleting…";
+   const {error}=await db.storage.from("bex-website-media").remove([facialBrandPath(item)]);
+   if(error)throw error;
+   showMsg("facialBrandMsg",item.name+" की photo delete हो गई। Website पर default brand image दिखेगी।");
+   await loadFacialBrandAdmin();
+  }catch(e){showMsg("facialBrandMsg",e.message||"Photo delete नहीं हुई।",true)}
+  finally{btn.disabled=false;btn.textContent="Delete Photo"}
+ });
+}
+$("facialBrandReload").onclick=()=>loadFacialBrandAdmin().catch(e=>showMsg("facialBrandMsg",e.message,true));
+
 async function loadBexMedia(){
  const list=$("bexMediaList");list.innerHTML='<div class="empty">Media लोड हो रहा है…</div>';
  const {data,error}=await db.from("bex_website_media").select("*").order("section").order("created_at",{ascending:false});
@@ -446,15 +497,15 @@ $("bexOfferForm").onsubmit=async ev=>{ev.preventDefault();const btn=$("bexOfferS
 $("bexOfferReset").onclick=resetBexOfferForm;
 $("bexOffersReload").onclick=()=>loadBexOffers().catch(e=>showMsg("bexOfferMsg",e.message,true));
 
-function nav(page){document.body.dataset.currentPage=page;if(page==="offers")loadBexOffers().catch(e=>showMsg("bexOfferMsg",e.message,true));if(page==="tracking"&&window.bexSendTrackingSession)setTimeout(window.bexSendTrackingSession,100);try{sessionStorage.setItem("bexSuperAdminCurrentPage",page)}catch(e){}const pages=["overview","bookings","customers","tracking","massage-reports","therapists","therapist-finance","website-media","zones","offers","partners","partnerDetail","earnings","referrals","payments","qr","settings"];pages.forEach(p=>{const el=$("page-"+p);if(el)el.classList.toggle("hidden",p!==page)});if(page==="zones"){const zonePage=$("page-zones");if(zonePage){zonePage.classList.remove("hidden");zonePage.style.display="block";zonePage.style.visibility="visible";zonePage.style.minHeight="300px";}}document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page||(page==="partnerDetail"&&b.dataset.page==="partners")));const partnerPages=["partners","partnerDetail","earnings","referrals","payments","qr","settings"];const group=$("partnerNavGroup"),toggle=$("partnerNavToggle"),submenu=$("partnerSubmenu");const inGroup=partnerPages.includes(page);if(inGroup){submenu.hidden=false;group.classList.add("open");toggle.setAttribute("aria-expanded","true");toggle.classList.add("active")}else{group.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.classList.remove("active");submenu.hidden=true}const titles={overview:"Dashboard",bookings:"Booking Management",therapists:"Therapist Management","therapist-finance":"Therapist Commission & Wallet","website-media":"Photo & Video Management",zones:"City & Zone Management",offers:"Offers & Coupons Management",partners:"BEX Partners",partnerDetail:"Partner Dashboard",earnings:"Partner Earnings",referrals:"Referrals",payments:"Payments",qr:"QR & Referral Links",settings:"Settings",customers:"Register Customer","massage-reports":"Massage Report Forms"};$("pageTitle").textContent=titles[page]||"Dashboard";window.scrollTo({top:0,behavior:"instant"})}
+function nav(page){document.body.dataset.currentPage=page;if(page==="offers")loadBexOffers().catch(e=>showMsg("bexOfferMsg",e.message,true));if(page==="tracking"&&window.bexSendTrackingSession)setTimeout(window.bexSendTrackingSession,100);try{sessionStorage.setItem("bexSuperAdminCurrentPage",page)}catch(e){}const pages=["overview","bookings","customers","tracking","massage-reports","therapists","therapist-finance","website-media","facial-brands","zones","offers","partners","partnerDetail","earnings","referrals","payments","qr","settings"];pages.forEach(p=>{const el=$("page-"+p);if(el)el.classList.toggle("hidden",p!==page)});if(page==="zones"){const zonePage=$("page-zones");if(zonePage){zonePage.classList.remove("hidden");zonePage.style.display="block";zonePage.style.visibility="visible";zonePage.style.minHeight="300px";}}document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page||(page==="partnerDetail"&&b.dataset.page==="partners")));const partnerPages=["partners","partnerDetail","earnings","referrals","payments","qr","settings"];const group=$("partnerNavGroup"),toggle=$("partnerNavToggle"),submenu=$("partnerSubmenu");const inGroup=partnerPages.includes(page);if(inGroup){submenu.hidden=false;group.classList.add("open");toggle.setAttribute("aria-expanded","true");toggle.classList.add("active")}else{group.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.classList.remove("active");submenu.hidden=true}const titles={overview:"Dashboard",bookings:"Booking Management",therapists:"Therapist Management","therapist-finance":"Therapist Commission & Wallet","website-media":"Photo & Video Management","facial-brands":"Facial Brand Photos",zones:"City & Zone Management",offers:"Offers & Coupons Management",partners:"BEX Partners",partnerDetail:"Partner Dashboard",earnings:"Partner Earnings",referrals:"Referrals",payments:"Payments",qr:"QR & Referral Links",settings:"Settings",customers:"Register Customer","massage-reports":"Massage Report Forms"};$("pageTitle").textContent=titles[page]||"Dashboard";window.scrollTo({top:0,behavior:"instant"})}
 $("partnerNavToggle").onclick=()=>{const group=$("partnerNavGroup"),submenu=$("partnerSubmenu"),toggle=$("partnerNavToggle");const opening=submenu.hidden;submenu.hidden=!opening;group.classList.toggle("open",opening);toggle.setAttribute("aria-expanded",String(opening))};
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{nav(b.dataset.page);if(["overview","partners","earnings","referrals","payments"].includes(b.dataset.page))renderAll();if(b.dataset.page==="bookings")loadBookings().catch(e=>showMsg("bookingMsg",e.message,true));if(b.dataset.page==="customers")loadCustomers().catch(e=>showCustomerMessage(e.message||"Customer data load nahi hua.",true));if(b.dataset.page==="massage-reports")loadMassageReportRequests().catch(e=>showMsg("massageReportsMsg",e.message,true));if(b.dataset.page==="therapists")loadTherapistAdmin().catch(e=>showMsg("therapistAdminMsg",e.message,true));if(b.dataset.page==="therapist-finance")loadTherapistFinance().catch(e=>showMsg("tfMsg",e.message,true));if(b.dataset.page==="zones"){nav("zones");loadZones().catch(e=>{const list=$("zoneList");if(list)list.innerHTML='<div class="empty">Zones लोड नहीं हुए। नीचे संदेश देखें और Refresh दबाएँ।</div>';showMsg("zoneMsg",e.message||"Zone data load नहीं हुआ। कृपया Refresh करें।",true)});}if(b.dataset.page==="payments")loadAllPayments();if(b.dataset.page==="settings")loadCommissionRules().catch(e=>showMsg("ruleMsg",e.message,true))});
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{nav(b.dataset.page);if(["overview","partners","earnings","referrals","payments"].includes(b.dataset.page))renderAll();if(b.dataset.page==="bookings")loadBookings().catch(e=>showMsg("bookingMsg",e.message,true));if(b.dataset.page==="customers")loadCustomers().catch(e=>showCustomerMessage(e.message||"Customer data load nahi hua.",true));if(b.dataset.page==="massage-reports")loadMassageReportRequests().catch(e=>showMsg("massageReportsMsg",e.message,true));if(b.dataset.page==="therapists")loadTherapistAdmin().catch(e=>showMsg("therapistAdminMsg",e.message,true));if(b.dataset.page==="therapist-finance")loadTherapistFinance().catch(e=>showMsg("tfMsg",e.message,true));if(b.dataset.page==="zones"){nav("zones");loadZones().catch(e=>{const list=$("zoneList");if(list)list.innerHTML='<div class="empty">Zones लोड नहीं हुए। नीचे संदेश देखें और Refresh दबाएँ।</div>';showMsg("zoneMsg",e.message||"Zone data load नहीं हुआ। कृपया Refresh करें।",true)});}if(b.dataset.page==="payments")loadAllPayments();if(b.dataset.page==="facial-brands")loadFacialBrandAdmin().catch(e=>showMsg("facialBrandMsg",e.message,true));if(b.dataset.page==="settings")loadCommissionRules().catch(e=>showMsg("ruleMsg",e.message,true))});
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{nav(b.dataset.jump);renderAll()});
 $("globalRecordPayment").onclick=async()=>{const id=$("globalPaymentPartner").value;if(!id){$("globalPaymentMsg").textContent="पहले Partner चुनें।";return}try{await openPartner(id);activeDetail="payments";document.querySelectorAll("[data-detail]").forEach(x=>{x.classList.toggle("active",x.dataset.detail==="payments");x.setAttribute("aria-pressed",String(x.dataset.detail==="payments"))});renderDetailTab();$("detailContent").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){$("globalPaymentMsg").textContent=e.message}};
 $("reloadPayments").onclick=()=>loadAllPayments();
 $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginBtn").disabled=true;clearMsg("loginMsg");try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;session=data.session;await startApp()}catch(e){showMsg("loginMsg",e.message,true)}finally{$("loginBtn").disabled=false}};
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();session=null;$("appView").classList.add("hidden");$("loginView").classList.remove("hidden")};
-$("refreshBtn").onclick=()=>{if(!$("page-therapists").classList.contains("hidden"))loadTherapistAdmin().catch(e=>showMsg("therapistAdminMsg",e.message,true));else if(!$("page-massage-reports").classList.contains("hidden"))loadMassageReportRequests().catch(e=>showMsg("massageReportsMsg",e.message,true));else loadData().catch(e=>showMsg("globalMsg",e.message,true))};
+$("refreshBtn").onclick=()=>{if(!$("page-therapists").classList.contains("hidden"))loadTherapistAdmin().catch(e=>showMsg("therapistAdminMsg",e.message,true));else if(!$("page-facial-brands").classList.contains("hidden"))loadFacialBrandAdmin().catch(e=>showMsg("facialBrandMsg",e.message,true));else if(!$("page-massage-reports").classList.contains("hidden"))loadMassageReportRequests().catch(e=>showMsg("massageReportsMsg",e.message,true));else loadData().catch(e=>showMsg("globalMsg",e.message,true))};
 $("partnerSearch").oninput=renderPartners;$("statusFilter").onchange=renderPartners;
 $("backPartners").onclick=()=>nav("partners");
 document.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>{activeDetail=b.dataset.detail;document.querySelectorAll("[data-detail]").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b))});if(!detail&&activePartner){$("detailContent").innerHTML='<div class="empty">Partner का डेटा लोड हो रहा है…</div>';openPartner(activePartner.id,true);return}if(!detail){$("detailContent").innerHTML='<div class="empty">पहले BEX Partners से किसी Partner का View Dashboard खोलें।</div>';return}renderDetailTab();$("detailContent").scrollIntoView({behavior:"smooth",block:"start"})});
