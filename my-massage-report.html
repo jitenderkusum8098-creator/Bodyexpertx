@@ -61,7 +61,7 @@ const translations={
 "आपकी जानकारी तैयार है":"Your Information Has Been Saved","मसाज बुक करें":"Book a Massage","अभी नहीं, वापस जाएँ":"Not Now, Go Back","मसाज बुक करना आपकी इच्छा पर है। आप चाहें तो अभी वापस जा सकते हैं।":"Booking a massage is optional. You can return without booking.",
 "जानकारी सेव हो रही है…":"Saving your information…","कृपया दर्द या तनाव वाला कम से कम एक हिस्सा चुनें।":"Please select at least one area with pain or tension.","अपनी जानकारी और परेशानी के बारे में बताएं। आपके जवाबों के आधार पर मसाज प्रोग्रेस रिपोर्ट तैयार करने में मदद मिलेगी।":"Tell us about yourself and your concerns. Your answers will help us prepare a massage wellness progress report.","मेरी Massage Report बनाएं":"Create My Massage Report","← वापस जाएँ":"← Go Back"
 };
-function translateNode(node){const raw=node.nodeValue,trim=raw.trim();if(translations[trim])node.nodeValue=raw.replace(trim,translations[trim]);}
+const originalTextNodes=new WeakMap();function translateNode(node){if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);const raw=originalTextNodes.get(node),trim=raw.trim();node.nodeValue=en&&translations[trim]?raw.replace(trim,translations[trim]):raw;}
 function applyLanguage(){
  document.documentElement.lang=en?'en':'hi';lang.textContent=en?'हिंदी':'EN';
  back.textContent=en?'← Go Back':'← वापस जाएँ';
