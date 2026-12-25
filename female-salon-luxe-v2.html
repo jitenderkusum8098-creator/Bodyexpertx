@@ -646,7 +646,7 @@ function renderServices(){
  const addonBox=document.getElementById("addonCards");
  if(selectedDepartment==="SALON"){
  const salonServices=[
-  {category:"Facial",name:"O3+ Bridal Radiance & Glow Facial",desc:"A premium 9-step O3+ facial for hydrated, refreshed and radiant-looking skin.",prime:1999,luxe:1999,img:"photo-1570172619644-dfd03ed5d881",alt:"Professional O3+ bridal facial treatment",duration:"1 hr 15 mins",stepsLabel:"9-Step Facial",skinLabel:"Normal · Dry · Oily · Combination"},
+  {category:"Facial",name:"O3+ Bridal Radiance & Glow Facial",desc:"A premium 9-step O3+ facial for hydrated, refreshed and radiant-looking skin.",prime:1999,luxe:1999,img:"photo-1570172619644-dfd03ed5d881",alt:"Professional O3+ bridal facial treatment",duration:"1 hr 15 mins",stepsLabel:"9-Step Facial",skinLabel:"All Skin Types",highlights:"Brightening · Hydration & Moisturization · Healthy Glow"},
   {category:"Facial",name:"Rice Extract 10-Step Facial",desc:"10 steps with FREE cleansing brush and lip balm. Rice extract care for a refreshed look.",prime:1299,luxe:1299,img:"photo-1570172619644-dfd03ed5d881",alt:"Woman receiving a facial treatment",duration:"1 hr 15 mins",stepsLabel:"10-Step Facial",skinLabel:"Skin suitability check"},
   {category:"Facial",name:"Korean Facial & Sokora Aftercare Duo",desc:"Includes Day & Nite Cream. Approx. 1 hour 15 minutes.",prime:1798,luxe:1798,img:"photo-1616394584738-fc6e612e71b9",alt:"Korean facial skincare treatment",duration:"1 hr 15 mins",stepsLabel:"Korean Facial",skinLabel:"Skin suitability check"},
   {category:"Facial",name:"O3+ Shine & Glow Facial",desc:"7 steps with Sokora Day & Nite Sheet Mask. Approx. 1 hour 10 minutes.",prime:1399,luxe:1399,img:"photo-1512290923902-8a9f81dc236c",alt:"Glow facial treatment",duration:"1 hr 10 mins",stepsLabel:"7-Step Facial",skinLabel:"Skin suitability check"},
@@ -703,6 +703,8 @@ function renderServices(){
      '<div class="facial-card-image"><img loading="lazy" src="https://images.unsplash.com/'+item.img+'?auto=format&fit=crop&w=900&q=90" alt="'+item.alt+'"></div>'+
      '<div class="service-body"><div class="facial-duration-row">◷ '+duration+'</div>'+
      '<h3>'+item.name+'</h3><p>'+item.desc+'</p>'+
+     (item.highlights?'<div class="bex-facial-highlights">'+item.highlights+'</div>':'')+
+     (item.skinLabel?'<div class="bex-facial-skin-type">Skin Type: '+item.skinLabel+'</div>':'')+
      '<div class="facial-reviews">★ Customer reviews</div><div class="facial-steps">'+steps+'</div>'+
      '<div class="facial-price-line">'+selectedCategory+' <strong>'+money(price)+'</strong></div>'+
      '<div class="bex-card-cart-control"><button class="btn small" type="button" onclick="addSalonService('+price+',\''+item.name+'\')">Add to Cart</button></div>'+
@@ -1542,6 +1544,12 @@ body:has(#bexSalonProductGallery:not([hidden])) #bexSalonProductGallery .bex-sal
 #serviceCards>.service.facial-service .facial-price-line strong{flex:0 1 auto!important;min-width:0!important;margin:0 auto 0 0!important;white-space:nowrap!important}
 #serviceCards>.service.facial-service .facial-price-line>.btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 122px!important;width:122px!important;min-width:122px!important;max-width:122px!important;height:40px!important;min-height:40px!important;max-height:40px!important;margin:0!important;padding:0 8px!important;border:1px solid #d9aa35!important;border-radius:10px!important;background:linear-gradient(135deg,#f5d98b,#d9aa35)!important;color:#17130a!important;font-size:12px!important;font-weight:850!important;line-height:1!important;box-shadow:none!important;white-space:nowrap!important}
 @media(max-width:560px){#serviceCards>.service.facial-service .facial-price-line>.btn{flex-basis:112px!important;width:112px!important;min-width:112px!important;max-width:112px!important;height:38px!important;min-height:38px!important;max-height:38px!important;font-size:11px!important}}
+</style>
+
+<!-- BEX-O3-BRIDAL-CARD-BENEFITS-AND-SKIN-TYPE -->
+<style id="bex-o3-bridal-card-benefits-skin-type">
+#serviceCards .facial-service .bex-facial-highlights{margin:8px 0 6px;color:#e8cc83;font-size:12px;font-weight:750;line-height:1.45;letter-spacing:.15px}
+#serviceCards .facial-service .bex-facial-skin-type{display:inline-flex;align-items:center;margin:2px 0 9px;padding:5px 10px;border:1px solid rgba(217,170,53,.55);border-radius:999px;color:#f0d58f;font-size:12px;font-weight:750;line-height:1.2}
 </style>
 </body></html>
 
