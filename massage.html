@@ -1636,19 +1636,19 @@ article.service .bx-massage-photo img {
 .bex-report-book{position:relative;width:min(390px,82vw);aspect-ratio:.735;transform-style:preserve-3d;filter:drop-shadow(20px 28px 22px #0009);transform:rotateY(-12deg) rotateX(2deg);will-change:transform;cursor:grab;touch-action:pan-y;user-select:none}
 .bex-report-book.is-dragging{cursor:grabbing}
 .bex-report-book:after{content:"BODYEXPERTX  •  MASSAGE REPORT  •  YOUR WELLNESS RECORD";position:absolute;inset:0 0 0 7%;display:flex;align-items:center;justify-content:center;padding:12%;box-sizing:border-box;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 40%,#252a31 0%,#111820 48%,#070b11 100%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;color:#d8b568;font-family:Georgia,serif;font-size:clamp(15px,3vw,23px);font-weight:700;letter-spacing:.12em;text-align:center;transform:rotateY(180deg) translateZ(2px);backface-visibility:hidden}
-.bex-report-book-spine{position:absolute;left:0;top:0;bottom:0;width:8%;background:linear-gradient(90deg,#05080d,#303039 48%,#090b10);border:1px solid #c4a04e;border-right:0;border-radius:9px 0 0 9px;box-shadow:inset -5px 0 8px #0009}
-.bex-report-book-cover{position:absolute;inset:0 0 0 7%;padding:8% 7% 7%;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 40%,#252a31 0%,#111820 48%,#070b11 100%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#f4d88d;text-align:center;overflow:hidden;backface-visibility:hidden;transform:translateZ(3px)}
+.bex-report-book-spine{position:absolute;left:0;top:0;bottom:0;width:8%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(90deg,#05080d,#303039 48%,#090b10);border:1px solid #c4a04e;border-right:0;border-radius:9px 0 0 9px;box-shadow:inset -5px 0 8px #0009}
+.bex-report-book-spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;font-weight:900;letter-spacing:.15em;color:#e5c36d;white-space:nowrap}.bex-report-book-cover{position:absolute;inset:0 0 0 7%;padding:8% 7% 7%;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 40%,#252a31 0%,#111820 48%,#070b11 100%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#f4d88d;text-align:center;overflow:hidden;backface-visibility:hidden;transform:translateZ(3px)}
 .bex-report-book-brand{display:flex;align-items:center;gap:9px;font-weight:950;letter-spacing:.08em;font-size:clamp(15px,4vw,21px);color:#f5d78a}
 .bex-report-book-mark{display:grid;place-items:center;width:42px;height:42px;border:2px solid #d8b568;border-radius:50%;color:#fff;font-size:29px;font-weight:950;text-shadow:0 2px 4px #000}
 .bex-report-book-sub{font-size:9px;letter-spacing:.18em;color:#d8b568;margin-top:5px}
 .bex-report-book-rule{width:84%;height:1px;background:linear-gradient(90deg,transparent,#e7c46d,transparent)}
 .bex-report-book-title{font-family:Georgia,serif;font-weight:700;font-size:clamp(30px,8vw,48px);line-height:1.04;letter-spacing:.045em;text-shadow:0 3px 8px #000}
 .bex-report-book-tag{background:linear-gradient(90deg,#a87922,#f5d77d,#a87922);color:#17120a;padding:7px 15px;border-radius:999px;font-size:11px;font-weight:900}
-.bex-report-book-photo{width:88%;height:30%;border-radius:8px;overflow:hidden;border:1px solid #b88b35;position:relative;background:#1b1710;box-shadow:0 8px 20px #0007}
+.bex-report-book-photo{width:88%;height:30%;border-radius:8px;overflow:hidden;border:1px solid #b88b35;position:relative;background:#1b1710;box-shadow:0 8px 20px #0007}.bex-cover-anatomy{position:absolute;right:2%;bottom:0;width:27%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,transparent,#05080dcc 35%);}.bex-cover-anatomy svg{width:100%;height:92%;fill:#101b25;stroke:#e4bd5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #e8b83e)}.bex-cover-anatomy .bex-spine-glow{stroke:#ffd95d;stroke-width:4;filter:drop-shadow(0 0 5px #ffb900)}
 .bex-report-book-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) contrast(1.06)}
 .bex-report-book-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#090909b8)}
 .bex-report-book-features{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:92%}
-.bex-report-book-features span{font-size:9px;line-height:1.35;color:#f4d88d;border-right:1px solid #80632d;padding:0 2px}
+.bex-report-book-features span{font-size:9px;line-height:1.35;color:#f4d88d;border-right:1px solid #80632d;padding:0 2px}.bex-report-book-features b{width:31px;height:31px;margin:0 auto 5px;border:1.5px solid #d8b568;border-radius:50%;display:grid;place-items:center;color:#f6d879}
 .bex-report-book-features span:last-child{border:0}
 .bex-report-book-features b{display:block;font-size:17px;margin-bottom:4px}
 .bex-report-book-footer{font-family:Georgia,serif;font-style:italic;font-size:11px;color:#f0cf77;letter-spacing:.04em}
@@ -1702,18 +1702,27 @@ article.service .bx-massage-photo img {
   <p class="bex-report-book-intro">आपकी मसाज का प्रीमियम रिकॉर्ड — दर्द में बदलाव, मांसपेशियों की स्थिति और हर सेशन के बाद आपकी प्रगति को समझने के लिए।</p>
   <div class="bex-report-book-stage">
    <div class="bex-report-book" role="img" aria-label="Premium black and gold BodyExpertX Massage Report hardcover book">
-    <div class="bex-report-book-spine"></div>
+    <div class="bex-report-book-spine"><span>BODYEXPERTX · MASSAGE REPORT</span></div>
     <div class="bex-report-book-cover">
-     <div>
+     <div class="bex-cover-brand-block">
       <div class="bex-report-book-brand"><span class="bex-report-book-mark">X</span><span>BODYEXPERTX</span></div>
       <div class="bex-report-book-sub">MASSAGE · WELLNESS · CARE</div>
      </div>
      <div class="bex-report-book-rule"></div>
      <div class="bex-report-book-title">MASSAGE<br>REPORT</div>
      <div class="bex-report-book-tag">Your Body · Our Care · Better You</div>
-     <div class="bex-report-book-photo"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=720&q=85" alt="" loading="lazy"></div>
+     <div class="bex-report-book-photo">
+      <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=90" alt="Professional massage therapy" loading="lazy">
+      <div class="bex-cover-anatomy" aria-hidden="true">
+       <svg viewBox="0 0 90 150" role="presentation">
+        <circle cx="45" cy="13" r="9"/><path d="M35 27 Q45 21 55 27 L62 48 L57 72 L60 103 L54 140 L45 143 L42 104 L38 143 L29 140 L32 103 L35 72 L28 48 Z"/>
+        <path d="M36 31 L24 53 L18 78 M54 31 L66 53 L72 78 M45 29 L45 104 M35 43 L55 43 M33 58 L57 58 M34 73 L56 73 M34 88 L56 88 M36 103 L54 103"/>
+        <path class="bex-spine-glow" d="M45 28 L45 103"/>
+       </svg>
+      </div>
+     </div>
      <div class="bex-report-book-features">
-      <span><b>◎</b>Pain<br>Assessment</span>
+      <span><b>♧</b>Pain<br>Assessment</span>
       <span><b>✦</b>Muscle<br>Analysis</span>
       <span><b>↗</b>Progress<br>Report</span>
       <span><b>▤</b>Care<br>Plan</span>
