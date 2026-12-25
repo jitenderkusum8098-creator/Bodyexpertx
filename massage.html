@@ -1623,7 +1623,39 @@ article.service .bx-massage-photo img {
 .bex-compare-row>div.bex-luxe-cell{background:rgba(216,181,104,.08);color:#f0d58e}
 .bex-compare-note{margin-top:16px}
 @media(max-width:600px){.bex-tier-compare{padding:18px 12px}.bex-compare-head h2{font-size:27px}.bex-compare-head p{font-size:13px}.bex-compare-table{gap:10px}.bex-compare-row{border-radius:13px}.bex-compare-row>div{padding:11px 7px 11px 31px;font-size:11px;line-height:1.45}.bex-compare-row .bex-feature{padding:10px 11px;font-size:12px}.bex-compare-row>div.bex-status-yes,.bex-compare-row>div.bex-status-no{padding-left:29px}.bex-compare-row>div.bex-status-yes:before,.bex-compare-row>div.bex-status-no:before{left:7px;top:12px;width:16px;height:16px;font-size:10px}.bex-compare-labels>div{font-size:11px;padding:11px 5px}}
-</style></head>
+</style>
+<style id="bex-massage-report-book">
+.bex-report-book-section{padding:34px 0 42px;background:linear-gradient(180deg,#111 0%,#17130c 100%);border-bottom:1px solid #6b501b;overflow:hidden}
+.bex-report-book-wrap{width:min(900px,92%);margin:auto;text-align:center}
+.bex-report-book-kicker{color:#d8b568;font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}
+.bex-report-book-heading{margin:8px 0 8px;color:#f0d58e;font-size:clamp(22px,4vw,32px);letter-spacing:.04em}
+.bex-report-book-intro{max-width:560px;margin:0 auto 24px;color:#c5c0b5;font-size:13px;line-height:1.65}
+.bex-report-book-stage{display:flex;justify-content:center;perspective:1200px;padding:10px 0 18px}
+.bex-report-book{position:relative;width:min(330px,78vw);aspect-ratio: .76;transform:rotateY(-9deg) rotateX(2deg);transform-style:preserve-3d;filter:drop-shadow(18px 24px 20px #0009);transition:transform .35s ease}
+.bex-report-book:hover{transform:rotateY(-3deg) translateY(-5px)}
+.bex-report-book-spine{position:absolute;left:0;top:0;bottom:0;width:8%;background:linear-gradient(90deg,#050505,#28231a 48%,#090909);border:1px solid #b68b35;border-right:0;border-radius:8px 0 0 8px;box-shadow:inset -5px 0 8px #0009}
+.bex-report-book-cover{position:absolute;inset:0 0 0 7%;padding:8% 7% 7%;border:2px solid #d8b568;border-radius:5px 10px 10px 5px;background:radial-gradient(ellipse at 50% 44%,#30220d 0%,#17130d 38%,#08090a 78%);box-shadow:inset 0 0 0 5px #0b0b0b,inset 0 0 0 7px #8d6b2a,8px 5px 0 #8c6929,12px 8px 0 #d2ad58;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#f4d88d;text-align:center;overflow:hidden}
+.bex-report-book-brand{display:flex;align-items:center;gap:8px;font-weight:950;letter-spacing:.08em;font-size:clamp(13px,3.8vw,19px)}
+.bex-report-book-mark{display:grid;place-items:center;width:34px;height:34px;border:2px solid #d8b568;border-radius:50%;color:#fff;font-size:24px;font-weight:950;text-shadow:0 2px 4px #000}
+.bex-report-book-sub{font-size:8px;letter-spacing:.18em;color:#d8b568;margin-top:3px}
+.bex-report-book-rule{width:82%;height:1px;background:linear-gradient(90deg,transparent,#e7c46d,transparent)}
+.bex-report-book-title{font-family:Georgia,serif;font-weight:700;font-size:clamp(24px,7vw,39px);line-height:1.04;letter-spacing:.04em;text-shadow:0 3px 8px #000}
+.bex-report-book-tag{background:linear-gradient(90deg,#a87922,#f5d77d,#a87922);color:#17120a;padding:5px 12px;border-radius:999px;font-size:10px;font-weight:850}
+.bex-report-book-photo{width:88%;height:31%;border-radius:8px;overflow:hidden;border:1px solid #b88b35;position:relative;background:#1b1710}
+.bex-report-book-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) contrast(1.06)}
+.bex-report-book-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#090909b8)}
+.bex-report-book-features{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:92%}
+.bex-report-book-features span{font-size:8px;line-height:1.3;color:#f4d88d;border-right:1px solid #80632d;padding:0 2px}
+.bex-report-book-features span:last-child{border:0}
+.bex-report-book-features b{display:block;font-size:15px;margin-bottom:3px}
+.bex-report-book-footer{font-family:Georgia,serif;font-style:italic;font-size:10px;color:#e9c66c;letter-spacing:.04em}
+.bex-report-book-wave{width:100%;height:9px;background:linear-gradient(175deg,transparent 35%,#d6ae50 38%,#f5d77d 50%,transparent 54%);opacity:.9}
+.bex-report-book-note{color:#bdb6a8;font-size:11px;line-height:1.55;margin:12px auto 0;max-width:520px}
+@media(max-width:560px){.bex-report-book-section{padding:27px 0 32px}.bex-report-book-intro{font-size:12px;margin-bottom:17px}.bex-report-book{width:min(290px,76vw)}}
+@media(prefers-reduced-motion:reduce){.bex-report-book{transition:none}}
+</style>
+
+</head>
 <body>
 <div class="topbar">PROFESSIONAL MASSAGE & WELLNESS · HOME SERVICE · NARNAUL + 35 KM</div>
 <header class="header"><div class="wrap nav">
@@ -1656,6 +1688,39 @@ article.service .bx-massage-photo img {
 <button type="button" class="category-card active" id="primeCategory" onclick="selectCategory('PRIME')" aria-pressed="true"><span class="category-number">01 · PRIME</span><h2>PRIME</h2><p class="tier-subtitle" id="primeDescription">Essential massage care for relaxation and comfort.</p><ul class="tier-feature-list"><li><span class="feature-icon">✓</span><span><strong>Therapist experience</strong><small>6 months–2 years</small></span></li><li><span class="feature-icon">✓</span><span><strong>Massage table/bed</strong><small>Not included</small></span></li><li><span class="feature-icon">—</span><span><strong>Detailed massage report</strong><small>Not included</small></span></li></ul><span class="category-price" id="primePrice">Starting at ₹699</span><span class="category-select">EXPLORE PRIME</span></button>
 <button type="button" class="category-card" id="luxeCategory" onclick="selectCategory('LUXE')" aria-pressed="false"><span class="category-number">02 · LUXE</span><h2>LUXE</h2><p class="tier-subtitle" id="luxeDescription">A more personalised premium massage experience.</p><ul class="tier-feature-list"><li><span class="feature-icon">✓</span><span><strong>Therapist experience</strong><small>2+ years</small></span></li><li><span class="feature-icon">✓</span><span><strong>Massage table/bed</strong><small>Included with LUXE</small></span></li><li><span class="feature-icon">✓</span><span><strong>Detailed massage report</strong><small>Included; not a medical diagnosis</small></span></li></ul><span class="category-price" id="luxePrice">Starting at ₹1,999</span><span class="category-select">EXPLORE LUXE</span></button>
 </div>
+
+<section class="bex-report-book-section" id="massage-report-book" aria-labelledby="bexReportBookTitle">
+ <div class="bex-report-book-wrap">
+  <div class="bex-report-book-kicker">Exclusive LUXE Experience</div>
+  <h2 class="bex-report-book-heading" id="bexReportBookTitle">Your Massage Report</h2>
+  <p class="bex-report-book-intro">A premium session record that helps you understand your massage experience and track your progress over time.</p>
+  <div class="bex-report-book-stage">
+   <div class="bex-report-book" role="img" aria-label="Premium black and gold BodyExpertX Massage Report hardcover book">
+    <div class="bex-report-book-spine"></div>
+    <div class="bex-report-book-cover">
+     <div>
+      <div class="bex-report-book-brand"><span class="bex-report-book-mark">X</span><span>BODYEXPERTX</span></div>
+      <div class="bex-report-book-sub">MASSAGE · WELLNESS · CARE</div>
+     </div>
+     <div class="bex-report-book-rule"></div>
+     <div class="bex-report-book-title">MASSAGE<br>REPORT</div>
+     <div class="bex-report-book-tag">Your Body · Our Care · Better You</div>
+     <div class="bex-report-book-photo"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=720&q=85" alt="" loading="lazy"></div>
+     <div class="bex-report-book-features">
+      <span><b>◎</b>Pain<br>Assessment</span>
+      <span><b>✦</b>Muscle<br>Analysis</span>
+      <span><b>↗</b>Progress<br>Report</span>
+      <span><b>▤</b>Care<br>Plan</span>
+     </div>
+     <div class="bex-report-book-footer">Professional Massage Therapy Report</div>
+     <div class="bex-report-book-wave"></div>
+    </div>
+   </div>
+  </div>
+  <p class="bex-report-book-note">Included with LUXE. Report details are based on the customer's feedback and therapist's session observations; this is not a medical diagnosis.</p>
+ </div>
+</section>
+
 <section class="bex-tier-compare" id="massageComparison" aria-labelledby="bexCompareTitle">
  <div class="bex-compare-head"><div class="bex-compare-kicker">KNOW WHAT YOU ARE BOOKING</div><h2 id="bexCompareTitle">PRIME vs LUXE</h2><p>Both offer professional care. LUXE adds more personal attention, priority service and premium comforts.</p></div>
  <div class="bex-compare-table" aria-label="Prime and Luxe massage comparison">
