@@ -439,7 +439,7 @@ async function loadFacialBrandAdmin(){
    if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("केवल JPG, PNG या WebP फोटो चुनें।");
    if(file.size>8*1024*1024)throw Error("फोटो 8 MB से छोटी होनी चाहिए।");
    btn.disabled=true;btn.textContent="Uploading…";clearMsg("facialBrandMsg");
-   const {error}=await db.storage.from("bex-website-media").upload(facialBrandPath(item),file,{upsert:true,contentType:file.type,cacheControl:"0"});
+   const bitmap=await createImageBitmap(file);const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;canvas.getContext("2d").drawImage(bitmap,0,0);bitmap.close();const webp=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.9));if(!webp)throw Error("Image को WebP में convert नहीं कर पाए।");const {error}=await db.storage.from("bex-website-media").upload(facialBrandPath(item),webp,{upsert:true,contentType:"image/webp",cacheControl:"0"});
    if(error)throw error;
    showMsg("facialBrandMsg",item.name+" की फोटो upload हो गई। PRIME और LUXE दोनों में दिखेगी।");
    await loadFacialBrandAdmin();
