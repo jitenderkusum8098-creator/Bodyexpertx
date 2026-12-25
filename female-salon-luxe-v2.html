@@ -1357,6 +1357,13 @@ html body #booking #cartItems .bex-salon-cart-row .bex-salon-line-total{
 .bex-facial-image-viewer img{display:block;max-width:100%;max-height:82vh;width:auto;height:auto;object-fit:contain;border:1px solid #d8b75f;border-radius:14px;background:#151515;box-shadow:0 12px 50px rgba(0,0,0,.6)}
 .bex-facial-image-viewer button{position:absolute;top:18px;right:18px;width:44px;height:44px;border:1px solid #d8b75f;border-radius:50%;background:#17130a;color:#f2d58c;font-size:30px;line-height:1;cursor:pointer}
 @media(min-width:700px){.bex-facial-brand-card{flex-basis:calc((100% - 20px)/3)!important}.bex-facial-brand-thumb{aspect-ratio:1/1.05!important}}
+
+/* Pure black background only while the Facial category is active */
+body:has(#bexO3ProductShowcase:not([hidden])){background:#000!important}
+body:has(#bexO3ProductShowcase:not([hidden])) .category-section,
+body:has(#bexO3ProductShowcase:not([hidden])) #services,
+body:has(#bexO3ProductShowcase:not([hidden])) #serviceCards{background:#000!important}
+body:has(#bexO3ProductShowcase:not([hidden])) .bex-facial-brand-view{background:#000!important}
 </style>
 
 
