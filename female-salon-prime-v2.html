@@ -619,7 +619,7 @@ async function renderSalonProductGallery(category){
  const selected=String(category||"All").trim(),key=bexSalonNorm(selected);
  if(key!=="facial"){panel.hidden=true;panel.style.setProperty("display","none","important");panel.innerHTML="";return;}
  panel.hidden=false;panel.style.setProperty("display","block","important");
- panel.innerHTML='<div class="bex-facial-brand-head"><h3>'+bexSalonEscape(selected==="All"?"All Salon Products":selected+" Products")+'</h3><span>Swipe to explore</span></div><div class="bex-salon-product-carousel"><button type="button" class="bex-salon-product-arrow" aria-label="Previous products" onclick="document.getElementById(\'bexSalonProductTrack\')?.scrollBy({left:-260,behavior:\'smooth\'})">‹</button><div class="bex-salon-products-grid" id="bexSalonProductTrack"><p class="gender-price-note">Products loading…</p></div><button type="button" class="bex-salon-product-arrow" aria-label="Next products" onclick="document.getElementById(\'bexSalonProductTrack\')?.scrollBy({left:260,behavior:\'smooth\'})">›</button></div>';
+ panel.innerHTML='<div class="bex-salon-product-carousel"><button type="button" class="bex-salon-product-arrow" aria-label="Previous products" onclick="document.getElementById(\'bexSalonProductTrack\')?.scrollBy({left:-260,behavior:\'smooth\'})">‹</button><div class="bex-salon-products-grid" id="bexSalonProductTrack"><p class="gender-price-note">Products loading…</p></div><button type="button" class="bex-salon-product-arrow" aria-label="Next products" onclick="document.getElementById(\'bexSalonProductTrack\')?.scrollBy({left:260,behavior:\'smooth\'})">›</button></div>';
  await loadBexSalonCatalog();
  let brands=[];
  if(key==="facial")brands=await loadBexFacialBrandProducts();
