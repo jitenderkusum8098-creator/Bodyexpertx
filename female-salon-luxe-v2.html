@@ -389,51 +389,7 @@ img{max-width:100%}
 #bexSalonProductGallery .bex-salon-product-arrow{width:28px;height:34px;border:0;border-radius:50%;background:#eac878;color:#17130a;font-size:23px;line-height:1;cursor:pointer}
 </style>
 
-<style id="bex-female-salon-hero-compact-fix">
-/* Restore the compact, bordered Female Salon hero shown in the reference */
-.bex-female-salon-hero{
- display:grid!important;
- grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
- align-items:stretch!important;
- width:min(92%,1100px)!important;
- max-width:1100px!important;
- min-height:0!important;
- margin:18px auto 26px!important;
- padding:0!important;
- overflow:hidden!important;
- border:2px solid #c9a64f!important;
- border-radius:24px!important;
- background:#080808!important;
- box-shadow:0 0 0 1px rgba(220,190,110,.12)!important;
-}
-.bex-female-salon-hero-image{min-width:0!important;height:100%!important;min-height:0!important;overflow:hidden!important}
-.bex-female-salon-hero-image img{display:block!important;width:100%!important;height:100%!important;min-height:250px!important;max-height:310px!important;object-fit:cover!important;object-position:center!important}
-.bex-female-salon-hero-copy{
- display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;
- min-width:0!important;padding:22px 20px!important;background:#080808!important;color:#f5f0e6!important;text-align:left!important;
-}
-.bex-female-salon-hero-copy>span{display:block!important;margin:0 0 10px!important;color:#d9bd73!important;font-size:12px!important;line-height:1.25!important;font-weight:800!important;letter-spacing:.06em!important}
-.bex-female-salon-hero-copy h2{margin:0 0 10px!important;color:#e4c476!important;font-size:clamp(20px,3vw,30px)!important;line-height:1.16!important;font-weight:850!important}
-.bex-female-salon-hero-copy p{margin:0!important;color:#e0ded8!important;font-size:16px!important;line-height:1.4!important}
-#services{padding-top:12px!important}
-#services>.wrap>.section-head{margin-bottom:18px!important}
-.all-services-heading{margin-top:24px!important}
-@media(max-width:600px){
- .bex-female-salon-hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;width:calc(100% - 54px)!important;margin:18px auto 24px!important;border-radius:20px!important}
- .bex-female-salon-hero-image img{height:100%!important;min-height:190px!important;max-height:230px!important;object-position:center!important}
- .bex-female-salon-hero-copy{padding:14px 12px!important}
- .bex-female-salon-hero-copy>span{font-size:9px!important;margin-bottom:7px!important}
- .bex-female-salon-hero-copy h2{font-size:clamp(18px,4.3vw,24px)!important;line-height:1.14!important;margin-bottom:8px!important}
- .bex-female-salon-hero-copy p{font-size:13px!important;line-height:1.35!important}
- #services{padding-top:8px!important}
-}
-@media(max-width:360px){
- .bex-female-salon-hero{width:calc(100% - 32px)!important}
- .bex-female-salon-hero-copy{padding:10px 8px!important}
- .bex-female-salon-hero-copy h2{font-size:17px!important}
- .bex-female-salon-hero-copy p{font-size:12px!important}
-}
-</style>
+
 </head>
 <body>
 <div class="topbar">PROFESSIONAL MASSAGE & WELLNESS · HOME SERVICE AVAILABLE · MEHRAULI, NEW DELHI</div>
@@ -493,7 +449,7 @@ const services=[
 {name:"BodyExpertX Signature Gym Recovery",desc:"A recovery-focused massage for active people and gym-goers.",p60:899,p90:1299,img:"photo-1517836357463-d25dfeac3438"}
 ];
 const addons=[{name:"Head Massage",desc:"A short session focused on head and scalp comfort.",minutes:20,price:199,img:"photo-1599447421416-3414500d18a5"},{name:"Foot Massage",desc:"A relaxing session focused on tired feet.",minutes:20,price:199,img:"photo-1518611012118-696072aa579a"},{name:"Head & Shoulder Massage",desc:"Focused care for head, neck and shoulder tension.",minutes:40,price:449,img:"photo-1544161515-4ab6ce6db874"}];
-let cart=[],couponApplied=false,offerMode=false,appliedCoupon="",selectedCategory="LUXE",selectedDepartment="SALON",activeSalonCategory="Facial";const bxPackageParams=new URLSearchParams(location.search),bxPackageName=(bxPackageParams.get("package")||"").trim(),bxPackagePrice=Number(bxPackageParams.get("package_price")||0);
+let cart=[],couponApplied=false,offerMode=false,appliedCoupon="",selectedCategory="LUXE",selectedDepartment="SALON",activeSalonCategory="";const bxPackageParams=new URLSearchParams(location.search),bxPackageName=(bxPackageParams.get("package")||"").trim(),bxPackagePrice=Number(bxPackageParams.get("package_price")||0);
 const money=n=>"₹"+n.toLocaleString("en-IN");
 const photo=(id,w=720)=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+w+"&q=80";
 function selectDepartment(department){selectedDepartment="SALON";document.getElementById("tierChooser").hidden=false;document.getElementById("tierEyebrow").textContent="SALON EXPERIENCE";document.getElementById("tierDescription").textContent="Choose PRIME or LUXE to view salon services and booking.";document.getElementById("primeDescription").textContent="Haircut ₹120 · Shaving ₹80 · Combo ₹180.";document.getElementById("luxeDescription").textContent="Haircut ₹160 · Shaving ₹120 · Combo ₹259.";document.getElementById("primePrice").textContent="Haircut ₹120 · Shaving ₹80 · Combo ₹180";document.getElementById("luxePrice").textContent="Haircut ₹160 · Shaving ₹120 · Combo ₹259";document.getElementById("tierNote").textContent="Home Visit only · Female Beautician · Prices match your screenshots.";selectCategory(selectedCategory,false);document.getElementById("tierChooser").scrollIntoView({behavior:"smooth",block:"start"});}
@@ -584,12 +540,14 @@ async function renderSalonProductGallery(category){
  if(heading?.parentNode)heading.parentNode.insertBefore(panel,heading);else menu.insertAdjacentElement("afterend",panel);
  panel.hidden=false;panel.style.setProperty("display","block","important");panel.style.setProperty("visibility","visible","important");
  const selected=String(category||"All").trim(),key=bexSalonNorm(selected);
+ if(key!=="facial"){panel.hidden=true;panel.style.setProperty("display","none","important");panel.innerHTML="";return;}
+ panel.hidden=false;panel.style.setProperty("display","block","important");
  panel.innerHTML='<div class="bex-facial-brand-head"><h3>'+bexSalonEscape(selected==="All"?"All Salon Products":selected+" Products")+'</h3><span>Swipe to explore</span></div><div class="bex-salon-product-carousel"><button type="button" class="bex-salon-product-arrow" aria-label="Previous products" onclick="document.getElementById(\'bexSalonProductTrack\')?.scrollBy({left:-260,behavior:\'smooth\'})">‹</button><div class="bex-salon-products-grid" id="bexSalonProductTrack"><p class="gender-price-note">Products loading…</p></div><button type="button" class="bex-salon-product-arrow" aria-label="Next products" onclick="document.getElementById(\'bexSalonProductTrack\')?.scrollBy({left:260,behavior:\'smooth\'})">›</button></div>';
  await loadBexSalonCatalog();
  let brands=[];
- if(key==="all"||key==="facial")brands=await loadBexFacialBrandProducts();
+ if(key==="facial")brands=await loadBexFacialBrandProducts();
  if(renderId!==bexSalonProductRenderId)return;
- const regular=key==="all"?bexSalonProductsCache:bexSalonProductsCache.filter(item=>bexSalonNorm(item.category)===key);
+ const regular=bexSalonProductsCache.filter(item=>bexSalonNorm(item.category)===key);
  const visible=[...brands,...regular];
  const track=panel.querySelector("#bexSalonProductTrack");if(!track)return;
  if(!visible.length){track.innerHTML='<p class="gender-price-note">इस Category में अभी कोई Product नहीं जोड़ा गया है।</p>';return;}
@@ -949,7 +907,7 @@ selectedDepartment="SALON";activeSalonCategory="";document.getElementById("tierE
  const directMap={facial:{category:"Facial",match:"Rice Extract 10-Step Facial"},manicure:{category:"Mani-Pedi Care",match:"Korean Mani & Pedi"},pedicure:{category:"Mani-Pedi Care",match:"Korean Mani & Pedi"}};
  const target=directMap[requested];
  if(target){window.selectSalonServiceCategory(target.category);setTimeout(function(){const card=Array.from(document.querySelectorAll("#serviceCards .bex-salon-premium-card")).find(function(el){return(el.querySelector("h3")?.textContent||"").trim()===target.match;});if(card){card.style.outline="3px solid #e8c35c";card.style.outlineOffset="3px";card.scrollIntoView({behavior:"smooth",block:"start"});}},350);}
- else{window.selectSalonServiceCategory("Facial");if(requested)setTimeout(function(){document.getElementById("services")?.scrollIntoView({behavior:"smooth",block:"start"});},350);}
+ else{paint("All");if(requested)setTimeout(function(){document.getElementById("services")?.scrollIntoView({behavior:"smooth",block:"start"});},350);}
  const heading=document.querySelector(".all-services-heading");if(heading)heading.textContent=target?"Selected Salon Service":(window.activeSalonCategory==="All"?"All Salon Services":window.activeSalonCategory+" Services");
 })();
 </script>
