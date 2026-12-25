@@ -98,156 +98,6 @@ hr{border-color:#39342A!important}
 .running-form .actions .btn{width:100%;min-height:54px}
 @media(max-width:420px){.running-form{padding:13px!important;gap:18px}.run-fieldset .pills{gap:8px}.run-fieldset .pill{padding:10px!important;min-height:54px;font-size:14px}.run-fieldset legend,.run-question>label{font-size:16px}.running-intro-copy{padding:16px}}
 </style>
-<style id="booking-choice-compact-carousels">
-.quick-carousel-wrap{margin:2px 0 8px;padding:0 1px}
-.quick-carousel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px;color:var(--gold2,#E8C982);font-size:14px}
-.quick-carousel-heading span{font-size:10px;font-weight:800;color:var(--muted,#BDB8AD);white-space:nowrap}
-.quick-carousel{display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.quick-carousel::-webkit-scrollbar{display:none}
-.quick-card{flex:0 0 218px;min-width:0;min-height:158px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:15px;text-align:left;text-decoration:none!important;color:var(--text,#F7F4ED)!important;background:linear-gradient(145deg,#24221d,#171717)!important;border:1px solid #51452f!important;border-radius:17px!important;scroll-snap-align:start;white-space:normal}
-.quick-card:focus-visible{outline:3px solid var(--gold2,#E8C982);outline-offset:3px}
-.quick-kicker{font-size:10px;font-weight:900;letter-spacing:.15em;color:var(--gold2,#E8C982)}
-.quick-title{font-size:27px;letter-spacing:.06em;color:var(--gold2,#E8C982)}
-.quick-desc{font-size:12px;line-height:1.45;color:var(--muted,#BDB8AD)!important}
-.quick-action{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:auto;padding-top:7px;color:var(--gold2,#E8C982)!important;font-size:11px;font-weight:900;letter-spacing:.05em}
-.luxe-quick-card{border-color:#8b7140!important;background:linear-gradient(145deg,#2b2417,#171717)!important}
-.activity-quick-card{min-height:150px;gap:8px}
-.activity-quick-card strong{font-size:15px;line-height:1.35;color:var(--gold2,#E8C982)}
-.activity-quick-card .quick-emoji{font-size:27px}
-@media(max-width:430px){.quick-card{flex-basis:205px;min-height:150px;padding:13px}.quick-carousel-heading{font-size:13px}}
-/* Keep horizontal overflow inside each carousel only */
-html,body{width:100%;max-width:100%;overflow-x:clip}
-.wrap,main.wrap,#screen-start,.cards{width:100%;max-width:100%;min-width:0}
-.cards{grid-template-columns:minmax(0,1fr)}
-.cards>*{min-width:0;max-width:100%}
-.choice{width:100%;max-width:100%;min-width:0}
-.quick-carousel-wrap{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden}
-.quick-carousel{display:flex;width:100%;max-width:100%;min-width:0;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-padding-inline:2px}
-.quick-card{flex-shrink:0}
-/* Refined mobile carousel presentation: one complete card per swipe */
-.quick-carousel-wrap{margin:8px 0 16px;padding:0;overflow:hidden}
-.quick-carousel-heading{margin:0 4px 12px;font-size:15px;line-height:1.35}
-.quick-carousel-heading span{font-size:11px;letter-spacing:.03em}
-.quick-carousel{gap:12px;padding:3px 3px 14px;scroll-snap-type:x mandatory;scroll-padding-inline:3px;overscroll-behavior-x:contain}
-.quick-card{flex:0 0 min(100%,310px);width:min(100%,310px);min-height:190px;padding:18px;gap:12px;border-radius:20px!important;scroll-snap-align:start;scroll-snap-stop:always}
-.quick-title{font-size:clamp(28px,8vw,34px);line-height:1.15}
-.quick-desc{font-size:14px;line-height:1.55;max-width:100%;overflow-wrap:anywhere}
-.quick-action{font-size:12px;padding-top:12px}
-.activity-quick-card{min-height:180px}
-.activity-quick-card strong{font-size:18px;line-height:1.4;overflow-wrap:anywhere}
-.activity-quick-card .quick-emoji{font-size:32px;line-height:1.2}
-.activity-quick-card .quick-desc{font-size:13px}
-.quick-card:focus{outline:none}
-.quick-card:focus-visible{outline:3px solid var(--gold2,#E8C982);outline-offset:2px}
-@media(max-width:430px){
- .quick-carousel-wrap{margin:6px 0 14px}
- .quick-card{flex-basis:100%;width:100%;min-height:178px;padding:17px}
- .activity-quick-card{min-height:170px}
- .quick-carousel-heading{font-size:14px}
-}
-/* Two compact cards visible side-by-side; swipe for the next pair */
-.quick-carousel-wrap{width:100%;max-width:100%;overflow:hidden}
-.quick-carousel{display:flex;flex-wrap:nowrap;gap:10px;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
-.quick-card{flex:0 0 calc((100% - 10px)/2);width:calc((100% - 10px)/2);min-width:0;min-height:168px;padding:13px;gap:8px;scroll-snap-align:start;scroll-snap-stop:always}
-.quick-title{font-size:clamp(21px,6vw,27px);line-height:1.12;overflow-wrap:anywhere}
-.quick-kicker{font-size:9px;letter-spacing:.11em}
-.quick-desc{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
-.quick-action{font-size:10px;letter-spacing:.02em;gap:5px}
-.activity-quick-card{min-height:176px}
-.activity-quick-card strong{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
-.activity-quick-card .quick-emoji{font-size:26px}
-.activity-quick-card .quick-desc{font-size:11px;line-height:1.35}
-@media(max-width:380px){
- .quick-card{padding:11px;min-height:160px}
- .activity-quick-card{min-height:170px}
- .activity-quick-card strong{font-size:13px}
- .quick-desc{font-size:11px}
-}
-/* Extra-compact two-up carousel cards */
-.quick-carousel-wrap{margin:4px 0 10px}
-.quick-carousel-heading{margin-bottom:8px;font-size:13px}
-.quick-carousel{gap:8px;padding:2px 2px 9px}
-.quick-card{flex:0 0 calc((100% - 8px)/2);width:calc((100% - 8px)/2);min-height:132px;padding:10px;gap:6px;border-radius:15px!important}
-.quick-kicker{font-size:8px;letter-spacing:.09em}
-.quick-title{font-size:clamp(18px,5vw,23px);line-height:1.1}
-.quick-desc{font-size:10px;line-height:1.3}
-.quick-action{font-size:9px;padding-top:5px;letter-spacing:0}
-.activity-quick-card{min-height:145px;gap:6px}
-.activity-quick-card strong{font-size:12px;line-height:1.25}
-.activity-quick-card .quick-emoji{font-size:22px}
-.activity-quick-card .quick-desc{font-size:10px;line-height:1.3}
-@media(max-width:380px){
- .quick-card{min-height:124px;padding:9px}
- .activity-quick-card{min-height:138px}
- .activity-quick-card strong{font-size:11px}
- .quick-desc{font-size:9px}
-}
-/* Balanced premium mobile cards */
-#screen-start .cards{gap:14px}
-#screen-start .cards>.choice{display:flex;align-items:center;gap:13px;min-height:0;padding:13px 14px;border-radius:18px;background:linear-gradient(135deg,#20201e,#171716);border:1px solid #4b422f;color:#f4eee0}
-#screen-start .cards>.choice .art{width:76px;height:76px;flex:0 0 76px;border-radius:14px;font-size:31px;background:linear-gradient(145deg,#302719,#211d17);border:1px solid #5a4929}
-#screen-start .cards>.choice h2{font-size:16px;line-height:1.25;margin:0 0 5px;color:#e8cd87}
-#screen-start .cards>.choice p{font-size:12px;line-height:1.4;color:#c5c0b6}
-.quick-carousel-wrap{margin:0;padding:0;overflow:hidden}
-.quick-carousel-heading{display:flex;align-items:center;margin:0 3px 8px;font-size:13px;font-weight:800;color:#e8cd87}
-.quick-carousel-heading span{font-size:10px;color:#bcb5a6;letter-spacing:.04em}
-.quick-carousel{gap:9px;padding:2px 2px 10px}
-.quick-card{position:relative;flex:0 0 calc((100% - 9px)/2);width:calc((100% - 9px)/2);min-height:118px;padding:11px 10px 10px;gap:6px;border:1px solid #554a34!important;border-radius:15px!important;background:linear-gradient(155deg,#24221d 0%,#171716 82%)!important;box-shadow:0 5px 14px rgba(0,0,0,.18);overflow:hidden}
-.quick-card:before{content:"";position:absolute;top:0;left:12px;right:12px;height:2px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,#b99a55,transparent);opacity:.75}
-.quick-kicker{font-size:8px;line-height:1.2;letter-spacing:.1em;color:#c7ad70}
-.quick-title{font-size:clamp(19px,5vw,23px);line-height:1.1;letter-spacing:.035em;color:#f0d48c}
-.quick-desc{font-size:10px;line-height:1.35;color:#c8c2b8!important}
-.quick-action{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:5px;font-size:9px;line-height:1.2;letter-spacing:.02em;color:#f0d48c!important}
-.luxe-quick-card{border-color:#76613a!important;background:linear-gradient(155deg,#2a2419 0%,#171716 82%)!important}
-.activity-quick-card{min-height:132px;gap:6px}
-.activity-quick-card .quick-emoji{font-size:23px;line-height:1.1}
-.activity-quick-card strong{font-size:12px;line-height:1.25;color:#ecd18e}
-.activity-quick-card .quick-desc{font-size:10px;line-height:1.3}
-@media(max-width:380px){
- #screen-start .cards>.choice{padding:11px;gap:10px}
- #screen-start .cards>.choice .art{width:66px;height:66px;flex-basis:66px;font-size:27px}
- #screen-start .cards>.choice h2{font-size:14px}
- #screen-start .cards>.choice p{font-size:11px}
- .quick-card{min-height:112px;padding:9px}
- .activity-quick-card{min-height:126px}
- .activity-quick-card strong{font-size:11px}
- .quick-desc{font-size:9px}
-}
-/* Visually group each booking path with its own choices */
-.booking-choice-group{display:flex;flex-direction:column;gap:10px;min-width:0;width:100%;padding:12px;border:1px solid #51472f;border-radius:21px;background:linear-gradient(145deg,rgba(35,33,28,.94),rgba(20,20,19,.98));box-shadow:0 8px 22px rgba(0,0,0,.16)}
-.booking-choice-group>.choice{width:100%;border:0!important;border-radius:14px!important;background:rgba(255,255,255,.035)!important;padding:9px!important;box-shadow:none!important}
-.booking-choice-group>.choice .art{width:64px;height:64px;flex:0 0 64px;font-size:27px}
-.booking-choice-group>.choice h2{font-size:15px;line-height:1.25}
-.booking-choice-group>.choice p{font-size:11px;line-height:1.4}
-.booking-choice-group .quick-carousel-wrap{margin:0;width:100%}
-.booking-choice-group .quick-carousel-heading{margin:0 2px 7px;font-size:12px}
-.booking-choice-group .quick-carousel{padding-bottom:3px}
-.booking-choice-group .quick-card{min-height:112px}
-.activity-booking-group{border-color:#51472f}
-.activity-booking-group .activity-quick-card{min-height:125px}
-@media(max-width:380px){
- .booking-choice-group{padding:9px;gap:8px;border-radius:18px}
- .booking-choice-group>.choice .art{width:56px;height:56px;flex-basis:56px;font-size:24px}
- .booking-choice-group>.choice h2{font-size:13px}
- .booking-choice-group>.choice p{font-size:10px}
-}
-/* Compact three-across activity carousel; keep PRIME/LUXE two-across */
-.direct-booking-group .quick-card{flex-basis:calc((100% - 9px)/2);width:calc((100% - 9px)/2);min-height:106px;padding:9px}
-.direct-booking-group .quick-title{font-size:clamp(17px,4.7vw,21px)}
-.direct-booking-group .quick-desc{font-size:9px;line-height:1.3}
-.direct-booking-group .quick-action{font-size:8px}
-.activity-booking-group .quick-carousel{gap:7px}
-.activity-booking-group .activity-quick-card{flex:0 0 calc((100% - 14px)/3);width:calc((100% - 14px)/3);min-height:126px;padding:8px 7px;gap:5px;border-radius:12px!important}
-.activity-booking-group .activity-quick-card .quick-emoji{font-size:19px}
-.activity-booking-group .activity-quick-card strong{font-size:10px;line-height:1.2;overflow-wrap:anywhere}
-.activity-booking-group .activity-quick-card .quick-desc{font-size:9px;line-height:1.25}
-.activity-booking-group .activity-quick-card .quick-action{font-size:8px;padding-top:3px}
-@media(max-width:380px){
- .activity-booking-group .activity-quick-card{min-height:118px;padding:7px 6px}
- .activity-booking-group .activity-quick-card strong{font-size:9px}
- .activity-booking-group .activity-quick-card .quick-desc{font-size:8px}
-}
-</style>
 </head>
 <body>
 <main class="wrap">
@@ -257,40 +107,12 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
     <h1 class="title">How Would You Like to Book Your Massage?</h1>
     <p class="sub">Choose the booking path that suits you. Both PRIME and LUXE options will be available.</p>
     <div class="cards">
-      <div class="booking-choice-group direct-booking-group">
       <button class="choice" id="direct">
         <div class="art" aria-hidden="true">🛏️</div><div><h2>Book a Massage Directly</h2><p>If you already know which massage you want, go straight to our services and booking.</p></div>
       </button>
-      <div class="quick-carousel-wrap" aria-label="PRIME and LUXE massage packages">
-        <div class="quick-carousel-heading"><strong>Choose Your Massage Package</strong><span>← SWIPE →</span></div>
-        <div class="quick-carousel tier-carousel">
-          <a class="quick-card tier-quick-card" href="./massage.html?category=PRIME&source=booking-choice">
-            <span class="quick-kicker">01 · PRIME</span><strong class="quick-title">PRIME</strong>
-            <span class="quick-desc">Professional massage experience</span>
-            <span class="quick-action">EXPLORE PRIME <b>→</b></span>
-          </a>
-          <a class="quick-card tier-quick-card luxe-quick-card" href="./massage.html?category=LUXE&source=booking-choice">
-            <span class="quick-kicker">02 · LUXE</span><strong class="quick-title">LUXE</strong>
-            <span class="quick-desc">Premium massage experience</span>
-            <span class="quick-action">EXPLORE LUXE <b>→</b></span>
-          </a>
-        </div>
-      </div>
-      </div>
-      <div class="booking-choice-group activity-booking-group">
       <button class="choice" id="guided">
         <div class="art" aria-hidden="true">🏃</div><div><h2>Choose a Massage Based on Your Activity</h2><p>Select your activity or need to learn which muscle groups may be focused on during your session.</p></div>
       </button>
-      <div class="quick-carousel-wrap activity-carousel-wrap" aria-label="Massage options by activity or need">
-        <div class="quick-carousel-heading"><strong>Choose Your Need</strong><span>← SWIPE →</span></div>
-        <div class="quick-carousel activity-quick-carousel">
-          <button class="quick-card activity-quick-card" type="button" data-need="pain"><span class="quick-emoji">💆</span><strong>Muscle Pain / Stiffness</strong><span class="quick-desc">Neck, back, shoulder or leg discomfort.</span><span class="quick-action">CHOOSE <b>→</b></span></button>
-          <button class="quick-card activity-quick-card" type="button" data-need="relax"><span class="quick-emoji">🌿</span><strong>Relaxation & Stress Relief</strong><span class="quick-desc">Choose a relaxing massage experience.</span><span class="quick-action">CHOOSE <b>→</b></span></button>
-          <button class="quick-card activity-quick-card" type="button" data-need="sports"><span class="quick-emoji">🏅</span><strong>Gym / Sports Recovery</strong><span class="quick-desc">Explore options based on your activity.</span><span class="quick-action">CHOOSE <b>→</b></span></button>
-          <button class="quick-card activity-quick-card" type="button" data-need="help"><span class="quick-emoji">🧑‍⚕️</span><strong>Help Choosing a Massage</strong><span class="quick-desc">Get guidance on choosing an option.</span><span class="quick-action">CHOOSE <b>→</b></span></button>
-        </div>
-      </div>
-      </div>
     </div>
     <p class="city-note"><strong>Service Area:</strong> This BodyExpertX booking service is currently available only to customers in Delhi. Your service address must be within Delhi.</p>
   </section>
