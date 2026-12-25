@@ -673,9 +673,9 @@ function renderServices(){
  if(selectedDepartment==="SALON"){
  const salonServices=[
   {category:"Facial",name:"O3+ Bridal Radiance & Glow Facial",desc:"A premium 9-step O3+ facial for hydrated, refreshed and radiant-looking skin.",prime:1999,luxe:1999,img:"photo-1570172619644-dfd03ed5d881",alt:"Professional O3+ bridal facial treatment",duration:"1 hr 15 mins",stepsLabel:"9-Step Facial",skinLabel:"All Skin Types",highlights:"Brightens the Skin|Intensive Hydration & Moisturization|Anti-Ageing Benefits|Promotes Healthy Glow|Removes Dull, Tanned & Pigmented Skin"},
-  {category:"Facial",name:"Rice Extract 10-Step Facial",desc:"10 steps with FREE cleansing brush and lip balm. Rice extract care for a refreshed look.",prime:1299,luxe:1299,img:"photo-1570172619644-dfd03ed5d881",alt:"Woman receiving a facial treatment",duration:"1 hr 15 mins",stepsLabel:"10-Step Facial",skinLabel:"Skin suitability check"},
+  {category:"Facial",name:"O3+ Shine & Glow Facial",desc:"O3+ Professional Shine & Glow 7-Step Facial for normal-to-oily skin.",prime:2199,luxe:2199,img:"photo-1512290923902-8a9f81dc236c",alt:"O3+ Shine & Glow facial treatment",duration:"1 hr 20 mins",stepsLabel:"7-Step Facial",skinLabel:"Normal to Oily Skin"},
   {category:"Facial",name:"Korean Facial & Sokora Aftercare Duo",desc:"Includes Day & Nite Cream. Approx. 1 hour 15 minutes.",prime:1798,luxe:1798,img:"photo-1616394584738-fc6e612e71b9",alt:"Korean facial skincare treatment",duration:"1 hr 15 mins",stepsLabel:"Korean Facial",skinLabel:"Skin suitability check"},
-  {category:"Facial",name:"O3+ Shine & Glow Facial",desc:"7 steps with Sokora Day & Nite Sheet Mask. Approx. 1 hour 10 minutes.",prime:1399,luxe:1399,img:"photo-1512290923902-8a9f81dc236c",alt:"Glow facial treatment",duration:"1 hr 10 mins",stepsLabel:"7-Step Facial",skinLabel:"Skin suitability check"},
+  
   {category:"Mani-Pedi",name:"Korean Mani & Pedi",desc:"A combined manicure and pedicure care package.",prime:1081,luxe:1081,img:"photo-1604654894610-df63bc536371",alt:"Manicure and pedicure treatment"},
   {category:"Waxing",name:"Full Arms + Full Legs + Underarms Waxing",desc:"A complete waxing combo for arms, legs and underarms.",prime:899,luxe:899,img:"photo-1515377905703-c4788e51af15",alt:"Professional waxing service"},
   {category:"Waxing",name:"Full Arms, Underarms & Full Legs",desc:"Full-body waxing combination as shown in the reference menu.",prime:949,luxe:949,img:"photo-1519415510236-718bdfcd89c8",alt:"Professional beauty salon waxing"}
@@ -719,7 +719,7 @@ function renderServices(){
  if(!servicesToRender.length){serviceBox.innerHTML='<p class="gender-price-note">No services in this category yet.</p>';}
  else serviceBox.innerHTML=servicesToRender.map(item=>{
    const price=selectedCategory==="LUXE"?item.luxe:item.prime;
-   const slug={"Rice Extract 10-Step Facial":"rice-facial","Korean Facial & Sokora Aftercare Duo":"korean-facial-duo","O3+ Shine & Glow Facial":"o3-glow-facial","O3+ Bridal Radiance & Glow Facial":"o3-bridal-radiance","Korean Mani & Pedi":"korean-mani-pedi","Full Arms + Full Legs + Underarms Waxing":"full-arms-legs-underarms","Full Arms, Underarms & Full Legs":"arms-underarms-legs"}[item.name];
+   const slug={"Korean Facial & Sokora Aftercare Duo":"korean-facial-duo","O3+ Shine & Glow Facial":"o3-glow-facial","O3+ Bridal Radiance & Glow Facial":"o3-bridal-radiance","Korean Mani & Pedi":"korean-mani-pedi","Full Arms + Full Legs + Underarms Waxing":"full-arms-legs-underarms","Full Arms, Underarms & Full Legs":"arms-underarms-legs"}[item.name];
    const isFacial=item.category==="Facial";
    const duration=item.duration||"Duration confirmed at booking";
    const steps=item.stepsLabel||"Professional Facial";
