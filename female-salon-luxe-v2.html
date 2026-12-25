@@ -1325,7 +1325,7 @@ body:has(#bexSalonProductGallery:not([hidden])) #bexSalonProductGallery .bex-sal
     '<div class="service-body"><div class="facial-duration-row">◷ '+x.duration+'</div>'+
     '<div class="tag">'+x.category.toUpperCase()+' · SALON</div><h3>'+x.name+'</h3><p>'+x.desc+'</p>'+
     '<div class="facial-reviews">★ Customer reviews</div><div class="facial-steps">'+x.step+'</div>'+
-    '<div class="facial-price-line">'+tier+' <strong>₹'+x.price.toLocaleString("en-IN")+'</strong></div>'+
+    '<div class="facial-price-line"><div class="bex-salon-price"><span>'+tier+'</span><b>₹'+x.price.toLocaleString("en-IN")+'</b></div></div>'+
     '<div class="bex-card-cart-control"><button class="btn small bex-add-salon" type="button" data-salon-name="'+x.name.replace(/"/g,"&quot;")+'" data-salon-price="'+x.price+'">Add to Cart</button></div>'+
     '<a class="bx-salon-detail-toggle" href="female-salon-service-details.html?service='+x.slug+'&tier='+tier+'">View Details ↗</a></div></article>';
   }).join("");
