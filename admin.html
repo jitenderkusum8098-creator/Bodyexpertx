@@ -112,12 +112,12 @@ h2{color:#17243a;font-size:19px}.muted,.sub{color:var(--muted)}
 <h2>Website Media Manager</h2>
 <p class="muted small">Homepage ke teen carousels ke liye videos aur photos yahan upload karein. Publish hone ke baad media customer website par automatically dikhega.</p>
 <div class="grid">
-<label class="field"><span>Section चुनें</span><select id="bexMediaSection"><option value="techniques">Explore Our Massage Techniques · Video</option><option value="reviews">Real Customer Reviews · Video</option><option value="photos">Our Happy Customers · Photo</option></select></label>
+<label class="field"><span>Section चुनें</span><select id="bexMediaSection"><option value="techniques">Explore Our Massage Techniques · Video</option><option value="reviews">Real Customer Reviews · Video</option><option value="photos">Homepage Main Banner + Customer Photos · Image Carousel</option></select></label>
 <label class="field"><span>Title</span><input id="bexMediaTitle" maxlength="120" placeholder="जैसे Swedish Massage"></label>
 </div>
 <label class="field"><span>Description (optional)</span><input id="bexMediaDescription" maxlength="300" placeholder="Short description"></label>
-<label class="field"><span>Video / Photo file</span><input id="bexMediaFile" type="file" accept="video/mp4,video/webm,video/quicktime,image/jpeg,image/png,image/webp"></label>
-<p class="muted small">Video: MP4 / WebM / MOV · Photo: JPG / PNG / WebP · Maximum 150 MB per file.</p>
+<label class="field"><span>Video / Photo file</span><input id="bexMediaFile" type="file" multiple accept="video/mp4,video/webm,video/quicktime,image/jpeg,image/png,image/webp"></label>
+<p class="muted small">Photos: JPG / PNG / WebP (multiple files allowed; homepage banner carousel) · Video: MP4 / WebM / MOV · Maximum 150 MB per file.</p>
 <div class="row"><button type="button" class="btn" id="bexMediaUpload">Upload & Publish</button><button type="button" class="btn alt" id="bexMediaRefresh">Refresh list</button></div>
 <div id="bexMediaMsg" class="msg hidden" role="status"></div>
 <hr style="margin:22px 0;border-color:var(--line)">
@@ -458,6 +458,7 @@ async function loadBexWebsiteMedia(){
   if(item.media_type==="video"){const v=document.createElement("video");v.src=url;v.controls=true;v.preload="metadata";v.playsInline=true;v.style.cssText="width:min(100%,260px);max-height:320px;border-radius:12px;background:#111";card.append(v)}
   else{const img=document.createElement("img");img.src=url;img.alt=item.title;img.style.cssText="width:min(100%,260px);max-height:260px;object-fit:cover;border-radius:12px";card.append(img)}
   const actions=document.createElement("div");actions.className="row";
+  const edit=document.createElement("button");edit.className="btn alt";edit.textContent="Edit title / description";edit.onclick=async()=>{const nextTitle=prompt("Media title:",item.title||"");if(nextTitle===null)return;const nextDescription=prompt("Description:",item.description||"");if(nextDescription===null)return;try{const {error}=await sb.from("bex_website_media").update({title:nextTitle.trim()||item.title,description:nextDescription.trim()}).eq("id",item.id);if(error)throw error;await loadBexWebsiteMedia()}catch(e){$("bexMediaMsg").textContent=e.message;$("bexMediaMsg").classList.remove("hidden")}};actions.append(edit);
   const toggle=document.createElement("button");toggle.className="btn alt";toggle.textContent=item.is_published?"Hide from website":"Publish";toggle.onclick=async()=>{try{const {error}=await sb.from("bex_website_media").update({is_published:!item.is_published}).eq("id",item.id);if(error)throw error;await loadBexWebsiteMedia()}catch(e){$("bexMediaMsg").textContent=e.message;$("bexMediaMsg").classList.remove("hidden")}};actions.append(toggle);
   const del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=async()=>{if(!confirm("Is media ko permanently delete karein?"))return;try{const {error:de}=await sb.from("bex_website_media").delete().eq("id",item.id);if(de)throw de;const {error:se}=await sb.storage.from("bex-website-media").remove([item.storage_path]);if(se)console.warn("Storage cleanup failed",se);await loadBexWebsiteMedia()}catch(e){$("bexMediaMsg").textContent=e.message;$("bexMediaMsg").classList.remove("hidden")}};actions.append(del);card.append(actions);list.append(card);
  }
@@ -466,20 +467,29 @@ $("bexMediaUpload").onclick=async()=>{
  const status=$("bexMediaMsg");status.classList.add("hidden");status.textContent="";
  try{
   if(role!=="admin")throw new Error("Sirf admin media upload kar sakta hai.");
-  const file=$("bexMediaFile").files[0],section=$("bexMediaSection").value,title=$("bexMediaTitle").value.trim(),description=$("bexMediaDescription").value.trim();
-  if(!file||!title)throw new Error("Title aur media file select karein.");
-  const isPhoto=section==="photos",valid=isPhoto?["image/jpeg","image/png","image/webp"].includes(file.type):["video/mp4","video/webm","video/quicktime"].includes(file.type);
-  if(!valid)throw new Error(isPhoto?"Photos ke liye JPG, PNG ya WebP file chunein.":"Video ke liye MP4, WebM ya MOV file chunein.");
-  if(file.size>157286400)throw new Error("File 150 MB se badi hai.");
-  const ext=(file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"");
-  const path=section+"/"+crypto.randomUUID()+"."+ext;
+  const files=[...$("bexMediaFile").files],section=$("bexMediaSection").value,titleBase=$("bexMediaTitle").value.trim(),description=$("bexMediaDescription").value.trim();
+  if(!files.length)throw new Error("Media file select karein.");
+  if(section!=="photos"&&files.length>1)throw new Error("Video sections mein ek baar mein ek video upload karein.");
+  if(section!=="photos"&&!titleBase)throw new Error("Video ka title bharein.");
+  for(const file of files){
+   const isPhoto=section==="photos",valid=isPhoto?["image/jpeg","image/png","image/webp"].includes(file.type):["video/mp4","video/webm","video/quicktime"].includes(file.type);
+   if(!valid)throw new Error(isPhoto?"Photos ke liye JPG, PNG ya WebP files chunein.":"Video ke liye MP4, WebM ya MOV file chunein.");
+   if(file.size>157286400)throw new Error(file.name+" 150 MB se badi hai.");
+  }
   $("bexMediaUpload").disabled=true;$("bexMediaUpload").textContent="Uploading…";
-  const {error:up}=await sb.storage.from("bex-website-media").upload(path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});
-  if(up)throw up;
-  const {error:ins}=await sb.from("bex_website_media").insert({section,title,description,media_type:isPhoto?"image":"video",storage_path:path,mime_type:file.type,created_by:session.user.id,is_published:true});
-  if(ins){await sb.storage.from("bex-website-media").remove([path]);throw ins}
+  for(let i=0;i<files.length;i++){
+   const file=files[i],isPhoto=section==="photos";
+   const ext=(file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"");
+   const path=section+"/"+crypto.randomUUID()+"."+ext;
+   const fallbackTitle=file.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ");
+   const title=titleBase?(files.length>1?titleBase+" "+(i+1):titleBase):fallbackTitle;
+   const {error:up}=await sb.storage.from("bex-website-media").upload(path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});
+   if(up)throw up;
+   const {error:ins}=await sb.from("bex_website_media").insert({section,title,description,media_type:isPhoto?"image":"video",storage_path:path,mime_type:file.type,created_by:session.user.id,is_published:true});
+   if(ins){await sb.storage.from("bex-website-media").remove([path]);throw ins}
+  }
   $("bexMediaTitle").value="";$("bexMediaDescription").value="";$("bexMediaFile").value="";
-  status.textContent="Media upload aur publish ho gaya. Homepage carousel refresh hote hi dikh jayega.";status.classList.remove("hidden");
+  status.textContent=files.length+" media file(s) upload aur publish ho gaye. Homepage carousel update ho jayega.";status.classList.remove("hidden");
   await loadBexWebsiteMedia();
  }catch(e){status.textContent=e.message||"Upload nahi ho paya.";status.classList.remove("hidden")}
  finally{$("bexMediaUpload").disabled=false;$("bexMediaUpload").textContent="Upload & Publish"}
