@@ -296,6 +296,17 @@ input,select,textarea{font-size:16px;line-height:1.5}
 .bx-photo-row{max-width:none;margin:0}
 .bx-media-swipe-hint{text-align:center;color:#c2bdb0;font-size:12px;margin:4px 0 0;letter-spacing:.04em}
 @media(max-width:700px){.bx-media-row{gap:13px;padding-right:6vw}.bx-media-card{flex-basis:62vw;border-radius:19px}.bx-media-thumb{max-height:none}.bx-media-copy{padding:15px}.bx-media-swipe-hint{font-size:11px}}
+
+/* Admin-managed large homepage photo carousel */
+.bx-home-hero-carousel{position:relative;isolation:isolate;overflow:hidden;background:#090909}
+.bx-home-hero-carousel>img{width:100%;height:100%;min-height:inherit;object-fit:cover;display:block;opacity:1;transition:opacity .35s ease}
+.bx-home-hero-carousel>img.bx-hero-fading{opacity:.2}
+.bx-home-hero-controls{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:2}
+.bx-home-hero-arrow{width:38px;height:38px;border:1px solid #e1b84c;border-radius:50%;background:#090909c9;color:#f4cd67;font-size:27px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.bx-home-hero-dots{display:flex;align-items:center;justify-content:center;gap:7px;flex:1}
+.bx-home-hero-dot{width:8px;height:8px;padding:0;border:1px solid #f4cd67;border-radius:99px;background:#17130a;cursor:pointer}
+.bx-home-hero-dot[aria-current="true"]{width:22px;background:#f4cd67}
+@media(max-width:600px){.bx-home-hero-carousel{min-height:270px}.bx-home-hero-carousel>img{min-height:270px}.bx-home-hero-arrow{width:34px;height:34px}}
 </style>
 
 <style id="bodyexpertx-premium-theme">
@@ -1286,7 +1297,7 @@ article.service .bx-massage-photo img {
       </div>
     </div>
     <div class="bx-hero-v3-visual">
-      <div class="bx-v3-image-frame"><img src="https://raw.githubusercontent.com/jitenderkusum8098-creator/Bodyexpertx/main/Back-to-Back%20BodyExpertX%20Scrub%20Confidence.png" alt="BodyExpertX की यूनिफॉर्म में महिला और पुरुष पेशेवर" fetchpriority="high"></div>
+      <div class="bx-v3-image-frame bx-home-hero-carousel" id="bxHomeHeroCarousel" aria-label="BodyExpertX homepage photo carousel"><img src="https://raw.githubusercontent.com/jitenderkusum8098-creator/Bodyexpertx/main/Back-to-Back%20BodyExpertX%20Scrub%20Confidence.png" alt="BodyExpertX की यूनिफॉर्म में महिला और पुरुष पेशेवर" fetchpriority="high"><div class="bx-home-hero-controls" aria-label="Carousel controls"><button type="button" class="bx-home-hero-arrow" data-hero-dir="-1" aria-label="Previous photo">‹</button><div class="bx-home-hero-dots" id="bxHomeHeroDots" aria-label="Choose photo"></div><button type="button" class="bx-home-hero-arrow" data-hero-dir="1" aria-label="Next photo">›</button></div></div>
       <div class="bx-v3-image-caption"><span class="bx-v3-caption-dot"></span><span><b>हमारी पेशेवर टीम</b><small>सम्मानजनक और आरामदायक अनुभव</small></span></div>
     </div>
   </div>
@@ -2006,6 +2017,22 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     .select("id,section,title,description,media_type,storage_path,sort_order,created_at")
     .eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
    if(error)throw error;
+   const heroItems=(data||[]).filter(x=>x.section==="photos"&&x.media_type==="image"&&x.storage_path);
+   const hero=document.getElementById("bxHomeHeroCarousel");
+   if(hero&&heroItems.length){
+    const heroImg=hero.querySelector(":scope > img");
+    const dots=hero.querySelector("#bxHomeHeroDots");
+    let heroIndex=0,heroTimer=null;
+    const showHero=(next)=>{
+     heroIndex=(next+heroItems.length)%heroItems.length;
+     const item=heroItems[heroIndex];
+     if(heroImg){heroImg.classList.add("bx-hero-fading");heroImg.src=mediaUrl(client,item);heroImg.alt=item.title||"BodyExpertX premium service";heroImg.onload=()=>heroImg.classList.remove("bx-hero-fading");}
+     if(dots){dots.replaceChildren();heroItems.forEach((entry,i)=>{const dot=document.createElement("button");dot.type="button";dot.className="bx-home-hero-dot";dot.setAttribute("aria-label","Show photo "+(i+1));dot.setAttribute("aria-current",String(i===heroIndex));dot.addEventListener("click",()=>{showHero(i);restartHero()});dots.append(dot)})}
+    };
+    const restartHero=()=>{if(heroTimer)clearInterval(heroTimer);if(heroItems.length>1)heroTimer=setInterval(()=>showHero(heroIndex+1),5200)};
+    hero.querySelectorAll("[data-hero-dir]").forEach(btn=>btn.addEventListener("click",()=>{showHero(heroIndex+Number(btn.dataset.heroDir));restartHero()}));
+    showHero(0);restartHero();
+   }
    for(const [section,selector] of sections){
     const row=document.querySelector(selector);if(!row)continue;
     const items=(data||[]).filter(x=>x.section===section&&x.storage_path);
