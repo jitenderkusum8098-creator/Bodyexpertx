@@ -782,8 +782,9 @@ async function loadBexSalonCatalog(){
 function renderBexSalonCategoryMenu(){
  const menu=document.getElementById("salonCategoryMenu");if(!menu)return;
  const defaults=["Facial","O3+ Facial","Korean Glow","Waxing","Mani-Pedi Care","Bleach & D-TAN","Full Body Services","Threading","Clean Up"];
- const categories=[...new Set([...(bexSalonCategoriesCache.length?bexSalonCategoriesCache:defaults)])];
- menu.innerHTML=[{name:"All",image:BEX_SALON_CATEGORY_IMAGES.all},...categories.map(name=>({name,image:BEX_SALON_CATEGORY_IMAGES[bexSalonNorm(name)]||BEX_SALON_CATEGORY_IMAGES.all}))].map((item,index)=>'<button class="salon-category-card" data-category="'+bexSalonEscape(item.name)+'" type="button" aria-pressed="'+(index===0?'true':'false')+'" onclick="selectSalonServiceCategory(\''+bexSalonEscape(item.name).replace(/\\'/g,"\\\\'")+'\')"><img loading="lazy" src="'+item.image+'" alt="'+bexSalonEscape(item.name)+'"><span>'+bexSalonEscape(item.name)+'</span></button>').join("");
+ const categories=[...new Set((bexSalonCategoriesCache.length?bexSalonCategoriesCache:defaults).map(name=>String(name).trim()).filter(Boolean))];
+ const items=[{name:"All",image:BEX_SALON_CATEGORY_IMAGES.all},...categories.map(name=>({name,image:BEX_SALON_CATEGORY_IMAGES[bexSalonNorm(name)]||BEX_SALON_CATEGORY_IMAGES.all}))];
+ menu.innerHTML=items.map((item,index)=>'<button class="salon-category-card" data-category="'+bexSalonEscape(item.name)+'" type="button" aria-pressed="'+(index===0?'true':'false')+'" onclick="selectSalonServiceCategory(this.dataset.category)"><img loading="lazy" src="'+item.image+'" alt="'+bexSalonEscape(item.name)+'"><span>'+bexSalonEscape(item.name)+'</span></button>').join("");
 }
 function bexSalonServicesForCategory(category){
  const key=bexSalonNorm(category);
