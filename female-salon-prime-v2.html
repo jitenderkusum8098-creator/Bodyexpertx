@@ -1547,5 +1547,46 @@ body:has(#bexSalonProductGallery:not([hidden])) #bexSalonProductGallery .bex-sal
 #serviceCards .facial-service .bex-facial-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 7px;color:#e8cc83;font-size:10.5px;font-weight:750;line-height:1.3;letter-spacing:0}#serviceCards .facial-service .bex-facial-highlights span{display:flex;align-items:center;min-width:0;padding:6px 5px;border:1px solid rgba(217,170,53,.28);border-radius:7px;background:rgba(217,170,53,.06);overflow-wrap:anywhere}
 #serviceCards .facial-service .bex-facial-skin-type{display:inline-flex;align-items:center;margin:2px 0 9px;padding:5px 10px;border:1px solid rgba(217,170,53,.55);border-radius:999px;color:#f0d58f;font-size:12px;font-weight:750;line-height:1.2}
 </style>
+
+<!-- BEX O3 BRIDAL LIVE CARD GUARANTEE v3 -->
+<style id="bex-o3-bridal-live-card-v3">
+#serviceCards .service.facial-service .bex-o3-live-benefits{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:10px 0 8px!important;width:100%!important}
+#serviceCards .service.facial-service .bex-o3-live-benefits span{display:flex!important;align-items:center!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;padding:7px 6px!important;border:1px solid rgba(217,170,53,.45)!important;border-radius:8px!important;background:rgba(217,170,53,.08)!important;color:#f0d58f!important;font-size:11px!important;font-weight:750!important;line-height:1.3!important}
+#serviceCards .service.facial-service .bex-o3-live-skin{display:inline-flex!important;margin:2px 0 9px!important;padding:6px 11px!important;border:1px solid #b89545!important;border-radius:999px!important;color:#f0d58f!important;font-size:12px!important;font-weight:800!important;line-height:1.3!important;visibility:visible!important;opacity:1!important}
+</style>
+<script id="bex-o3-bridal-live-card-v3-script">
+(function(){
+ const labels=["Brightens the Skin","Intensive Hydration & Moisturization","Anti-Ageing Benefits","Promotes Healthy Glow","Removes Dull, Tanned & Pigmented Skin"];
+ function applyO3Benefits(){
+  const cards=document.querySelectorAll("#serviceCards .service.facial-service");
+  cards.forEach(function(card){
+   const heading=card.querySelector("h3");
+   if(!heading||heading.textContent.trim()!=="O3+ Bridal Radiance & Glow Facial")return;
+   const body=card.querySelector(".service-body")||card;
+   if(!body.querySelector(".bex-o3-live-benefits")){
+    const grid=document.createElement("div");
+    grid.className="bex-o3-live-benefits";
+    grid.setAttribute("aria-label","O3+ Bridal Facial benefits");
+    labels.forEach(function(label){const span=document.createElement("span");span.textContent=label;grid.appendChild(span);});
+    const desc=body.querySelector("p");
+    if(desc&&desc.parentNode)desc.insertAdjacentElement("afterend",grid);else body.insertBefore(grid,body.firstChild);
+   }
+   if(!body.querySelector(".bex-o3-live-skin")){
+    const skin=document.createElement("div");
+    skin.className="bex-o3-live-skin";
+    skin.textContent="Skin Type: All Skin Types";
+    const grid=body.querySelector(".bex-o3-live-benefits");
+    if(grid)grid.insertAdjacentElement("afterend",skin);else body.insertBefore(skin,body.firstChild);
+   }
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",applyO3Benefits);else applyO3Benefits();
+ const observer=new MutationObserver(applyO3Benefits);
+ observer.observe(document.documentElement,{childList:true,subtree:true});
+ setTimeout(applyO3Benefits,300);
+ setTimeout(applyO3Benefits,1200);
+})();
+</script>
+
 </body></html>
 
