@@ -1401,398 +1401,92 @@ body:has(#bexSalonProductGallery:not([hidden])) #bexSalonProductGallery .bex-sal
 </style>
 
 
-<style id="bex-compact-facial-card-restore-20261225">
-/* Restore the compact facial service card layout from the user's reference. */
+
+<style id="bex-restore-historical-facial-card-layout">
+/* Restored from the earlier compact salon-card layout in Git history. */
 #serviceCards>.service.facial-service{
- position:relative!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;
- border:2px solid #c6a34a!important;border-radius:19px!important;background:#151515!important;
- color:#f7f3e8!important;box-shadow:none!important
-}
-#serviceCards>.service.facial-service>.facial-card-image{
- position:relative!important;width:100%!important;height:185px!important;min-height:185px!important;
- max-height:185px!important;flex:0 0 185px!important;margin:0!important;overflow:hidden!important
-}
-#serviceCards>.service.facial-service>.facial-card-image>img{
- display:block!important;width:100%!important;height:100%!important;min-height:0!important;
- object-fit:cover!important;object-position:center!important;border:0!important;border-radius:0!important
-}
-#serviceCards>.service.facial-service>.service-body{
- display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto auto auto auto auto!important;
- align-items:center!important;column-gap:10px!important;row-gap:0!important;min-width:0!important;
- padding:12px 13px 13px!important;background:#151515!important;color:#f7f3e8!important
-}
-#serviceCards>.service.facial-service .facial-duration-row{
- position:absolute!important;z-index:2!important;top:147px!important;left:0!important;
- display:inline-flex!important;align-items:center!important;width:max-content!important;
- margin:0!important;padding:8px 12px!important;border-radius:0 13px 0 0!important;
- background:#171313!important;color:#f2d27d!important;font-size:13px!important;font-weight:750!important;line-height:1.25!important
-}
-#serviceCards>.service.facial-service .tag{
- grid-column:1/-1!important;grid-row:1!important;margin:0 0 4px!important;padding:0!important;
- border:0!important;background:transparent!important;color:#d9c58d!important;font-size:11px!important;line-height:1.35!important
-}
-#serviceCards>.service.facial-service h3{
- grid-column:1/-1!important;grid-row:2!important;margin:0 0 7px!important;
- color:#fff!important;font-size:19px!important;font-weight:800!important;line-height:1.25!important
-}
-#serviceCards>.service.facial-service p{
- grid-column:1/-1!important;grid-row:3!important;margin:0 0 10px!important;min-height:0!important;
- color:#c8c4bd!important;font-size:13px!important;line-height:1.45!important
-}
-#serviceCards>.service.facial-service .facial-reviews{
- grid-column:1/-1!important;grid-row:4!important;margin:0 0 7px!important;
- color:#d9d2c4!important;font-size:12px!important;line-height:1.35!important
-}
-#serviceCards>.service.facial-service .facial-steps{
- grid-column:1/-1!important;grid-row:5!important;width:max-content!important;max-width:100%!important;
- margin:0 0 10px!important;padding:5px 10px!important;border:1px solid #75643d!important;
- border-radius:10px!important;background:#211e17!important;color:#e8ce83!important;
- font-size:11px!important;font-weight:750!important;line-height:1.3!important
-}
-#serviceCards>.service.facial-service .facial-price-line{
- grid-column:1!important;grid-row:6!important;display:flex!important;align-items:center!important;
- flex-wrap:nowrap!important;gap:7px!important;min-width:0!important;margin:0!important;padding:8px 0 0!important;
- border-top:1px solid #514936!important;color:#d8d1c5!important;font-size:12px!important;line-height:1.3!important
-}
-#serviceCards>.service.facial-service .facial-price-line strong{
- margin:0!important;color:#f2d27d!important;font-size:23px!important;font-weight:900!important;white-space:nowrap!important
-}
-#serviceCards>.service.facial-service .bex-card-cart-control{
- grid-column:2!important;grid-row:6!important;display:flex!important;align-items:center!important;
- justify-content:flex-end!important;width:auto!important;margin:8px 0 0!important
-}
-#serviceCards>.service.facial-service .bex-card-cart-control .btn,
-#serviceCards>.service.facial-service .facial-price-line .btn{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;
- min-width:112px!important;min-height:42px!important;padding:9px 15px!important;border:0!important;
- border-radius:999px!important;background:linear-gradient(135deg,#f3d58b,#d8b568)!important;
- color:#17130a!important;font-size:13px!important;font-weight:850!important;white-space:nowrap!important
-}
-#serviceCards>.service.facial-service .bx-salon-detail-toggle{
- grid-column:2!important;grid-row:7!important;justify-self:end!important;align-self:center!important;
- display:inline-flex!important;width:auto!important;min-height:0!important;margin:5px 2px 0 0!important;
- padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
- color:#e8ce83!important;font-size:12px!important;font-weight:750!important;text-decoration:none!important
-}
-@media(max-width:560px){
- #serviceCards>.service.facial-service>.facial-card-image{height:185px!important;min-height:185px!important;max-height:185px!important;flex-basis:185px!important}
- #serviceCards>.service.facial-service>.service-body{padding:11px 12px 12px!important;column-gap:7px!important}
- #serviceCards>.service.facial-service h3{font-size:18px!important}
- #serviceCards>.service.facial-service p{font-size:12px!important}
- #serviceCards>.service.facial-service .facial-price-line strong{font-size:21px!important}
- #serviceCards>.service.facial-service .bex-card-cart-control .btn,
- #serviceCards>.service.facial-service .facial-price-line .btn{min-width:104px!important;min-height:40px!important;padding:8px 12px!important;font-size:12px!important}
-}
-</style>
-
-
-
-<style id="bex-facial-card-reference-match-final-20261225">
-/* Tighten facial cards to match the compact reference screenshot. */
-#serviceCards>.service.facial-service{position:relative!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border:2px solid #c6a34a!important;border-radius:19px!important;background:#151515!important;box-shadow:none!important}
-#serviceCards>.service.facial-service>.facial-card-image{height:175px!important;min-height:175px!important;max-height:175px!important;flex:0 0 175px!important;margin:0!important;overflow:hidden!important}
-#serviceCards>.service.facial-service>.facial-card-image>img{width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;object-position:center!important}
-#serviceCards>.service.facial-service>.service-body{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-width:0!important;padding:11px 13px 58px!important;background:#151515!important}
-#serviceCards>.service.facial-service .facial-duration-row{position:absolute!important;z-index:2!important;top:139px!important;left:0!important;display:inline-flex!important;align-items:center!important;width:max-content!important;margin:0!important;padding:7px 11px!important;border-radius:0 13px 0 0!important;background:#171313!important;color:#f2d27d!important;font-size:13px!important;font-weight:750!important;line-height:1.2!important}
-#serviceCards>.service.facial-service .tag{display:block!important;margin:0 0 3px!important;padding:0!important;border:0!important;background:transparent!important;color:#d9c58d!important;font-size:11px!important;line-height:1.25!important}
-#serviceCards>.service.facial-service h3{margin:0 0 6px!important;color:#fff!important;font-size:18px!important;font-weight:800!important;line-height:1.23!important}
-#serviceCards>.service.facial-service p{margin:0 0 11px!important;min-height:0!important;color:#c8c4bd!important;font-size:12px!important;line-height:1.42!important}
-#serviceCards>.service.facial-service .facial-reviews{margin:0 0 7px!important;color:#d9d2c4!important;font-size:12px!important;line-height:1.3!important}
-#serviceCards>.service.facial-service .facial-steps{display:inline-flex!important;align-self:flex-start!important;width:max-content!important;max-width:100%!important;margin:0 0 9px!important;padding:5px 9px!important;border:1px solid #75643d!important;border-radius:10px!important;background:#211e17!important;color:#e8ce83!important;font-size:11px!important;font-weight:750!important;line-height:1.25!important}
-#serviceCards>.service.facial-service .facial-price-line{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;flex-wrap:nowrap!important;width:100%!important;min-width:0!important;margin:0!important;padding:8px 0 0!important;border-top:1px solid #514936!important;color:#d8d1c5!important;font-size:12px!important;line-height:1.25!important}
-#serviceCards>.service.facial-service .facial-price-line strong{margin:0!important;color:#f2d27d!important;font-size:23px!important;font-weight:900!important;white-space:nowrap!important}
-#serviceCards>.service.facial-service .facial-price-line .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:104px!important;min-height:40px!important;margin-left:auto!important;padding:8px 13px!important;border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#f3d58b,#d8b568)!important;color:#17130a!important;font-size:12px!important;font-weight:850!important;white-space:nowrap!important}
-#serviceCards>.service.facial-service .bex-card-cart-control{position:absolute!important;right:13px!important;bottom:40px!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;width:auto!important;margin:0!important}
-#serviceCards>.service.facial-service .bex-card-cart-control .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:104px!important;min-height:40px!important;padding:8px 13px!important;border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#f3d58b,#d8b568)!important;color:#17130a!important;font-size:12px!important;font-weight:850!important;white-space:nowrap!important}
-#serviceCards>.service.facial-service .bx-salon-detail-toggle{position:absolute!important;right:13px!important;bottom:12px!important;display:inline-flex!important;align-items:center!important;justify-content:flex-end!important;width:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#e8ce83!important;font-size:12px!important;font-weight:750!important;text-decoration:none!important}
-@media(max-width:560px){#serviceCards>.service.facial-service>.facial-card-image{height:175px!important;min-height:175px!important;max-height:175px!important;flex-basis:175px!important}#serviceCards>.service.facial-service>.service-body{padding:10px 12px 56px!important}#serviceCards>.service.facial-service h3{font-size:18px!important}#serviceCards>.service.facial-service p{font-size:12px!important}#serviceCards>.service.facial-service .facial-price-line strong{font-size:22px!important}}
-</style>
-
-
-
-<style id="bex-reference-match-dynamic-salon-cards-20261225">
-/* Apply the reference card design to the actual dynamically rendered salon service cards. */
-#serviceCards>.service.bex-salon-premium-card{
- display:flex!important;flex-direction:column!important;overflow:hidden!important;min-width:0!important;
- border:2px solid #c6a34a!important;border-radius:38px!important;background:#151515!important;
- color:#f7f3e8!important;box-shadow:none!important
-}
-#serviceCards>.service.bex-salon-premium-card>.bex-card-hero{
- position:relative!important;display:block!important;width:100%!important;height:330px!important;
- min-height:330px!important;max-height:330px!important;flex:0 0 330px!important;margin:0!important;
- overflow:hidden!important;background:#151515!important
-}
-#serviceCards>.service.bex-salon-premium-card>.bex-card-hero>img{
- display:block!important;width:100%!important;height:100%!important;min-height:0!important;
- object-fit:cover!important;object-position:center!important;margin:0!important;border:0!important;border-radius:0!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-card-duration{
- position:absolute!important;left:0!important;bottom:0!important;z-index:2!important;
- display:inline-flex!important;align-items:center!important;width:max-content!important;
- padding:14px 20px!important;border-radius:0 20px 0 0!important;background:#171313!important;
- color:#f2d27d!important;font-size:20px!important;font-weight:750!important;line-height:1.25!important
-}
-#serviceCards>.service.bex-salon-premium-card>.service-body{
- display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;
- gap:0!important;min-width:0!important;padding:24px 26px 22px!important;
- background:#151515!important;color:#f7f3e8!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-card-kicker{
- display:block!important;margin:0 0 7px!important;color:#d9c58d!important;
- font-size:16px!important;line-height:1.35!important;letter-spacing:.05em!important
-}
-#serviceCards>.service.bex-salon-premium-card h3{
- margin:0 0 13px!important;color:#fff!important;font-size:35px!important;
- font-weight:800!important;line-height:1.2!important
-}
-#serviceCards>.service.bex-salon-premium-card p{
- margin:0 0 20px!important;min-height:0!important;color:#c8c4bd!important;
- font-size:23px!important;line-height:1.5!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-card-review{
- display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 13px!important;
- color:#d9d2c4!important;font-size:19px!important;line-height:1.35!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-card-review .star{color:#e8ce83!important}
-#serviceCards>.service.bex-salon-premium-card .bex-card-badges{display:block!important;margin:0 0 15px!important}
-#serviceCards>.service.bex-salon-premium-card .bex-card-badges>span{
- display:inline-flex!important;align-items:center!important;padding:8px 17px!important;
- border:1px solid #75643d!important;border-radius:15px!important;background:#211e17!important;
- color:#e8ce83!important;font-size:17px!important;font-weight:750!important;line-height:1.3!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-card-purchase{
- display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
- width:100%!important;margin:0!important;padding:16px 0 0!important;
- border-top:1px solid #514936!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-salon-price{
- display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;
- color:#d8d1c5!important;font-size:19px!important;line-height:1.25!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-salon-price b{
- color:#f2d27d!important;font-size:39px!important;font-weight:900!important;white-space:nowrap!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-add-salon{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- flex:0 0 auto!important;min-width:198px!important;min-height:72px!important;padding:14px 25px!important;
- border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#f3d58b,#d8b568)!important;
- color:#17130a!important;font-size:21px!important;font-weight:850!important;white-space:nowrap!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-salon-view-all{
- display:flex!important;align-items:center!important;justify-content:flex-end!important;align-self:stretch!important;
- width:100%!important;margin:12px 0 0!important;padding:0 4px 0 0!important;
- border:0!important;background:transparent!important;color:#e8ce83!important;
- font-size:19px!important;font-weight:750!important;line-height:1.35!important;text-align:right!important;text-decoration:none!important
-}
-@media(max-width:560px){
- #serviceCards>.service.bex-salon-premium-card>.bex-card-hero{height:330px!important;min-height:330px!important;max-height:330px!important;flex-basis:330px!important}
- #serviceCards>.service.bex-salon-premium-card>.service-body{padding:23px 25px 20px!important}
- #serviceCards>.service.bex-salon-premium-card h3{font-size:35px!important}
- #serviceCards>.service.bex-salon-premium-card p{font-size:23px!important}
- #serviceCards>.service.bex-salon-premium-card .bex-card-purchase{gap:8px!important}
- #serviceCards>.service.bex-salon-premium-card .bex-salon-price{gap:8px!important;font-size:18px!important}
- #serviceCards>.service.bex-salon-premium-card .bex-salon-price b{font-size:38px!important}
- #serviceCards>.service.bex-salon-premium-card .bex-add-salon{min-width:198px!important;min-height:72px!important;font-size:20px!important}
-}
-</style>
-
-
-
-<style id="bex-compact-reference-card-final-20261225">
-/* Exact compact card proportions from the user's small-card reference. */
-#serviceCards>.service.bex-salon-premium-card{
  display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important;
  border:2px solid #c6a34a!important;border-radius:21px!important;background:#151515!important;
  color:#f7f3e8!important;box-shadow:none!important
 }
-#serviceCards>.service.bex-salon-premium-card>.bex-card-hero{
- position:relative!important;isolation:isolate!important;display:block!important;width:100%!important;
- height:166px!important;min-height:166px!important;max-height:166px!important;flex:0 0 166px!important;
- margin:0!important;overflow:hidden!important;background:#151515!important
-}
-#serviceCards>.service.bex-salon-premium-card>.bex-card-hero>img{
- position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
- min-height:0!important;object-fit:cover!important;object-position:center!important;margin:0!important;
- border:0!important;border-radius:0!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-card-duration{
- position:absolute!important;left:0!important;bottom:0!important;top:auto!important;z-index:3!important;
- display:inline-flex!important;align-items:center!important;width:max-content!important;max-width:100%!important;
- margin:0!important;padding:8px 11px!important;border-radius:0 12px 0 0!important;
- background:#171313!important;color:#f2d27d!important;font-size:13px!important;
- font-weight:750!important;line-height:1.25!important
-}
-#serviceCards>.service.bex-salon-premium-card>.service-body{
- position:relative!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
- align-items:stretch!important;gap:0!important;min-width:0!important;padding:12px 13px 12px!important;
- background:#151515!important;color:#f7f3e8!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-card-kicker{
- display:block!important;margin:0 0 4px!important;color:#d9c58d!important;
- font-size:11px!important;line-height:1.3!important;letter-spacing:.05em!important
-}
-#serviceCards>.service.bex-salon-premium-card h3{
- margin:0 0 7px!important;color:#fff!important;font-size:19px!important;
- font-weight:800!important;line-height:1.25!important
-}
-#serviceCards>.service.bex-salon-premium-card p{
- margin:0 0 10px!important;min-height:0!important;color:#c8c4bd!important;
- font-size:13px!important;line-height:1.45!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-card-review{
- display:flex!important;align-items:center!important;gap:6px!important;margin:0 0 8px!important;
- color:#d9d2c4!important;font-size:12px!important;line-height:1.35!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-card-review .star{color:#e8ce83!important}
-#serviceCards>.service.bex-salon-premium-card .bex-card-badges{display:block!important;margin:0 0 10px!important}
-#serviceCards>.service.bex-salon-premium-card .bex-card-badges>span{
- display:inline-flex!important;align-items:center!important;padding:5px 9px!important;
- border:1px solid #75643d!important;border-radius:10px!important;background:#211e17!important;
- color:#e8ce83!important;font-size:11px!important;font-weight:750!important;line-height:1.3!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-card-purchase{
- display:flex!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;
- width:100%!important;margin:0!important;padding:8px 0 0!important;border-top:1px solid #514936!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-salon-price{
- display:flex!important;align-items:center!important;gap:7px!important;min-width:0!important;
- color:#d8d1c5!important;font-size:12px!important;line-height:1.25!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-salon-price b{
- color:#f2d27d!important;font-size:25px!important;font-weight:900!important;white-space:nowrap!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-add-salon{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- flex:0 0 auto!important;min-width:100px!important;min-height:38px!important;padding:8px 12px!important;
- border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#f3d58b,#d8b568)!important;
- color:#17130a!important;font-size:12px!important;font-weight:850!important;white-space:nowrap!important
-}
-#serviceCards>.service.bex-salon-premium-card .bex-salon-view-all{
- display:flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;
- width:min(100%,140px)!important;min-height:38px!important;margin:10px auto 0!important;padding:6px 12px!important;
- border:1px solid #9b7b35!important;border-radius:999px!important;background:transparent!important;
- color:#e8ce83!important;font-size:12px!important;font-weight:800!important;line-height:1.3!important;
- text-align:center!important;text-decoration:none!important
-}
-@media(max-width:560px){
- #serviceCards>.service.bex-salon-premium-card>.bex-card-hero{height:166px!important;min-height:166px!important;max-height:166px!important;flex-basis:166px!important}
- #serviceCards>.service.bex-salon-premium-card>.service-body{padding:12px 13px!important}
- #serviceCards>.service.bex-salon-premium-card h3{font-size:19px!important}
- #serviceCards>.service.bex-salon-premium-card p{font-size:13px!important}
- #serviceCards>.service.bex-salon-premium-card .bex-salon-price b{font-size:24px!important}
- #serviceCards>.service.bex-salon-premium-card .bex-add-salon{min-width:100px!important;min-height:38px!important;font-size:12px!important}
-}
-</style>
-
-
-
-<style id="bex-exact-facial-service-card-reference-20261225">
-/* Reference match: target the actual .facial-service markup rendered by renderServices(). */
-#serviceCards>.service.facial-service{
- display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important;
- border:2px solid #c6a34a!important;border-radius:38px!important;background:#151515!important;
- color:#f7f3e8!important;box-shadow:none!important
-}
 #serviceCards>.service.facial-service>.facial-card-image{
- position:relative!important;display:block!important;width:100%!important;height:330px!important;
- min-height:330px!important;max-height:330px!important;flex:0 0 330px!important;margin:0!important;overflow:hidden!important
+ position:relative!important;display:block!important;width:100%!important;height:205px!important;
+ min-height:205px!important;max-height:205px!important;flex:0 0 205px!important;
+ overflow:hidden!important;background:#151515!important;margin:0!important
 }
 #serviceCards>.service.facial-service>.facial-card-image>img{
- display:block!important;width:100%!important;height:100%!important;min-height:0!important;
- object-fit:cover!important;object-position:center!important;margin:0!important;border:0!important;border-radius:0!important
+ display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+ object-position:center!important;margin:0!important;border:0!important;border-radius:0!important
 }
 #serviceCards>.service.facial-service>.service-body{
- position:relative!important;display:grid!important;
- grid-template-columns:minmax(0,1fr) auto!important;
- grid-template-rows:auto auto auto auto auto auto auto!important;
- align-items:center!important;column-gap:12px!important;row-gap:0!important;min-width:0!important;
- padding:24px 25px 22px!important;background:#151515!important;color:#f7f3e8!important
+ position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-rows:auto auto auto auto auto auto auto!important;align-items:center!important;
+ column-gap:10px!important;row-gap:0!important;min-width:0!important;padding:13px!important;
+ background:#151515!important;color:#f7f3e8!important
 }
 #serviceCards>.service.facial-service .facial-duration-row{
- position:absolute!important;z-index:3!important;top:-43px!important;left:0!important;
+ position:absolute!important;z-index:3!important;top:-42px!important;left:0!important;
  display:inline-flex!important;align-items:center!important;width:max-content!important;max-width:100%!important;
- margin:0!important;padding:12px 20px!important;border-radius:0 20px 0 0!important;
- background:#171313!important;color:#f2d27d!important;font-size:20px!important;font-weight:750!important;line-height:1.25!important
+ margin:0!important;padding:9px 12px!important;border-radius:0 15px 0 0!important;
+ background:#171313!important;color:#f2d27d!important;font-size:16px!important;font-weight:750!important;line-height:1.35!important
 }
 #serviceCards>.service.facial-service .tag{
- grid-column:1/-1!important;grid-row:1!important;display:block!important;margin:0 0 7px!important;padding:0!important;
- border:0!important;border-radius:0!important;background:transparent!important;color:#d9c58d!important;
- font-size:16px!important;line-height:1.35!important;letter-spacing:.05em!important
+ grid-column:1/-1!important;grid-row:1!important;display:block!important;margin:0 0 5px!important;
+ padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+ color:#eee9df!important;font-size:15px!important;line-height:1.4!important
 }
 #serviceCards>.service.facial-service h3{
- grid-column:1/-1!important;grid-row:2!important;margin:0 0 13px!important;
- color:#fff!important;font-size:35px!important;font-weight:800!important;line-height:1.2!important
+ grid-column:1/-1!important;grid-row:2!important;margin:0 0 9px!important;
+ color:#fff!important;font-size:19px!important;font-weight:800!important;line-height:1.3!important
 }
 #serviceCards>.service.facial-service p{
- grid-column:1/-1!important;grid-row:3!important;margin:0 0 20px!important;min-height:0!important;
- color:#c8c4bd!important;font-size:23px!important;line-height:1.5!important
+ grid-column:1/-1!important;grid-row:3!important;margin:0 0 12px!important;min-height:0!important;
+ color:#c8c4bd!important;font-size:14px!important;line-height:1.55!important
 }
 #serviceCards>.service.facial-service .facial-reviews{
- grid-column:1/-1!important;grid-row:4!important;display:flex!important;align-items:center!important;
- gap:8px!important;margin:0 0 13px!important;color:#d9d2c4!important;font-size:19px!important;line-height:1.35!important
+ grid-column:1/-1!important;grid-row:4!important;margin:0 0 9px!important;
+ color:#f2eee6!important;font-size:15px!important;line-height:1.35!important
 }
 #serviceCards>.service.facial-service .facial-steps{
- grid-column:1/-1!important;grid-row:5!important;display:inline-flex!important;align-items:center!important;
- justify-self:start!important;width:max-content!important;max-width:100%!important;margin:0 0 15px!important;
- padding:8px 17px!important;border:1px solid #75643d!important;border-radius:15px!important;
- background:#211e17!important;color:#e8ce83!important;font-size:17px!important;font-weight:750!important;line-height:1.3!important
+ grid-column:1/-1!important;grid-row:5!important;justify-self:start!important;width:max-content!important;
+ max-width:100%!important;margin:0 0 10px!important;padding:5px 10px!important;
+ border:1px solid #75643d!important;border-radius:11px!important;background:#211e17!important;
+ color:#e8ce83!important;font-size:13px!important;font-weight:750!important;line-height:1.3!important
 }
 #serviceCards>.service.facial-service .facial-price-line{
  grid-column:1!important;grid-row:6!important;display:flex!important;align-items:center!important;
- flex-wrap:nowrap!important;gap:10px!important;min-width:0!important;width:100%!important;
- margin:0!important;padding:16px 0 0!important;border-top:1px solid #514936!important;
- color:#d8d1c5!important;font-size:19px!important;line-height:1.25!important
+ justify-content:flex-start!important;flex-wrap:nowrap!important;gap:8px!important;min-width:0!important;
+ margin:0!important;padding:12px 0 0!important;border-top:1px solid #5a503d!important;
+ color:#f2eee6!important;font-size:15px!important;line-height:1.35!important;white-space:nowrap!important
 }
 #serviceCards>.service.facial-service .facial-price-line strong{
- margin:0!important;color:#f2d27d!important;font-size:39px!important;font-weight:900!important;white-space:nowrap!important
+ margin:0!important;color:#f2c75b!important;font-size:27px!important;font-weight:900!important;white-space:nowrap!important
 }
 #serviceCards>.service.facial-service .bex-card-cart-control{
  grid-column:2!important;grid-row:6!important;display:flex!important;align-items:center!important;
- justify-content:flex-end!important;width:auto!important;margin:16px 0 0!important
+ justify-content:flex-end!important;width:auto!important;margin:12px 0 0!important
 }
 #serviceCards>.service.facial-service .bex-card-cart-control .btn{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
- width:auto!important;min-width:198px!important;min-height:72px!important;padding:14px 25px!important;
+ min-width:132px!important;min-height:48px!important;padding:10px 20px!important;
  border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#f3d58b,#d8b568)!important;
- color:#17130a!important;font-size:21px!important;font-weight:850!important;white-space:nowrap!important
+ color:#17130a!important;font-size:14px!important;font-weight:850!important;white-space:nowrap!important
 }
 #serviceCards>.service.facial-service .bx-salon-detail-toggle{
  grid-column:1/-1!important;grid-row:7!important;display:flex!important;align-items:center!important;
  justify-content:center!important;justify-self:center!important;align-self:center!important;
- width:min(100%,276px)!important;min-height:56px!important;margin:20px auto 0!important;padding:8px 16px!important;
- border:1px solid #9b7b35!important;border-radius:999px!important;background:transparent!important;
- color:#e8ce83!important;font-size:19px!important;font-weight:800!important;text-decoration:none!important
+ width:min(100%,230px)!important;min-height:46px!important;margin:12px auto 2px!important;
+ padding:8px 16px!important;border:1px solid #9b7b35!important;border-radius:999px!important;
+ background:transparent!important;color:#e8ce83!important;font-size:14px!important;
+ font-weight:800!important;text-decoration:none!important
 }
 @media(max-width:560px){
- #serviceCards>.service.facial-service>.facial-card-image{height:330px!important;min-height:330px!important;max-height:330px!important;flex-basis:330px!important}
- #serviceCards>.service.facial-service>.service-body{padding:23px 25px 20px!important;column-gap:8px!important}
- #serviceCards>.service.facial-service h3{font-size:35px!important}
- #serviceCards>.service.facial-service p{font-size:23px!important}
- #serviceCards>.service.facial-service .facial-price-line{font-size:18px!important}
- #serviceCards>.service.facial-service .facial-price-line strong{font-size:38px!important}
- #serviceCards>.service.facial-service .bex-card-cart-control .btn{min-width:198px!important;min-height:72px!important;font-size:20px!important}
+ #serviceCards>.service.facial-service>.facial-card-image{height:205px!important;min-height:205px!important;max-height:205px!important;flex-basis:205px!important}
+ #serviceCards>.service.facial-service>.service-body{padding:13px!important;column-gap:7px!important}
+ #serviceCards>.service.facial-service h3{font-size:19px!important}
+ #serviceCards>.service.facial-service .facial-price-line strong{font-size:26px!important}
+ #serviceCards>.service.facial-service .bex-card-cart-control .btn{min-width:125px!important;min-height:46px!important;padding:9px 14px!important;font-size:13px!important}
 }
-</style>
-
-
-<style id="bex-facial-reference-size-correction-20261225">
-/* Match the supplied compact reference screenshot; correct the previous oversized override. */
-#serviceCards>.service.facial-service{display:flex!important;flex-direction:column!important;overflow:hidden!important;box-sizing:border-box!important;border:2px solid #c6a34a!important;border-radius:34px!important;background:#151515!important;box-shadow:none!important}
-#serviceCards>.service.facial-service>.facial-card-image{display:block!important;position:relative!important;width:100%!important;height:330px!important;min-height:330px!important;max-height:330px!important;flex:0 0 330px!important;overflow:hidden!important;margin:0!important}
-#serviceCards>.service.facial-service>.facial-card-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border:0!important;border-radius:0!important;margin:0!important}
-#serviceCards>.service.facial-service>.service-body{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto auto auto auto auto!important;align-items:center!important;column-gap:10px!important;row-gap:0!important;min-width:0!important;padding:23px 25px 20px!important;background:#151515!important;color:#f6f1e6!important;box-sizing:border-box!important}
-#serviceCards>.service.facial-service .facial-duration-row{position:absolute!important;z-index:2!important;top:-43px!important;left:0!important;display:inline-flex!important;width:max-content!important;max-width:100%!important;margin:0!important;padding:11px 20px!important;border-radius:0 20px 0 0!important;background:#171313!important;color:#f2d27d!important;font-size:18px!important;font-weight:750!important;line-height:1.25!important}
-#serviceCards>.service.facial-service .tag{grid-column:1/-1!important;grid-row:1!important;display:block!important;margin:0 0 7px!important;padding:0!important;border:0!important;background:transparent!important;color:#d9c58d!important;font-size:15px!important;line-height:1.35!important;letter-spacing:.04em!important}
-#serviceCards>.service.facial-service h3{grid-column:1/-1!important;grid-row:2!important;margin:0 0 12px!important;color:#fff!important;font-size:27px!important;font-weight:800!important;line-height:1.22!important}
-#serviceCards>.service.facial-service p{grid-column:1/-1!important;grid-row:3!important;margin:0 0 17px!important;color:#c8c4bd!important;font-size:17px!important;line-height:1.5!important}
-#serviceCards>.service.facial-service .facial-reviews{grid-column:1/-1!important;grid-row:4!important;display:flex!important;align-items:center!important;gap:7px!important;margin:0 0 12px!important;color:#d9d2c4!important;font-size:15px!important;line-height:1.35!important}
-#serviceCards>.service.facial-service .facial-steps{grid-column:1/-1!important;grid-row:5!important;display:inline-flex!important;align-items:center!important;justify-self:start!important;width:max-content!important;max-width:100%!important;margin:0 0 16px!important;padding:7px 15px!important;border:1px solid #75643d!important;border-radius:13px!important;background:#211e17!important;color:#e8ce83!important;font-size:15px!important;font-weight:750!important;line-height:1.3!important}
-#serviceCards>.service.facial-service .facial-price-line{grid-column:1!important;grid-row:6!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:9px!important;min-width:0!important;width:100%!important;margin:0!important;padding:14px 0 0!important;border-top:1px solid #514936!important;color:#d8d1c5!important;font-size:14px!important;line-height:1.25!important;white-space:nowrap!important}
-#serviceCards>.service.facial-service .facial-price-line strong{display:inline-block!important;margin:0!important;color:#f2d27d!important;font-size:29px!important;font-weight:900!important;line-height:1.15!important;white-space:nowrap!important}
-#serviceCards>.service.facial-service .bex-card-cart-control{grid-column:2!important;grid-row:6!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;width:auto!important;min-width:0!important;margin:14px 0 0!important}
-#serviceCards>.service.facial-service .bex-card-cart-control .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:170px!important;min-height:56px!important;padding:10px 20px!important;border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#f3d58b,#d8b568)!important;color:#17130a!important;font-size:16px!important;font-weight:850!important;line-height:1.2!important;white-space:nowrap!important}
-#serviceCards>.service.facial-service .bx-salon-detail-toggle{grid-column:1/-1!important;grid-row:7!important;display:flex!important;align-items:center!important;justify-content:center!important;justify-self:center!important;width:min(100%,276px)!important;min-height:46px!important;margin:17px auto 0!important;padding:7px 14px!important;border:1px solid #9b7b35!important;border-radius:999px!important;background:transparent!important;color:#e8ce83!important;font-size:15px!important;font-weight:800!important;text-decoration:none!important}
-@media(max-width:560px){#serviceCards>.service.facial-service>.facial-card-image{height:330px!important;min-height:330px!important;max-height:330px!important;flex-basis:330px!important}#serviceCards>.service.facial-service>.service-body{padding:22px 24px 19px!important;column-gap:7px!important}#serviceCards>.service.facial-service h3{font-size:27px!important}#serviceCards>.service.facial-service p{font-size:17px!important}#serviceCards>.service.facial-service .facial-price-line strong{font-size:28px!important}#serviceCards>.service.facial-service .bex-card-cart-control .btn{min-width:150px!important;min-height:54px!important;font-size:15px!important}}
 </style>
 
 </body></html>
