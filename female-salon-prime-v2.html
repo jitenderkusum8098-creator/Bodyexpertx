@@ -793,7 +793,7 @@ function bexSalonServicesForCategory(category){
   if(key==="o3+ facial")return name.includes("o3+");
   if(key==="korean glow")return name.includes("korean");
   if(key==="mani-pedi care"||key==="manicure"||key==="pedicure"||key==="mani-pedi")return serviceCategory==="mani-pedi"||name.includes(key);
-  if(key==="facial")return serviceCategory==="facial"&&!name.includes("o3+")&&!name.includes("korean");
+  if(key==="facial")return serviceCategory==="facial";
   return serviceCategory===key;
  });
 }
@@ -1146,11 +1146,10 @@ selectedDepartment="SALON";activeSalonCategory="";document.getElementById("tierE
   const brandPanel=document.getElementById("bexO3ProductShowcase");if(brandPanel){brandPanel.hidden=true;brandPanel.style.setProperty("display","none","important");}
   box.style.setProperty("display","grid","important");box.style.setProperty("visibility","visible","important");box.style.setProperty("opacity","1","important");
   box.innerHTML=items.length?items.map(x=>'<article class="service bex-salon-premium-card"><div class="bex-card-hero"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=900&q=90" alt="'+x.alt+'"><span class="bex-card-duration">◷ '+x.duration+'</span></div><div class="service-body"><div class="bex-card-kicker">'+x.category.toUpperCase()+' · SALON</div><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="bex-card-review"><span class="star">★</span><span>Customer reviews</span></div><div class="bex-card-badges"><span>'+(x.badges&&x.badges[0]?x.badges[0]:'Service')+'</span></div><div class="bex-card-purchase"><div class="bex-salon-price"><span>PRIME</span><b>₹'+x.price.toLocaleString("en-IN")+'</b></div><button class="btn small bex-add-salon" type="button">Add to Cart</button></div><a class="bex-salon-view-all" href="female-salon-service-details.html?service='+x.slug+'&tier=PRIME">View Details ↗</a></div></article>').join(""):'<p class="bex-category-empty">Services coming soon in this category.</p>';
-  if(typeof renderSalonProductGallery==="function")renderSalonProductGallery(category||"All");
   renderSalonProductGallery(category||"All");
  }
- window.selectSalonServiceCategory=function(category){window.activeSalonCategory=category||"All";paint(window.activeSalonCategory);document.querySelectorAll("#salonCategoryMenu .salon-category-card").forEach(function(btn){btn.setAttribute("aria-pressed",String(bexSalonNorm(btn.dataset.category)===bexSalonNorm(window.activeSalonCategory));});const heading=document.querySelector(".all-services-heading");if(heading)heading.textContent=window.activeSalonCategory==="All"?"All Salon Services":window.activeSalonCategory+" Services";document.getElementById("serviceMenuTitle").textContent=window.activeSalonCategory==="All"?"All Salon Services":window.activeSalonCategory+" Services";};
- await loadBexSalonCatalog();renderBexSalonCategoryMenu();
+ window.selectSalonServiceCategory=function(category){window.activeSalonCategory=category||"All";paint(window.activeSalonCategory);document.querySelectorAll("#salonCategoryMenu .salon-category-card").forEach(function(btn){btn.setAttribute("aria-pressed",String(bexSalonNorm(btn.dataset.category)===bexSalonNorm(window.activeSalonCategory)));});const heading=document.querySelector(".all-services-heading");if(heading)heading.textContent=window.activeSalonCategory==="All"?"All Salon Services":window.activeSalonCategory+" Services";document.getElementById("serviceMenuTitle").textContent=window.activeSalonCategory==="All"?"All Salon Services":window.activeSalonCategory+" Services";};
+ loadBexSalonCatalog().then(renderBexSalonCategoryMenu);
  const params=new URLSearchParams(window.location.search),requested=(params.get("service")||"").toLowerCase();
  const directMap={facial:{category:"Facial",match:"Rice Extract 10-Step Facial"},manicure:{category:"Mani-Pedi Care",match:"Korean Mani & Pedi"},pedicure:{category:"Mani-Pedi Care",match:"Korean Mani & Pedi"}};
  const target=directMap[requested];
