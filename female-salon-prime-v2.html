@@ -616,6 +616,22 @@ async function loadBexFacialBrandProducts(){
  }catch(error){console.warn("Facial brand names unavailable",error);}
  return defaults.map(item=>({...item,brandProduct:true}));
 }
+function bexSalonCategoryMatches(item,category){
+ const key=bexSalonNorm(category),name=bexSalonNorm(item?.name),cat=bexSalonNorm(item?.category);
+ if(!key||key==="all")return true;
+ const contains=(v,words)=>words.some(word=>v.includes(word));
+ if(key==="o3+ facial"||key==="o3 facial")return contains(name,["o3+","o3 plus"])||contains(cat,["o3+","o3 plus"]);
+ if(key==="korean glow")return contains(name,["korean"])||contains(cat,["korean"]);
+ if(key==="mani-pedi care"||key==="mani pedi care"||key==="mani-pedi"||key==="manicure"||key==="pedicure"){
+  return contains(name,["mani","pedi","manicure","pedicure"])||contains(cat,["mani","pedi","manicure","pedicure"]);
+ }
+ if(key==="bleach & d-tan"||key==="bleach and d-tan"||key==="bleach d-tan")return contains(name,["bleach","d-tan","detan","de-tan"])||contains(cat,["bleach","d-tan","detan","de-tan"]);
+ if(key==="full body services")return contains(name,["full body","body polish","body scrub"])||contains(cat,["full body","body"]);
+ if(key==="clean up")return contains(name,["clean up","cleanup"])||contains(cat,["clean up","cleanup"]);
+ if(key==="threading")return contains(name,["thread"])||contains(cat,["thread"]);
+ if(key==="facial")return contains(name,["facial"])||contains(cat,["facial"]);
+ return name.includes(key)||cat===key||cat.includes(key);
+}
 async function renderSalonProductGallery(category){
  const menu=document.getElementById("salonCategoryMenu");if(!menu)return;
  const renderId=++bexSalonProductRenderId;
@@ -623,16 +639,17 @@ async function renderSalonProductGallery(category){
  if(!panel){panel=document.createElement("section");panel.id="bexSalonProductGallery";panel.className="bex-salon-product-gallery";}
  const heading=document.querySelector(".all-services-heading")||document.getElementById("serviceCards");
  if(heading?.parentNode)heading.parentNode.insertBefore(panel,heading);else menu.insertAdjacentElement("afterend",panel);
- panel.hidden=false;panel.style.setProperty("display","block","important");panel.style.setProperty("visibility","visible","important");
  const selected=String(category||"All").trim(),key=bexSalonNorm(selected);
- if(key!=="facial"){panel.hidden=true;panel.style.setProperty("display","none","important");panel.innerHTML="";return;}
- panel.hidden=false;panel.style.setProperty("display","block","important");
+ panel.hidden=false;panel.style.setProperty("display","block","important");panel.style.setProperty("visibility","visible","important");
  panel.innerHTML='<div class="bex-salon-product-carousel"><button type="button" class="bex-salon-product-arrow" aria-label="Previous products" onclick="document.getElementById(\'bexSalonProductTrack\')?.scrollBy({left:-260,behavior:\'smooth\'})">‹</button><div class="bex-salon-products-grid" id="bexSalonProductTrack"><p class="gender-price-note">Products loading…</p></div><button type="button" class="bex-salon-product-arrow" aria-label="Next products" onclick="document.getElementById(\'bexSalonProductTrack\')?.scrollBy({left:260,behavior:\'smooth\'})">›</button></div>';
  await loadBexSalonCatalog();
  let brands=[];
- if(key==="facial")brands=await loadBexFacialBrandProducts();
+ if(key==="all"||key==="facial")brands=await loadBexFacialBrandProducts();
+ else if(key==="o3+ facial"||key==="o3 facial"){
+  const allBrands=await loadBexFacialBrandProducts();brands=allBrands.filter(item=>bexSalonNorm(item.id)==="o3-plus");
+ }
  if(renderId!==bexSalonProductRenderId)return;
- const regular=bexSalonProductsCache.filter(item=>bexSalonNorm(item.category)===key);
+ const regular=bexSalonProductsCache.filter(item=>bexSalonCategoryMatches(item,selected));
  const visible=[...brands,...regular];
  const track=panel.querySelector("#bexSalonProductTrack");if(!track)return;
  if(!visible.length){track.innerHTML='<p class="gender-price-note">इस Category में अभी कोई Product नहीं जोड़ा गया है।</p>';return;}
@@ -644,6 +661,7 @@ async function renderSalonProductGallery(category){
   return '<article class="bex-salon-product-tile"'+(isBrand?' data-facial-brand="'+bexSalonEscape(item.id)+'"':'')+'><div class="bex-salon-product-photo"><img loading="lazy" decoding="async" src="'+image+'" alt="'+bexSalonEscape(item.name)+'"'+(isBrand?' onerror="this.closest(\'.bex-salon-product-tile\')?.remove()"':'')+'></div><strong>'+bexSalonEscape(item.name)+'</strong></article>';
  }).join("");
 }
+
 
 function renderServices(){
  const serviceBox=document.getElementById("serviceCards");
@@ -678,7 +696,7 @@ function renderServices(){
  categoryMenu.innerHTML=categories.map(c=>'<button class="salon-category-card" data-category="'+c.name+'" type="button" aria-pressed="'+((!activeSalonCategory&&c.name==="All")||activeSalonCategory===c.name)+'" onclick="selectSalonServiceCategory(&quot;'+c.name+'&quot;)"><img loading="lazy" src="https://images.unsplash.com/'+c.img+'?auto=format&fit=crop&w=500&q=80" alt="'+c.alt+'"><span>'+c.name+'</span></button>').join("");
  fetch("https://myjstwbpmbrhaiwytpnq.supabase.co/storage/v1/object/public/bex-website-media/salon-products/categories.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(savedCategories=>{if(!Array.isArray(savedCategories)||!savedCategories.length)return;const imageMap=Object.fromEntries(categories.map(item=>[item.name,item]));const allCategory=categories.find(item=>item.name==="All")||{name:"All",img:"photo-1522337360788-8b13dee7a37e",alt:"All salon services"};categories=[allCategory,...savedCategories.map(name=>({name,img:(imageMap[name]||{}).img||"photo-1522337360788-8b13dee7a37e",alt:name+" category"}))];categoryMenu.innerHTML=categories.map(c=>'<button class="salon-category-card" data-category="'+c.name+'" type="button" aria-pressed="'+((!activeSalonCategory&&c.name==="All")||activeSalonCategory===c.name)+'" onclick="selectSalonServiceCategory(&quot;'+c.name+'&quot;)"><img loading="lazy" src="https://images.unsplash.com/'+c.img+'?auto=format&fit=crop&w=500&q=80" alt="'+c.alt+'"><span>'+c.name+'</span></button>').join("");}).catch(error=>console.warn("Salon categories unavailable",error));
  const servicesHeading=document.querySelector(".all-services-heading");if(servicesHeading)servicesHeading.textContent=(!activeSalonCategory||activeSalonCategory==="All")?"All Salon Services":activeSalonCategory+" Services";
- const visibleServices=(!activeSalonCategory||activeSalonCategory==="All")?salonServices:salonServices.filter(item=>activeSalonCategory==="O3+ Facial"?(item.name==="O3+ Shine & Glow Facial"||item.name==="O3+ Bridal Radiance & Glow Facial"):activeSalonCategory==="Korean Glow"?item.name==="Korean Facial & Sokora Aftercare Duo":activeSalonCategory==="Mani-Pedi Care"?item.category==="Mani-Pedi":item.category===activeSalonCategory);
+ const visibleServices=salonServices.filter(item=>bexSalonCategoryMatches(item,activeSalonCategory||"All"));
  renderSalonProductGallery(activeSalonCategory);
  const showO3Product=false;
  let o3Showcase=document.getElementById("bexO3ProductShowcase");
