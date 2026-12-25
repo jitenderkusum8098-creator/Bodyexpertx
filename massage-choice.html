@@ -34,6 +34,25 @@ hr,.divider{border-color:var(--line)!important}
 img{max-width:100%}
 ::selection{background:#D8B568;color:#101010}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Compact horizontal booking carousels */
+.quick-carousel-wrap{margin:2px 0 8px;padding:0 1px}
+.quick-carousel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px;color:var(--gold2);font-size:14px}
+.quick-carousel-heading span{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+.quick-carousel{display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.quick-carousel::-webkit-scrollbar{display:none}
+.quick-card{flex:0 0 218px;min-width:0;min-height:174px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:15px;text-align:left;text-decoration:none!important;color:var(--text)!important;background:linear-gradient(145deg,#24221d,#171717)!important;border:1px solid #51452f!important;border-radius:17px!important;scroll-snap-align:start;white-space:normal}
+.quick-card:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.quick-kicker{font-size:10px;font-weight:900;letter-spacing:.15em;color:var(--gold2)}
+.quick-title{font-size:27px;letter-spacing:.06em;color:var(--gold2)}
+.quick-desc{font-size:12px;line-height:1.45;color:var(--muted)!important}
+.quick-price{font-size:18px;font-weight:900;color:var(--gold2)}
+.quick-action{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:auto;padding-top:7px;color:var(--gold2)!important;font-size:11px;font-weight:900;letter-spacing:.05em}
+.luxe-quick-card{border-color:#8b7140!important;background:linear-gradient(145deg,#2b2417,#171717)!important}
+.activity-quick-card{min-height:166px;gap:8px}
+.activity-quick-card strong{font-size:15px;line-height:1.35;color:var(--gold2)}
+.activity-quick-card .quick-emoji{font-size:27px}
+.activity-quick-card .quick-action{margin-top:auto}
+@media(max-width:430px){.quick-card{flex-basis:205px;min-height:165px;padding:13px}.quick-carousel-heading{font-size:13px}}
 </style>
 </head>
 <body>
@@ -47,9 +66,33 @@ img{max-width:100%}
       <button class="choice" id="direct">
         <div class="art" aria-hidden="true">🛏️</div><div><h2>सीधे मसाज बुक करें</h2><p>अगर आपको पहले से पता है कि कौन-सी मसाज चाहिए, तो सीधे मौजूदा सेवाओं और बुकिंग पर जाएँ।</p></div>
       </button>
+      <div class="quick-carousel-wrap" aria-label="PRIME और LUXE पैकेज">
+        <div class="quick-carousel-heading"><strong>अपना मसाज पैकेज चुनें</strong><span>← स्वाइप करें →</span></div>
+        <div class="quick-carousel tier-carousel">
+          <a class="quick-card tier-quick-card" href="./massage.html?category=PRIME&source=booking-choice">
+            <span class="quick-kicker">01 · PRIME</span><strong class="quick-title">PRIME</strong>
+            <span class="quick-desc">प्रोफेशनल मसाज · 6 महीने–2 साल अनुभव</span>
+            <span class="quick-price">Starting at ₹699</span><span class="quick-action">EXPLORE PRIME <b>→</b></span>
+          </a>
+          <a class="quick-card tier-quick-card luxe-quick-card" href="./massage.html?category=LUXE&source=booking-choice">
+            <span class="quick-kicker">02 · LUXE</span><strong class="quick-title">LUXE</strong>
+            <span class="quick-desc">प्रीमियम मसाज · 2+ साल अनुभव · विस्तृत रिपोर्ट</span>
+            <span class="quick-price">Starting at ₹1,999</span><span class="quick-action">EXPLORE LUXE <b>→</b></span>
+          </a>
+        </div>
+      </div>
       <button class="choice" id="guided">
         <div class="art" aria-hidden="true">🏃</div><div><h2>गतिविधि के अनुसार मसाज चुनें</h2><p>अपनी गतिविधि या जरूरत चुनें और जानें कि सत्र में किन मांसपेशियों पर ध्यान दिया जा सकता है।</p></div>
       </button>
+      <div class="quick-carousel-wrap activity-carousel-wrap" aria-label="गतिविधि के अनुसार मसाज विकल्प">
+        <div class="quick-carousel-heading"><strong>अपनी जरूरत चुनें</strong><span>← स्वाइप करें →</span></div>
+        <div class="quick-carousel activity-quick-carousel">
+          <button class="quick-card activity-quick-card" type="button" data-need="pain"><span class="quick-emoji">💆</span><strong>दर्द / मांसपेशियों में जकड़न</strong><span class="quick-desc">पीठ, गर्दन, कंधों या पैरों के लिए मार्गदर्शन।</span><span class="quick-action">चुनें <b>→</b></span></button>
+          <button class="quick-card activity-quick-card" type="button" data-need="relax"><span class="quick-emoji">🌿</span><strong>आराम और तनाव से राहत</strong><span class="quick-desc">आरामदायक मसाज अनुभव चुनें।</span><span class="quick-action">चुनें <b>→</b></span></button>
+          <button class="quick-card activity-quick-card" type="button" data-need="sports"><span class="quick-emoji">🏅</span><strong>जिम / खेल गतिविधि के बाद रिकवरी</strong><span class="quick-desc">अपनी एक्टिविटी के अनुसार विकल्प देखें।</span><span class="quick-action">चुनें <b>→</b></span></button>
+          <button class="quick-card activity-quick-card" type="button" data-need="help"><span class="quick-emoji">🧑‍⚕️</span><strong>सही मसाज चुनने में मदद</strong><span class="quick-desc">समझें कि कौन-सा मसाज विकल्प चुनें।</span><span class="quick-action">चुनें <b>→</b></span></button>
+        </div>
+      </div>
     </div>
     <p class="city-note"><strong>सेवा क्षेत्र:</strong> BodyExpertX की यह बुकिंग सुविधा केवल दिल्ली के ग्राहकों के लिए है। बुकिंग से पहले सेवा-पता दिल्ली का होना चाहिए।</p>
   </section>
