@@ -159,6 +159,202 @@ input,select,textarea{font-size:16px;line-height:1.5}
 @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.section-head p{font-size:15px;line-height:1.65}}
 
 </style>
+<style id="bodyexpertx-premium-theme">
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--panel2:#22201b;--gold:#D8B568;--gold2:#E8C982;--text:#F7F4ED;--muted:#BDB8AD;--line:#39342A;--ink:#F7F4ED;--gold-light:#2B261B;--white:#F7F4ED}
+html{background:#101010!important;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(216,181,104,.13),transparent 42%),#101010!important;color:#F7F4ED!important}
+body *{border-color:var(--line)}
+header,nav,.nav,.navbar,.topbar,.site-header,.header,.footer,footer{background:rgba(16,16,16,.97)!important;color:var(--text)!important;border-color:var(--line)!important}
+main,section,article,.section,.container,.wrap,.page,.content,.hero,.hero-content,.hero-section{color:var(--text)}
+h1,h2,h3,h4,h5,h6,.title,.heading{color:var(--gold)!important;letter-spacing:.01em}
+p,li,label,small,.description,.subtitle,.muted,.text-muted{color:var(--muted)}
+a{color:var(--gold)!important;text-decoration-color:rgba(216,181,104,.45)}
+a:hover{color:var(--gold2)!important}
+.card,.service-card,.course-card,.massage-card,.tier-card,.category-card,.panel,.box,.booking-card,.form-card,.review-card,.testimonial,.price-card,.choice-card,.feature-card,.faq-item,.content-card,.modal-content,.dropdown-menu{background:linear-gradient(145deg,#202020,#151515)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+button,.btn,.button,input[type=submit],input[type=button],.cta{background:linear-gradient(135deg,#E8C982,#D8B568)!important;color:#14120D!important;border:1px solid #D8B568!important;border-radius:999px;font-weight:750;box-shadow:0 5px 18px rgba(216,181,104,.12);transition:transform .18s ease,filter .18s ease}
+button:hover,.btn:hover,.button:hover,input[type=submit]:hover,input[type=button]:hover,.cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button.secondary,.btn-secondary,.outline,.ghost,.back-btn{background:#202020!important;color:var(--gold)!important;border:1px solid var(--gold)!important}
+input,select,textarea{background:#171717!important;color:#F7F4ED!important;border:1px solid #494236!important;border-radius:10px}
+input::placeholder,textarea::placeholder{color:#8F897D!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(216,181,104,.45)!important;border-color:var(--gold)!important}
+table,th,td{background:#171717;color:var(--text);border-color:var(--line)!important}
+hr,.divider{border-color:var(--line)!important}
+.badge,.tag,.pill,.eyebrow{background:#2A2418!important;color:var(--gold)!important;border:1px solid #55462A!important}
+img{max-width:100%}
+::selection{background:#D8B568;color:#101010}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<style id="bx-premium-salon-checkout">
+/* Match salon checkout to the BodyExpertX premium black-and-gold billing system */
+#booking .booking-layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:20px;align-items:start;max-width:1080px;margin-inline:auto}
+#booking .booking-layout>.panel,#bookingForm{padding:clamp(17px,3.5vw,27px);border:1px solid #806126;border-radius:23px;background:radial-gradient(ellipse at 8% 0%,#242016 0%,transparent 42%),linear-gradient(145deg,#171717,#0d0d0e);box-shadow:0 16px 38px #0003,inset 0 1px 0 #ffdd8f0c}
+#booking .booking-layout>.panel>h3,#bookingForm>h3{font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,4vw,29px);line-height:1.2;color:#f7d681;margin:0 0 18px}
+#booking #cartItems{display:grid;gap:11px;margin:12px 0 16px}
+#booking #cartItems.cart-empty{display:block;padding:16px;border:1px dashed #5b4a2b;border-radius:15px;color:#c4bcae;background:#121212;font-size:14px;line-height:1.6}
+#booking .cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:15px 13px;border:1px solid #393633;border-radius:17px;background:linear-gradient(140deg,#22201e,#141414);font-size:14px;line-height:1.55;color:#f2eee7}
+#booking .cart-item b{display:inline-block;margin-top:5px;color:#f3ca6c;font-size:20px}
+#booking .cart-item button{min-width:72px;min-height:42px;padding:9px 11px;border:1px solid #8d3b36;border-radius:12px;background:#211514;color:#ffb2a8;font-size:13px;font-weight:800}
+#booking .totals{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #3c3934;color:#e6e0d5;font-size:16px;line-height:1.4}
+#booking .totals span:last-child{color:#f7d681;font-weight:850}
+#booking .status{font-size:13px;line-height:1.55;color:#d7c9a4}
+#bookingForm .field label{font-size:14px;font-weight:750;color:#eee5d1}
+#bookingForm .field input,#bookingForm .field select,#bookingForm .field textarea{min-height:49px;padding:12px 13px;border:1px solid #4e4638;border-radius:11px;background:#141414;color:#f7f2e8;font-size:16px}
+#bookingForm .field input:focus,#bookingForm .field select:focus,#bookingForm .field textarea:focus{border-color:#e0b44d;box-shadow:0 0 0 3px #e0b44d20}
+#bookingForm .btn{border-radius:13px;font-weight:850}
+@media(max-width:760px){#booking .booking-layout{grid-template-columns:minmax(0,1fr);gap:15px}#booking .booking-layout>.panel,#bookingForm{border-radius:20px;padding:17px}#booking .booking-layout>.panel>h3,#bookingForm>h3{font-size:24px}}
+</style>
+<style id="bx-unified-addon-and-salon-cards">
+#addonCards>.addon{display:flex!important;flex-direction:column!important;align-self:stretch!important;min-width:0!important;overflow:hidden!important;border:2px solid #c6a34a!important;border-radius:19px!important;background:linear-gradient(155deg,#19191b,#101012)!important;color:#f7f3e8!important;box-shadow:0 8px 22px #0005!important;padding:15px!important}
+#addonCards>.addon>img{display:block!important;width:calc(100% + 30px)!important;max-width:none!important;height:150px!important;flex:0 0 150px!important;object-fit:cover!important;border-radius:0!important;margin:-15px -15px 14px!important}
+#addonCards>.addon>.tag{display:inline-flex!important;align-self:flex-start!important;padding:5px 8px!important;margin:0 0 8px!important;border:1px solid #7c6025!important;border-radius:999px!important;background:#19150c!important;color:#e8c35c!important;font-size:10px!important;line-height:1.4!important;font-weight:900!important}
+#addonCards>.addon>h3{margin:0 0 9px!important;color:#fff!important;font-size:20px!important;line-height:1.3!important}
+#addonCards>.addon>p{margin:0 0 12px!important;color:#d4cfc4!important;font-size:13px!important;line-height:1.6!important}
+#addonCards>.addon>div[style*="color:var(--gold2)"]{margin:0 0 12px!important;color:#f2c75b!important;font-size:22px!important;font-weight:900!important}
+#addonCards>.addon>button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:44px!important;margin-top:auto!important;padding:10px 14px!important;border:1px solid #e8c46d!important;border-radius:999px!important;background:linear-gradient(135deg,#f8e5b8,#e4bd67)!important;color:#21190b!important;font-size:13px!important;font-weight:900!important}
+#serviceCards>.service:not(.bx-massage-card){display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important;border:2px solid #c6a34a!important;border-radius:19px!important;background:linear-gradient(155deg,#19191b,#101012)!important;color:#f7f3e8!important;box-shadow:0 8px 22px #0005!important}
+#serviceCards>.service:not(.bx-massage-card)>img{display:block!important;width:100%!important;height:150px!important;flex:0 0 150px!important;object-fit:cover!important;border-radius:0!important;margin:0 0 0!important}
+#serviceCards>.service:not(.bx-massage-card)>.service-body{display:flex!important;flex:1!important;flex-direction:column!important;padding:15px!important;color:#f7f3e8!important}
+#serviceCards>.service:not(.bx-massage-card) .tag{color:#e8c35c!important;font-size:10px!important;font-weight:900!important}
+#serviceCards>.service:not(.bx-massage-card) h3{font-size:20px!important;color:#fff!important;line-height:1.3!important}
+#serviceCards>.service:not(.bx-massage-card) p{font-size:13px!important;line-height:1.6!important;color:#d4cfc4!important}
+#serviceCards>.service:not(.bx-massage-card) .price-choice{border:1px solid #695020!important;border-radius:14px!important;background:linear-gradient(145deg,#241d0e,#171511)!important;color:#eee5d2!important}
+#serviceCards>.service:not(.bx-massage-card) .price-choice b{color:#f2c75b!important}
+#serviceCards>.service:not(.bx-massage-card) .btn,#addonCards>.addon .btn{border-radius:999px!important}
+@media(max-width:560px){
+#addonCards>.addon{padding:20px!important;border-width:3px!important;border-radius:25px!important}
+#addonCards>.addon>img{width:calc(100% + 40px)!important;height:clamp(230px,65vw,300px)!important;flex-basis:auto!important;margin:-20px -20px 17px!important}
+#addonCards>.addon>.tag{font-size:11px!important;margin-bottom:10px!important}
+#addonCards>.addon>h3{font-size:25px!important}
+#addonCards>.addon>p{font-size:16px!important;line-height:1.65!important}
+#addonCards>.addon>button{min-height:52px!important;font-size:15px!important}
+#serviceCards>.service:not(.bx-massage-card)>img{height:clamp(230px,65vw,300px)!important;flex-basis:auto!important}
+#serviceCards>.service:not(.bx-massage-card)>.service-body{padding:20px!important}
+#serviceCards>.service:not(.bx-massage-card) h3{font-size:25px!important}
+#serviceCards>.service:not(.bx-massage-card) p{font-size:16px!important;line-height:1.65!important}
+}
+</style>
+<style id="bx-compact-gold-cards-final-20261012">
+/* FINAL CARD FIX: override conflicting earlier mobile rules */
+#serviceCards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important}
+#serviceCards>.bx-massage-card,#serviceCards>.service:not(.bx-massage-card){
+  min-width:0!important;max-width:100%!important;overflow:hidden!important;
+  border:2px solid #c6a34a!important;border-radius:21px!important;
+  background:linear-gradient(155deg,#19191b,#101012)!important;color:#f7f3e8!important;
+  box-shadow:0 7px 20px #0006!important
+}
+#serviceCards>.bx-massage-card>.bx-massage-photo,#serviceCards>.service:not(.bx-massage-card)>img{
+  display:block!important;width:100%!important;height:155px!important;min-height:155px!important;max-height:155px!important;
+  flex:0 0 155px!important;object-fit:cover!important;overflow:hidden!important
+}
+#serviceCards>.bx-massage-card>.bx-massage-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#serviceCards>.bx-massage-card .bx-massage-body,#serviceCards>.service:not(.bx-massage-card)>.service-body{
+  min-width:0!important;padding:13px!important;display:flex!important;flex-direction:column!important;gap:0!important
+}
+#serviceCards .bx-massage-body>.tag,#serviceCards .bx-massage-body .tag{font-size:10px!important;line-height:1.35!important;margin:0 0 7px!important;padding:3px 6px!important}
+#serviceCards .bx-massage-body h3,#serviceCards>.service:not(.bx-massage-card) h3{
+  margin:0 0 7px!important;font-size:21px!important;line-height:1.22!important;color:#fff!important
+}
+#serviceCards .bx-massage-desc,#serviceCards>.service:not(.bx-massage-card) p{
+  margin:0 0 10px!important;font-size:13px!important;line-height:1.45!important;color:#d4cfc4!important
+}
+#serviceCards .bx-view-details{
+  display:flex!important;width:100%!important;min-height:48px!important;height:auto!important;
+  align-items:center!important;justify-content:center!important;margin:0 0 10px!important;padding:9px 10px!important;
+  border-radius:999px!important;font-size:15px!important;line-height:1.25!important;font-weight:900!important
+}
+#serviceCards .bx-duration-heading{font-size:15px!important;line-height:1.25!important;margin:0 0 9px!important;gap:7px!important}
+#serviceCards .bx-massage-prices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#serviceCards .bx-massage-prices .price-choice{
+  min-width:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;
+  gap:7px!important;padding:10px 9px!important;border-radius:14px!important;border:1px solid #8a6b2a!important;border-top:3px solid #d6b452!important;
+  background:linear-gradient(145deg,#211d14,#141311)!important;color:#eee5d2!important
+}
+#serviceCards .bx-session-top{font-size:10px!important;line-height:1.25!important}
+#serviceCards .bx-session-duration{font-size:13px!important;line-height:1.2!important}
+#serviceCards .bx-session-duration small{font-size:10px!important}
+#serviceCards .bx-massage-prices .price-choice b{font-size:20px!important;line-height:1.15!important;color:#f2c75b!important}
+#serviceCards .bx-massage-prices .price-choice .btn{width:100%!important;min-height:39px!important;padding:8px 7px!important;font-size:11px!important;line-height:1.2!important;border-radius:10px!important;white-space:normal!important}
+#serviceCards .bx-massage-benefits,#serviceCards .bx-key-benefits,#serviceCards .key-benefits,#serviceCards .service-benefits,#serviceCards .included-items{display:none!important}
+#addonCards>.addon,#narnaulPainServices>.addon{
+  padding:13px!important;border:2px solid #c6a34a!important;border-radius:18px!important;background:linear-gradient(155deg,#19191b,#101012)!important
+}
+#addonCards>.addon>img,#narnaulPainServices>.addon>img{
+  width:calc(100% + 26px)!important;height:145px!important;min-height:145px!important;max-height:145px!important;flex:0 0 145px!important;object-fit:cover!important;margin:-13px -13px 11px!important
+}
+#addonCards>.addon>h3,#narnaulPainServices>.addon>h3{font-size:19px!important;line-height:1.25!important;margin:0 0 7px!important}
+#addonCards>.addon>p,#narnaulPainServices>.addon>p{font-size:13px!important;line-height:1.45!important;margin:0 0 9px!important}
+#addonCards>.addon>button,#narnaulPainServices>.addon>button{min-height:42px!important;font-size:13px!important}
+@media(max-width:850px){
+ #serviceCards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ #serviceCards>.bx-massage-card>.bx-massage-photo,#serviceCards>.service:not(.bx-massage-card)>img{height:145px!important;min-height:145px!important;max-height:145px!important;flex-basis:145px!important}
+}
+@media(max-width:560px){
+ #serviceCards{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ #serviceCards>.bx-massage-card,#serviceCards>.service:not(.bx-massage-card){border-width:2px!important;border-radius:21px!important}
+ #serviceCards>.bx-massage-card>.bx-massage-photo,#serviceCards>.service:not(.bx-massage-card)>img{height:155px!important;min-height:155px!important;max-height:155px!important;flex:0 0 155px!important}
+ #serviceCards>.bx-massage-card .bx-massage-body,#serviceCards>.service:not(.bx-massage-card)>.service-body{padding:13px!important}
+ #serviceCards .bx-massage-body h3,#serviceCards>.service:not(.bx-massage-card) h3{font-size:21px!important}
+ #serviceCards .bx-view-details{min-height:48px!important;font-size:15px!important;margin-bottom:10px!important}
+ #serviceCards .bx-massage-prices .price-choice{padding:10px 9px!important}
+ #serviceCards .bx-massage-prices .price-choice b{font-size:20px!important}
+ #addonCards>.addon>img,#narnaulPainServices>.addon>img{height:145px!important;min-height:145px!important;max-height:145px!important}
+}
+@media(max-width:360px){
+ #serviceCards .bx-massage-body h3,#serviceCards>.service:not(.bx-massage-card) h3{font-size:19px!important}
+ #serviceCards .bx-massage-prices .price-choice{padding:8px 6px!important}
+ #serviceCards .bx-massage-prices .price-choice b{font-size:18px!important}
+ #serviceCards .bx-massage-prices .price-choice .btn{font-size:10px!important}
+}
+</style>
+<style id="bex-salon-massage-location-css">
+.bex-location-panel{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px;margin-top:12px;border:1px solid #c6a45b;border-radius:14px;background:linear-gradient(135deg,#111214,#242529);color:#fff}
+.bex-location-panel strong{font-size:17px;font-weight:900;color:#f0d99a}
+.bex-location-panel .hint{color:#e0e3e8;font-size:14px;line-height:1.55;margin:4px 0}
+.bex-location-btn{background:linear-gradient(120deg,#f1d58f,#c6a45b)!important;color:#171717!important;border:1px solid #b38e42!important;font-weight:800!important;min-height:44px;width:100%;padding:10px!important;white-space:normal!important}
+.bex-location-panel.location-set{border-color:#1f9d62;background:linear-gradient(135deg,#10271d,#1a392b)}
+.bex-location-panel.location-set strong{color:#a8f0c8}
+#detectedZoneCard{display:none;margin-top:10px;padding:10px 12px;border:1px solid var(--gold);border-radius:12px;color:var(--text);background:rgba(216,181,104,.08)}
+#detectedZoneCard.zone-detected{display:block;border-color:#1f9d62}
+@media(min-width:700px){.bex-location-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.bex-location-btn{width:auto;min-width:210px}}
+</style>
+<style id="standaloneSalonTier">#categories,#tierChooser{display:none!important}#services,#add-ons,#booking{display:block!important}</style>
+<style id="bex-universal-cart-system">
+#cartItems{display:grid;gap:12px}
+#cartItems .bex-universal-cart-row{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:14px 13px;border:1px solid var(--line,#45413a);border-radius:15px;background:var(--panel,rgba(255,255,255,.025));min-width:0;box-sizing:border-box}
+#cartItems .bex-universal-cart-info{display:grid;gap:4px;min-width:0;color:inherit}
+#cartItems .bex-universal-cart-info strong{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+#cartItems .bex-universal-cart-info small{font-size:13px;line-height:1.35;color:var(--muted,#b8b1a5)}
+#cartItems .bex-universal-cart-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+#cartItems .bex-universal-line-total{font-size:19px;line-height:1.2;color:var(--gold2,#e8c879);font-weight:800}
+#cartItems .bex-universal-qty{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:116px;min-width:116px;max-width:116px;padding:4px;border:1px solid var(--gold,#b99442);border-radius:999px;background:#211d14;box-sizing:border-box}
+#cartItems .bex-universal-qty button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;max-width:28px;flex:0 0 28px;padding:0;border:0;border-radius:50%;background:#e9c879;color:#17130a;font-size:19px;font-weight:900;line-height:1;cursor:pointer}
+#cartItems .bex-universal-qty span{flex:1;min-width:16px;text-align:center;color:#f3d78f;font-size:16px;font-weight:800}
+@media(max-width:360px){#cartItems .bex-universal-cart-row{padding:12px 9px}#cartItems .bex-universal-cart-bottom{gap:7px}#cartItems .bex-universal-qty{width:106px;min-width:106px;max-width:106px;gap:4px}}
+</style>
+<style id="bex-prime-luxe-two-column-mobile">
+@media(max-width:560px){
+ .category-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch}
+ .category-grid>.category-card{min-width:0!important;width:100%!important;min-height:0!important;height:auto!important;padding:12px!important;border-radius:15px!important;overflow-wrap:anywhere}
+ .category-grid>.category-card .category-number{font-size:9px!important;letter-spacing:.1em!important;line-height:1.25}
+ .category-grid>.category-card h2{font-size:clamp(21px,6vw,27px)!important;line-height:1.05!important;margin:9px 0 7px!important}
+ .category-grid>.category-card p{font-size:10px!important;line-height:1.35!important;margin:0 0 9px!important;overflow-wrap:anywhere}
+ .category-grid>.category-card .category-price{font-size:13px!important;line-height:1.3!important;margin-top:auto}
+ .category-grid>.category-card .category-select{font-size:9px!important;letter-spacing:.04em!important;padding:9px 7px!important;margin-top:10px!important;white-space:normal!important}
+ .category-grid>.category-card .tier-feature-list{padding-left:0!important;margin:8px 0!important}
+ .category-grid>.category-card .tier-feature-list li{font-size:10px!important;line-height:1.3!important;margin:6px 0!important;gap:5px!important}
+ .category-grid>.category-card .tier-feature-list small{font-size:9px!important}
+ .category-grid>.category-card .feature-icon{width:20px!important;height:20px!important;flex:0 0 20px!important;font-size:11px!important}
+ #tierChooser .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #tierChooser .category-card{min-width:0!important;width:100%!important;padding:12px!important;min-height:0!important;height:auto!important}
+}
+@media(max-width:360px){
+ .category-grid{gap:7px!important}
+ .category-grid>.category-card{padding:9px!important}
+ .category-grid>.category-card h2{font-size:20px!important}
+ .category-grid>.category-card p,.category-grid>.category-card .tier-feature-list li{font-size:9px!important}
+}
+</style>
+
 
 <style>
 
