@@ -738,6 +738,21 @@ const salonDetailContent={
  "Full Arms + Full Legs + Underarms Waxing":{included:["Full arms waxing","Full legs waxing","Underarms waxing"]},
  "Full Arms, Underarms & Full Legs":{included:["Full arms waxing","Underarms waxing","Full legs waxing"]}
 };
+const BEX_SALON_PRODUCT_META="https://myjstwbpmbrhaiwytpnq.supabase.co/storage/v1/object/public/bex-website-media/salon-products/products.json";
+let bexSalonProductsCache=[];
+async function renderSalonProductGallery(category){
+ const menu=document.getElementById("salonCategoryMenu");if(!menu)return;
+ let panel=document.getElementById("bexSalonProductGallery");
+ if(!panel){panel=document.createElement("section");panel.id="bexSalonProductGallery";panel.className="bex-salon-product-gallery";menu.insertAdjacentElement("afterend",panel);}
+ panel.hidden=false;panel.style.display="block";
+ panel.innerHTML='<div class="bex-facial-brand-head"><h3>Salon Products</h3><span>Products</span></div><div class="bex-salon-products-grid"><p class="gender-price-note">Products loading…</p></div>';
+ try{const response=await fetch(BEX_SALON_PRODUCT_META+"?v="+Date.now());const data=response.ok?await response.json():[];bexSalonProductsCache=Array.isArray(data)?data:[]}catch(error){console.warn("Salon products could not load",error);bexSalonProductsCache=[]}
+ const visible=(!category||category==="All")?bexSalonProductsCache:bexSalonProductsCache.filter(item=>item.category===category);
+ const grid=panel.querySelector(".bex-salon-products-grid");
+ if(!visible.length){panel.hidden=true;panel.style.display="none";return}
+ panel.hidden=false;panel.style.display="block";
+ grid.innerHTML=visible.map(item=>'<article class="bex-salon-product-tile"><div class="bex-salon-product-photo"><img class="bex-facial-brand-uploaded" loading="lazy" decoding="async" src="https://myjstwbpmbrhaiwytpnq.supabase.co/storage/v1/object/public/bex-website-media/salon-products/'+encodeURIComponent(item.id)+'.webp?v='+encodeURIComponent(item.updated_at||item.id)+'" alt="'+String(item.name||"Salon product").replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"></div><strong>'+String(item.name||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</strong></article>').join("");
+}
 function renderServices(){
  const serviceBox=document.getElementById("serviceCards");
  const addonBox=document.getElementById("addonCards");
@@ -770,7 +785,8 @@ function renderServices(){
  serviceBox.classList.remove("salon-filtered");serviceBox.style.setProperty("display","grid","important");
  categoryMenu.innerHTML=categories.map(c=>'<button class="salon-category-card" data-category="'+c.name+'" type="button" aria-pressed="'+((!activeSalonCategory&&c.name==="All")||activeSalonCategory===c.name)+'" onclick="selectSalonServiceCategory(&quot;'+c.name+'&quot;)"><img loading="lazy" src="https://images.unsplash.com/'+c.img+'?auto=format&fit=crop&w=500&q=80" alt="'+c.alt+'"><span>'+c.name+'</span></button>').join("");
  const visibleServices=(!activeSalonCategory||activeSalonCategory==="All")?salonServices:salonServices.filter(item=>activeSalonCategory==="O3+ Facial"?(item.name==="O3+ Shine & Glow Facial"||item.name==="O3+ Bridal Radiance & Glow Facial"):activeSalonCategory==="Korean Glow"?item.name==="Korean Facial & Sokora Aftercare Duo":activeSalonCategory==="Mani-Pedi Care"?item.category==="Mani-Pedi":item.category===activeSalonCategory);
- const showO3Product=activeSalonCategory==="Facial";
+ renderSalonProductGallery(activeSalonCategory);
+ const showO3Product=false;
  let o3Showcase=document.getElementById("bexO3ProductShowcase");
  if(!o3Showcase){o3Showcase=document.createElement("section");o3Showcase.id="bexO3ProductShowcase";o3Showcase.className="bex-facial-brand-view";categoryMenu.insertAdjacentElement("afterend",o3Showcase);}
  o3Showcase.hidden=!showO3Product;
@@ -1362,6 +1378,8 @@ body:has(#bexO3ProductShowcase:not([hidden])) .category-section,
 body:has(#bexO3ProductShowcase:not([hidden])) #services,
 body:has(#bexO3ProductShowcase:not([hidden])) #serviceCards{background:#000!important}
 body:has(#bexO3ProductShowcase:not([hidden])) .bex-facial-brand-view{background:#000!important}
+
+.bex-salon-product-gallery{margin:24px 0 30px;background:#000!important;color:#f2d58c}.bex-salon-products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.bex-salon-product-tile{min-width:0;text-align:center;color:#f2d58c}.bex-salon-product-photo{width:100%;aspect-ratio:1/1;background:transparent;border:1px solid rgba(211,178,91,.45);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.bex-salon-product-photo img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}.bex-salon-product-tile strong{display:block;font-size:15px;line-height:1.35;padding:9px 3px 0}
 </style>
 
 
