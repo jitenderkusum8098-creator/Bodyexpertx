@@ -1275,6 +1275,22 @@ article.service .bx-massage-photo img {
   }
 }
 </style>
+
+<style id="bx-hero-carousel-top-layout">
+/* Full-width hero carousel first, on a clean plain dark backdrop */
+.bx-hero-v3{background:#090909!important;background-image:none!important;padding:0 0 26px!important}
+.bx-hero-v3 .bx-hero-v3-glow{display:none!important}
+.bx-hero-v3-inner{width:min(1180px,92%)!important;display:flex!important;flex-direction:column!important;gap:26px!important;padding:26px 0 18px!important}
+.bx-hero-v3-visual{order:-1!important;width:100%!important;max-width:100%!important;justify-self:stretch!important;padding:0!important}
+.bx-v3-image-frame{width:100%!important;max-width:100%!important;height:clamp(260px,48vw,520px)!important;border-radius:18px!important;background:#111!important;box-shadow:none!important;overflow:hidden!important}
+.bx-v3-image-frame img,.bx-v3-image-frame video,.bx-v3-image-frame .bx-home-hero-media{width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important;padding:0!important;background:#090909!important;display:block!important}
+.bx-hero-v3-copy{width:100%!important;max-width:900px!important;margin:0 auto!important;text-align:center!important;padding:0!important}
+.bx-hero-v3 .bx-hero-v3-copy p{margin-left:auto!important;margin-right:auto!important}
+.bx-v3-proof,.bx-v3-actions{justify-content:center!important}
+.bx-v3-image-caption{display:none!important}
+@media(max-width:620px){.bx-hero-v3-inner{width:100%!important;gap:20px!important;padding:14px 0 16px!important}.bx-v3-image-frame{height:clamp(250px,76vw,390px)!important;border-radius:0!important;border-left:0!important;border-right:0!important}.bx-hero-v3-copy{width:90%!important}.bx-hero-v3 .bx-hero-v3-copy h1{font-size:clamp(38px,10vw,54px)!important}.bx-v3-proof{justify-content:center!important}.bx-v3-actions{display:grid!important;grid-template-columns:1fr 1fr!important}}
+</style>
+
 </head>
 <body>
 <header class="header"><div class="wrap nav">
@@ -2015,17 +2031,23 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     .select("id,section,title,description,media_type,storage_path,sort_order,created_at")
     .eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
    if(error)throw error;
-   const heroItems=(data||[]).filter(x=>x.section==="hero"&&x.media_type==="image"&&x.storage_path);
+   const heroItems=(data||[]).filter(x=>x.section==="hero"&&["image","video"].includes(String(x.media_type||"").toLowerCase())&&x.storage_path);
    const hero=document.getElementById("bxHomeHeroCarousel");
    if(hero&&heroItems.length){
-    const heroImg=hero.querySelector(":scope > img");
     const dots=hero.querySelector("#bxHomeHeroDots");
     let heroIndex=0,heroTimer=null;
     const showHero=(next)=>{
      heroIndex=(next+heroItems.length)%heroItems.length;
-     const item=heroItems[heroIndex];
-     if(heroImg){heroImg.classList.add("bx-hero-fading");heroImg.src=mediaUrl(client,item);heroImg.alt=item.title||"BodyExpertX premium service";heroImg.onload=()=>heroImg.classList.remove("bx-hero-fading");}
-     if(dots){dots.replaceChildren();heroItems.forEach((entry,i)=>{const dot=document.createElement("button");dot.type="button";dot.className="bx-home-hero-dot";dot.setAttribute("aria-label","Show photo "+(i+1));dot.setAttribute("aria-current",String(i===heroIndex));dot.addEventListener("click",()=>{showHero(i);restartHero()});dots.append(dot)})}
+     const item=heroItems[heroIndex],url=mediaUrl(client,item);
+     let media=hero.querySelector(":scope > img, :scope > video");
+     if(String(item.media_type).toLowerCase()==="video"){
+      if(!media||media.tagName!=="VIDEO"){const video=document.createElement("video");video.className="bx-home-hero-media";video.muted=true;video.loop=true;video.autoplay=true;video.playsInline=true;video.controls=true;video.setAttribute("aria-label",item.title||"BodyExpertX hero video");if(media)media.replaceWith(video);else hero.insertBefore(video,hero.firstChild);media=video;}
+      media.pause();media.src=url;media.load();media.play().catch(()=>{});
+     }else{
+      if(!media||media.tagName!=="IMG"){const img=document.createElement("img");img.className="bx-home-hero-media";img.alt=item.title||"BodyExpertX premium service";if(media)media.replaceWith(img);else hero.insertBefore(img,hero.firstChild);media=img;}
+      media.classList.add("bx-hero-fading");media.src=url;media.alt=item.title||"BodyExpertX premium service";media.onload=()=>media.classList.remove("bx-hero-fading");
+     }
+     if(dots){dots.replaceChildren();heroItems.forEach((entry,i)=>{const dot=document.createElement("button");dot.type="button";dot.className="bx-home-hero-dot";dot.setAttribute("aria-label","Show hero media "+(i+1));dot.setAttribute("aria-current",String(i===heroIndex));dot.addEventListener("click",()=>{showHero(i);restartHero()});dots.append(dot)})}
     };
     const restartHero=()=>{if(heroTimer)clearInterval(heroTimer);if(heroItems.length>1)heroTimer=setInterval(()=>showHero(heroIndex+1),5200)};
     hero.querySelectorAll("[data-hero-dir]").forEach(btn=>btn.addEventListener("click",()=>{showHero(heroIndex+Number(btn.dataset.heroDir));restartHero()}));
