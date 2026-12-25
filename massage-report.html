@@ -9,16 +9,16 @@
 <style>
 :root{color-scheme:dark;--gold:#e5c36d;--gold2:#bd8c2b;--ink:#090909;--panel:#171717;--muted:#c8c1b3;--line:#6f5424}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#211a0c 0%,#101010 48%,#080808 100%);color:#f6f0e2;font-family:Inter,system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;line-height:1.65}
-a{color:inherit}.bex-header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blur(12px);border-bottom:1px solid #6b501b}.bex-nav{width:min(1100px,92%);margin:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.bex-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font-weight:950;letter-spacing:.05em;font-size:clamp(17px,3vw,23px)}.bex-mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:29px;line-height:1}.bex-back{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--gold2);border-radius:999px;text-decoration:none;color:#17120a;background:linear-gradient(135deg,#f3d879,#c99728);font-size:13px;font-weight:850}
+a{color:inherit}.bex-header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blur(12px);border-bottom:1px solid #6b501b}.bex-nav{width:min(1100px,92%);margin:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.bex-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font-weight:950;letter-spacing:.05em;font-size:clamp(17px,3vw,23px)}.bex-mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:29px;line-height:1}.bex-nav-actions{display:flex;align-items:center;gap:9px}.bex-language{min-width:48px;padding:10px 13px;border:1px solid var(--gold2);border-radius:999px;background:#171717;color:var(--gold);font-weight:900;cursor:pointer}.bex-back{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--gold2);border-radius:999px;text-decoration:none;color:#17120a;background:linear-gradient(135deg,#f3d879,#c99728);font-size:13px;font-weight:850}
 main{width:min(900px,92%);margin:0 auto;padding:40px 0 64px}.eyebrow{text-align:center;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.2em}.hero{text-align:center;margin-bottom:28px}.hero h1{margin:8px 0 10px;color:#f0d58e;font-size:clamp(30px,6vw,48px);line-height:1.18}.hero p{max-width:690px;margin:0 auto;color:#c9c2b6;font-size:clamp(14px,2.5vw,17px)}
 .report-card{position:relative;overflow:hidden;padding:clamp(18px,4vw,32px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#1a1a1a,#0d0f12);box-shadow:0 18px 48px #0008}.report-card:before{content:"";position:absolute;inset:7px;border:1px solid #8a692e;border-radius:14px;pointer-events:none;opacity:.55}.card-head{position:relative;text-align:center;margin-bottom:22px}.card-head .brandline{color:var(--gold);font-size:12px;font-weight:950;letter-spacing:.16em}.card-head h2{margin:7px 0;color:#f0d58e;font-family:Georgia,serif;font-size:clamp(23px,4.8vw,34px)}.card-head p{margin:0 auto;max-width:620px;color:var(--muted);font-size:14px}
 .benefits{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px}.benefit{display:flex;align-items:flex-start;gap:12px;padding:16px 14px;border:1px solid #57431f;border-radius:13px;background:linear-gradient(115deg,#211b10,#11161b)}.number{flex:0 0 34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#f4d88d;font-size:12px;font-weight:950}.benefit h3{margin:0 0 5px;color:#f1d17b;font-size:15px;line-height:1.4}.benefit p{margin:0;color:#d0cabe;font-size:13px;line-height:1.6}
 .included{position:relative;margin-top:25px;padding:18px;border:1px solid #57431f;border-radius:14px;background:#101010}.included h2{margin:0 0 10px;color:var(--gold);font-size:19px}.included ul{margin:0;padding-left:20px;color:#d4cec1;font-size:14px}.included li{margin:6px 0}.disclaimer{position:relative;margin:20px 0 0;padding:13px 15px;border-left:3px solid var(--gold2);background:#201a0e;color:#c8c1b3;font-size:12px;line-height:1.6}.bottom{text-align:center;margin-top:25px}.bottom a{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:13px 23px;border:1px solid var(--gold2);border-radius:999px;background:linear-gradient(135deg,#f3d879,#c99728);color:#17120a;text-decoration:none;font-weight:900}
-@media(max-width:620px){main{padding:28px 0 46px}.bex-nav{min-height:64px}.bex-mark{width:36px;height:36px;font-size:25px}.benefits{grid-template-columns:1fr;gap:9px}.benefit{padding:13px}.benefit p{font-size:13px}.report-card{padding:20px 14px}.included{padding:15px}}
+@media(max-width:620px){.bex-nav-actions{gap:6px}.bex-back{padding:9px 11px;font-size:12px}.bex-language{padding:9px 11px}main{padding:28px 0 46px}.bex-nav{min-height:64px}.bex-mark{width:36px;height:36px;font-size:25px}.benefits{grid-template-columns:1fr;gap:9px}.benefit{padding:13px}.benefit p{font-size:13px}.report-card{padding:20px 14px}.included{padding:15px}}
 </style>
 </head>
 <body>
-<header class="bex-header"><nav class="bex-nav"><a class="bex-brand" href="massage.html"><span class="bex-mark">X</span><span>BODYEXPERTX</span></a><a class="bex-back" href="massage.html">← वापस जाएँ</a></nav></header>
+<header class="bex-header"><nav class="bex-nav"><a class="bex-brand" href="massage.html"><span class="bex-mark">X</span><span>BODYEXPERTX</span></a><div class="bex-nav-actions"><button class="bex-language" id="bexLanguageToggle" type="button" aria-label="Switch language">EN</button><a class="bex-back" id="bexBackLink" href="massage.html">← वापस जाएँ</a></div></nav></header>
 <main>
  <section class="hero"><div class="eyebrow">BODYEXPERTX · LUXE WELLNESS</div><h1>Massage Report के फायदे</h1><p>हर सेशन के बाद आपकी स्थिति, अनुभव और बदलाव को समझने के लिए एक आसान और व्यवस्थित रिकॉर्ड।</p></section>
  <section class="report-card" aria-labelledby="report-benefits-title">
@@ -36,5 +36,54 @@ main{width:min(900px,92%);margin:0 auto;padding:40px 0 64px}.eyebrow{text-align:
  </section>
  <div class="bottom"><a href="massage.html#massageComparison">✦ PRIME vs LUXE देखें →</a></div>
 </main>
+
+<script>
+(function(){
+ const translations=[
+  ['#bexBackLink','← Go Back'],
+  ['.hero h1','Massage Report Benefits'],
+  ['.hero p','A clear, organized record to help you understand your condition, experience and changes after every session.'],
+  ['.card-head h2','Your Massage Progress Report'],
+  ['.card-head p','The report records customer feedback and the therapist’s session observations, making it easier to understand changes over time.'],
+  ['.benefit:nth-child(1) h3','Pain Change Record'],
+  ['.benefit:nth-child(1) p','A comparison of the pain level reported by the customer before and after the massage, helping track changes in comfort.'],
+  ['.benefit:nth-child(2) h3','Muscle Condition'],
+  ['.benefit:nth-child(2) p','Details of areas where muscle tightness or tension was noticed and how it changed after the session.'],
+  ['.benefit:nth-child(3) h3','Progress After Every Session'],
+  ['.benefit:nth-child(3) p','Compare previous and current reports to track changes in pain, tension and the customer’s experience.'],
+  ['.benefit:nth-child(4) h3','Body Movement and Flexibility'],
+  ['.benefit:nth-child(4) p','Where appropriate, a record of changes in comfortable movement and stretching experience in the neck, shoulders or other areas.'],
+  ['.benefit:nth-child(5) h3','Relaxation and Stress'],
+  ['.benefit:nth-child(5) p','A record of how relaxed the customer felt after the session and any changes in feelings of heaviness or tension.'],
+  ['.benefit:nth-child(6) h3','Next Session Guidance'],
+  ['.benefit:nth-child(6) p','Based on the therapist’s observations, guidance on areas to focus on next and when reassessment may be useful.'],
+  ['.included h2','What Does the Report Include?'],
+  ['.included li:nth-child(1)','Session date and massage service name'],
+  ['.included li:nth-child(2)','Customer-reported pain level — before and after the massage'],
+  ['.included li:nth-child(3)','Areas of tight or tense muscles noted by the therapist'],
+  ['.included li:nth-child(4)','Customer feedback and changes noticed after the session'],
+  ['.included li:nth-child(5)','General wellness suggestions for the next session'],
+  ['.disclaimer','Please note: This is a wellness and massage progress report, not a medical examination, diagnosis or substitute for treatment. It is based on customer feedback and therapist observations. Results may vary from person to person.'],
+  ['.bottom a','✦ View PRIME vs LUXE →']
+ ];
+ const button=document.getElementById('bexLanguageToggle');
+ let language='hi';
+ translations.forEach(([selector,en])=>{
+  const el=document.querySelector(selector);
+  if(el){el.dataset.hi=el.textContent;el.dataset.en=en;}
+ });
+ button.addEventListener('click',()=>{
+  language=language==='hi'?'en':'hi';
+  translations.forEach(([selector])=>{
+   const el=document.querySelector(selector);
+   if(el)el.textContent=el.dataset[language];
+  });
+  document.documentElement.lang=language;
+  button.textContent=language==='hi'?'EN':'हिंदी';
+  button.setAttribute('aria-label',language==='hi'?'Switch to English':'हिंदी में बदलें');
+  document.title=language==='hi'?'Massage Report के फायदे | BodyExpertX':'Massage Report Benefits | BodyExpertX';
+ });
+})();
+</script>
 </body>
 </html>
