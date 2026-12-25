@@ -567,7 +567,7 @@ const BEX_SALON_CATEGORY_IMAGES={
  "threading":"https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=500&q=80",
  "clean up":"https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=500&q=80"
 };
-function bexSalonNorm(value){return String(value||"").trim().toLowerCase().replace(/\\s+/g," ");}
+function bexSalonNorm(value){return String(value||"").trim().toLowerCase().replace(/\s+/g," ");}
 function bexSalonEscape(value){return String(value||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 async function loadBexSalonCatalog(){
  if(!bexSalonProductsPromise)bexSalonProductsPromise=(async()=>{
