@@ -111,6 +111,168 @@ hr{border-color:#39342A!important}
  #screen-start .title{font-size:clamp(13px,4.25vw,18px);white-space:nowrap}
 }
 </style>
+
+<style id="bex-unified-prime-luxe-layout">
+/* One consistent PRIME / LUXE presentation across BodyExpertX */
+#tierChooser .category-grid,
+#tierChooser .packages,
+#screen-package .packages,
+#screen-runfit-package .runfit-packages{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:12px!important;
+}
+#tierChooser .category-card,
+#screen-package .package,
+#screen-runfit-package .runfit-tier{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:100%!important;
+ height:100%!important;
+ padding:clamp(12px,2.5vw,22px)!important;
+ border-radius:18px!important;
+ text-align:left!important;
+ overflow-wrap:anywhere!important;
+}
+#tierChooser .category-card .category-number,
+#screen-package .package .tier-kicker,
+#screen-runfit-package .runfit-tier .tier-kicker{
+ font-size:10px!important;
+ line-height:1.3!important;
+ letter-spacing:.12em!important;
+}
+#tierChooser .category-card h2,
+#screen-package .package h3:not(.runfit-service-name),
+#screen-runfit-package .runfit-tier>h3:not(.runfit-service-name){
+ font-size:clamp(21px,3.2vw,30px)!important;
+ line-height:1.08!important;
+ margin:10px 0 8px!important;
+}
+#tierChooser .category-card p,
+#screen-package .package .tier-desc,
+#screen-runfit-package .runfit-tier .tier-desc{
+ font-size:clamp(10px,1.5vw,13px)!important;
+ line-height:1.45!important;
+ min-height:0!important;
+ margin:0 0 10px!important;
+}
+#tierChooser .category-card .tier-feature-list{
+ margin:8px 0 12px!important;
+ padding-left:0!important;
+}
+#tierChooser .category-card .tier-feature-list li{
+ display:flex!important;
+ gap:7px!important;
+ align-items:flex-start!important;
+ font-size:11px!important;
+ line-height:1.35!important;
+ margin:7px 0!important;
+}
+#tierChooser .category-card .tier-feature-list small{
+ display:block!important;
+ font-size:10px!important;
+ line-height:1.35!important;
+}
+#tierChooser .category-card .category-price,
+#screen-package .package .tier-price,
+#screen-runfit-package .runfit-tier .tier-price{
+ margin-top:auto!important;
+ font-size:clamp(14px,2vw,19px)!important;
+ line-height:1.4!important;
+}
+#tierChooser .category-card .category-select,
+#screen-package .package .tier-action,
+#screen-runfit-package .runfit-tier .runfit-explore{
+ align-self:flex-start!important;
+ margin-top:12px!important;
+ font-size:10px!important;
+ line-height:1.25!important;
+ padding:9px 11px!important;
+ white-space:normal!important;
+}
+#screen-package .package .tier-feature,
+#screen-runfit-package .runfit-tier .tier-feature{
+ gap:8px!important;
+ margin:9px 0!important;
+ font-size:11px!important;
+ line-height:1.35!important;
+}
+#screen-package .package .tier-feature small,
+#screen-runfit-package .runfit-tier .tier-feature small{
+ font-size:10px!important;
+ line-height:1.35!important;
+}
+@media(max-width:560px){
+ #tierChooser .category-grid,
+ #tierChooser .packages,
+ #screen-package .packages,
+ #screen-runfit-package .runfit-packages{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+ }
+ #tierChooser .category-card,
+ #screen-package .package,
+ #screen-runfit-package .runfit-tier{
+  min-height:100%!important;
+  padding:10px!important;
+  border-radius:14px!important;
+ }
+ #tierChooser .category-card h2,
+ #screen-package .package h3:not(.runfit-service-name),
+ #screen-runfit-package .runfit-tier>h3:not(.runfit-service-name){
+  font-size:clamp(19px,5.5vw,24px)!important;
+  margin:8px 0 6px!important;
+ }
+ #tierChooser .category-card p,
+ #screen-package .package .tier-desc,
+ #screen-runfit-package .runfit-tier .tier-desc{
+  font-size:10px!important;
+  line-height:1.35!important;
+ }
+ #tierChooser .category-card .category-price,
+ #screen-package .package .tier-price,
+ #screen-runfit-package .runfit-tier .tier-price{
+  font-size:12px!important;
+  line-height:1.35!important;
+ }
+ #tierChooser .category-card .category-select,
+ #screen-package .package .tier-action,
+ #screen-runfit-package .runfit-tier .runfit-explore{
+  font-size:9px!important;
+  padding:8px 7px!important;
+  letter-spacing:.02em!important;
+ }
+ #tierChooser .category-card .tier-feature-list li,
+ #screen-package .package .tier-feature,
+ #screen-runfit-package .runfit-tier .tier-feature{
+  font-size:9px!important;
+  line-height:1.3!important;
+  gap:5px!important;
+  margin:7px 0!important;
+ }
+ #tierChooser .category-card .tier-feature-list small,
+ #screen-package .package .tier-feature small,
+ #screen-runfit-package .runfit-tier .tier-feature small{
+  font-size:9px!important;
+ }
+}
+@media(max-width:350px){
+ #tierChooser .category-grid,
+ #tierChooser .packages,
+ #screen-package .packages,
+ #screen-runfit-package .runfit-packages{gap:6px!important}
+ #tierChooser .category-card,
+ #screen-package .package,
+ #screen-runfit-package .runfit-tier{padding:8px!important}
+}
+</style>
+
 </head>
 <body>
 <main class="wrap">
