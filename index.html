@@ -1454,6 +1454,12 @@ article.service .bx-massage-photo img {
 <section class="section bx-media-hub" id="bex-public-reviews-section">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">BODYEXPERTX · CUSTOMER LOVE</div><h2>What Our Customers Say</h2><p>Real experiences shared by our customers.</p></div>
+    <div class="bex-review-overall" id="bexReviewOverall" aria-live="polite">
+      <div class="bex-review-overall-score" id="bexReviewAverage">—<span>/ 5</span></div>
+      <div class="bex-review-overall-stars" id="bexReviewAverageStars" aria-label="Overall customer rating">☆☆☆☆☆</div>
+      <div class="bex-review-overall-count" id="bexReviewTotal">Customer ratings loading…</div>
+      <div class="bex-review-overall-caption">Overall Customer Satisfaction</div>
+    </div>
     <div id="bexPublicReviewCards" class="bex-public-review-grid" aria-live="polite"><p class="bex-public-review-empty">Customer Reviews loading…</p></div>
     <div id="bexPublicReviewControls" class="bex-public-review-controls" hidden><span id="bexPublicReviewCount">1 / 1</span><div id="bexPublicReviewDots" class="bex-public-review-dots" aria-label="Choose customer review"></div></div><p class="bex-public-review-hint">← Swipe to explore customer reviews →</p>
   </div>
@@ -2193,6 +2199,13 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
 @media(min-width:900px){.bex-public-review-card{flex-basis:42%}.bex-public-review-grid{padding-left:29%;padding-right:29%}}
 @media(max-width:560px){.bex-public-review-grid{gap:12px;padding-left:11%;padding-right:11%;margin-top:14px}.bex-public-review-card{flex-basis:78%;padding:15px;border-radius:18px;min-height:285px}.bex-public-review-text{font-size:12px}.bex-public-review-reply{font-size:11px}}
 
+
+.bex-review-overall{width:min(100%,440px);margin:22px auto 30px;padding:17px 14px;text-align:center;background:linear-gradient(145deg,#1c1b19,#111);border:1px solid #725923;border-radius:16px;box-shadow:0 8px 24px #0005}
+.bex-review-overall-score{font-size:36px;line-height:1.1;font-weight:900;color:#f0cb70;letter-spacing:-1px}
+.bex-review-overall-score span{font-size:15px;color:#c8b991;font-weight:700;letter-spacing:0}
+.bex-review-overall-stars{margin-top:5px;color:#f2c75b;font-size:25px;letter-spacing:3px;line-height:1.3}
+.bex-review-overall-count{margin-top:5px;color:#e3d4ac;font-size:13px;font-weight:750}
+.bex-review-overall-caption{margin-top:3px;color:#a9a294;font-size:11px}
 .bex-public-review-gallery{display:none}
 .bex-public-review-card.is-expanded .bex-public-review-gallery{display:grid}
 .bex-public-review-card:not(.is-expanded) .bex-public-review-gallery{display:none!important}
@@ -2240,6 +2253,19 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
  function go(index){const cards=[...root.querySelectorAll(".bex-public-review-card")];if(!cards.length)return;active=(index+cards.length)%cards.length;cards[active].scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});updateDots();start()}
  function updateDots(){const cards=[...root.querySelectorAll(".bex-public-review-card")];const dots=document.getElementById("bexPublicReviewDots");if(dots)dots.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",String(i===active)));const count=document.getElementById("bexPublicReviewCount");if(count)count.textContent=(active+1)+" / "+cards.length}
  function setup(){const cards=[...root.querySelectorAll(".bex-public-review-card")];const controls=document.getElementById("bexPublicReviewControls");if(!cards.length){if(controls)controls.hidden=true;return}if(controls)controls.hidden=cards.length<2;const dots=document.getElementById("bexPublicReviewDots");if(dots){dots.replaceChildren();cards.forEach((card,i)=>{const b=document.createElement("button");b.type="button";b.className="bex-public-review-dot";b.setAttribute("aria-label","Show review "+(i+1));b.setAttribute("aria-current",String(i===0));b.addEventListener("click",()=>go(i));dots.append(b)})}active=0;updateDots();start()}
+ async function loadOverallRating(){
+  const score=document.getElementById("bexReviewAverage"),stars=document.getElementById("bexReviewAverageStars"),total=document.getElementById("bexReviewTotal");
+  try{
+   const {data,error}=await client.from("bex_public_reviews").select("rating");
+   if(error)throw error;
+   const ratings=(data||[]).map(x=>Number(x.rating)).filter(x=>Number.isFinite(x)&&x>=1&&x<=5);
+   if(!ratings.length){if(score)score.innerHTML='—<span>/ 5</span>';if(stars)stars.textContent="☆☆☆☆☆";if(total)total.textContent="No Customer Reviews Yet";return}
+   const average=ratings.reduce((sum,n)=>sum+n,0)/ratings.length;
+   if(score)score.innerHTML=average.toFixed(1)+'<span>/ 5</span>';
+   if(stars){const rounded=Math.round(average);stars.textContent="★".repeat(rounded)+"☆".repeat(5-rounded);stars.setAttribute("aria-label",average.toFixed(1)+" out of 5 overall customer rating")}
+   if(total)total.textContent="Based on "+ratings.length+" Customer "+(ratings.length===1?"Review":"Reviews");
+  }catch(e){console.warn("BodyExpertX overall customer rating could not load",e);if(total)total.textContent="Customer Rating currently unavailable"}
+ }
  async function load(){try{
   const {data,error}=await client.from("bex_public_reviews").select("id,customer_name,photo_path,rating,review_text,admin_reply,media_paths,created_at").order("created_at",{ascending:false}).limit(12);
   if(error)throw error;if(!data?.length){root.innerHTML='<p class="bex-public-review-empty">Abhi naye customer reviews aa rahe hain. Apna experience share karne ke liye BodyExpertX se Review Link maangein.</p>';stop();const c=document.getElementById("bexPublicReviewControls");if(c)c.hidden=true;return}
@@ -2260,8 +2286,8 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
  root.addEventListener("click",e=>{const b=e.target.closest("[data-review-expand]");if(!b)return;const card=b.closest(".bex-public-review-card"),expanded=card.classList.toggle("is-expanded");b.textContent=expanded?"Show Less ↑":"Read Full Review ↗"});
  root.addEventListener("scroll",()=>{if(scrollTimer)clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{const cards=[...root.querySelectorAll(".bex-public-review-card")];if(!cards.length)return;const center=root.getBoundingClientRect().left+root.clientWidth/2;let best=0,dist=Infinity;cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-center);if(d<dist){dist=d;best=i}});active=best;updateDots()},100)},{passive:true});
  root.addEventListener("touchstart",stop,{passive:true});root.addEventListener("touchend",start,{passive:true});root.addEventListener("mouseenter",stop);root.addEventListener("mouseleave",start);root.addEventListener("focusin",stop);root.addEventListener("focusout",start);
- load();
- client.channel("bex-public-reviews-home-carousel").on("postgres_changes",{event:"*",schema:"public",table:"bex_public_reviews"},()=>load()).subscribe();
+ load();loadOverallRating();
+ client.channel("bex-public-reviews-home-carousel").on("postgres_changes",{event:"*",schema:"public",table:"bex_public_reviews"},()=>{load();loadOverallRating()}).subscribe();
 })();
 </script>
 </body></html>
