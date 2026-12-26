@@ -120,6 +120,63 @@
     scroll-snap-align:start!important;
   }
 }
+
+/* Compact premium dashboard card redesign */
+@media(max-width:650px){
+  .shell .grid.stat-carousel{
+    display:flex!important;flex-flow:row nowrap!important;align-items:flex-start!important;
+    gap:10px!important;padding:3px 1px 9px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  }
+  .shell .grid.stat-carousel>.stat{
+    box-sizing:border-box!important;flex:0 0 calc((100% - 10px)/2)!important;
+    width:calc((100% - 10px)/2)!important;min-width:calc((100% - 10px)/2)!important;
+    max-width:calc((100% - 10px)/2)!important;height:164px!important;
+    min-height:164px!important;max-height:164px!important;padding:13px 12px!important;
+    border:1px solid #53604c!important;border-radius:18px!important;
+    background:linear-gradient(145deg,#26352a 0%,#18231c 72%,#172019 100%)!important;
+    box-shadow:0 5px 16px #0003,inset 0 1px 0 #ffffff0b!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    justify-content:flex-start!important;gap:9px!important;overflow:hidden!important;
+    text-align:left!important;white-space:normal!important;
+  }
+  .shell .grid.stat-carousel>.stat small{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:6px!important;color:#e2cb91!important;font-size:12px!important;
+    line-height:1.25!important;font-weight:750!important;letter-spacing:.01em!important;
+  }
+  .shell .grid.stat-carousel>.stat small:after{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 27px;
+    width:27px;height:27px;border-radius:9px;background:#d7c18b18;
+    border:1px solid #d7c18b55;color:#e6d39e;font-size:14px;content:"•";
+  }
+  .shell .grid.stat-carousel>.stat:nth-child(1) small:after{content:"₹"}
+  .shell .grid.stat-carousel>.stat:nth-child(2) small:after{content:"▣"}
+  .shell .grid.stat-carousel>.stat:nth-child(3) small:after{content:"★"}
+  .shell .grid.stat-carousel>.stat:nth-child(4) small:after{content:"◉"}
+  .shell .grid.stat-carousel>.stat strong{
+    display:block!important;width:100%!important;margin:1px 0 0!important;
+    color:#f8f5eb!important;font-size:clamp(20px,5.7vw,25px)!important;
+    font-weight:850!important;line-height:1.15!important;letter-spacing:-.45px!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  .shell .grid.stat-carousel>.stat span{
+    display:block!important;width:100%!important;margin:0!important;
+    color:#bfc8bd!important;font-size:11px!important;line-height:1.35!important;
+    white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+  }
+  .shell .grid.stat-carousel>.stat .stat-extra{display:none!important}
+  .shell .grid.stat-carousel>.stat.expanded{
+    height:auto!important;min-height:164px!important;max-height:none!important;
+    border-color:#d7c18b!important;box-shadow:0 0 0 1px #d7c18b33,0 8px 22px #0004!important;
+  }
+  .shell .grid.stat-carousel>.stat.expanded .stat-extra{
+    display:block!important;padding-top:8px!important;margin-top:1px!important;
+    border-top:1px solid #59634d!important;color:#f0e2b9!important;
+    font-size:11px!important;line-height:1.4!important;
+  }
+}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="therapist-head"><div id="therapistAvatar" class="therapist-avatar">BE</div><div class="therapist-ident"><div class="brand">BODYEXPERTX</div><h1 id="hello">Namaste, Therapist</h1><div class="sub" id="therapistIdLabel"></div></div></div><button type="button" id="settingsOpen" class="soft settings-open" aria-label="Settings">⚙️</button><input type="file" id="therapistPhotoInput" accept="image/jpeg,image/png,image/webp" hidden></header>
 <section id="bexAvailability" class="hidden" aria-label="Availability Calendar">
