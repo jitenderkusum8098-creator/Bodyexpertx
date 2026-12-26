@@ -245,6 +245,43 @@
   }
 }
 
+
+/* Shorter dashboard summary cards on desktop and mobile */
+.shell .grid.stat-carousel>.stat{
+  box-sizing:border-box!important;
+  height:148px!important;min-height:148px!important;max-height:148px!important;
+  padding:12px 13px!important;border-radius:16px!important;
+  display:flex!important;flex-direction:column!important;
+  justify-content:flex-start!important;align-items:stretch!important;
+  gap:7px!important;overflow:hidden!important;
+}
+.shell .grid.stat-carousel>.stat small{
+  font-size:12px!important;line-height:1.25!important;
+}
+.shell .grid.stat-carousel>.stat strong{
+  font-size:22px!important;line-height:1.15!important;margin:1px 0!important;
+}
+.shell .grid.stat-carousel>.stat .stat-summary{
+  font-size:11px!important;line-height:1.35!important;
+  display:-webkit-box!important;-webkit-line-clamp:2!important;
+  -webkit-box-orient:vertical!important;overflow:hidden!important;
+}
+.shell .grid.stat-carousel>.stat .stat-extra{display:none!important}
+.shell .grid.stat-carousel>.stat.expanded{
+  height:auto!important;min-height:148px!important;max-height:none!important;
+}
+.shell .grid.stat-carousel>.stat.expanded .stat-extra{
+  display:block!important;font-size:11px!important;line-height:1.35!important;
+  padding-top:7px!important;border-top:1px solid #59634d!important;
+}
+@media(max-width:650px){
+  .shell .grid.stat-carousel>.stat{
+    height:140px!important;min-height:140px!important;max-height:140px!important;
+    padding:10px 11px!important;gap:6px!important;
+  }
+  .shell .grid.stat-carousel>.stat strong{font-size:20px!important}
+}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="therapist-head"><div id="therapistAvatar" class="therapist-avatar">BE</div><div class="therapist-ident"><div class="brand">BODYEXPERTX</div><h1 id="hello">Namaste, Therapist</h1><div class="sub" id="therapistIdLabel"></div></div></div><button type="button" id="settingsOpen" class="soft settings-open" aria-label="Settings">⚙️</button><input type="file" id="therapistPhotoInput" accept="image/jpeg,image/png,image/webp" hidden></header>
 <section id="bexAvailability" class="hidden" aria-label="Availability Calendar">
