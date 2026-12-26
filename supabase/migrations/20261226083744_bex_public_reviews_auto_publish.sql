@@ -32,3 +32,10 @@ create policy "Public can view review photos" on storage.objects for select to a
 using (bucket_id='bex-public-review-photos');
 create policy "BodyExpertX admins can delete review photos" on storage.objects for delete to authenticated
 using (bucket_id='bex-public-review-photos' and exists (select 1 from public.user_profiles p where p.user_id=(select auth.uid()) and p.role='admin'));
+
+do $$ begin
+  if exists (select 1 from pg_publication where pubname='supabase_realtime')
+     and not exists (select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='bex_public_reviews') then
+    alter publication supabase_realtime add table public.bex_public_reviews;
+  end if;
+end $$;
