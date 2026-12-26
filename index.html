@@ -2192,6 +2192,19 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
 .bex-public-review-empty{flex:1 0 100%;text-align:center;color:#c2bdb0;padding:20px}
 @media(min-width:900px){.bex-public-review-card{flex-basis:42%}.bex-public-review-grid{padding-left:29%;padding-right:29%}}
 @media(max-width:560px){.bex-public-review-grid{gap:12px;padding-left:11%;padding-right:11%;margin-top:14px}.bex-public-review-card{flex-basis:78%;padding:15px;border-radius:18px;min-height:285px}.bex-public-review-text{font-size:12px}.bex-public-review-reply{font-size:11px}}
+
+/* Compact review card height */
+.bex-public-review-card{min-height:0;padding:13px 15px}
+.bex-public-review-head{gap:3px;margin-bottom:7px}
+.bex-public-review-avatar{width:64px;height:64px;flex-basis:64px;margin-bottom:3px}
+.bex-public-review-text{-webkit-line-clamp:3;line-height:1.45;margin-top:5px}
+.bex-public-review-read{margin-top:8px;padding:7px 13px}
+.bex-public-review-reply{margin-top:8px;padding:8px}
+@media(max-width:560px){
+ .bex-public-review-card{min-height:0;padding:12px 13px}
+ .bex-public-review-avatar{width:62px;height:62px;flex-basis:62px}
+ .bex-public-review-text{-webkit-line-clamp:3;line-height:1.4}
+}
 </style>
 <script id="bex-public-review-home-loader">
 (()=> {
