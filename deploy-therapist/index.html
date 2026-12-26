@@ -105,6 +105,21 @@
 .stat-carousel>.stat.expanded .stat-extra{display:block!important;}
 .stat-carousel>.stat.expanded{border-color:#d7c18b;box-shadow:0 0 0 1px #d7c18b55,0 8px 24px #0003;}
 @media(min-width:651px){.stat-carousel>.stat{flex-basis:calc((100% - 8px)/2)!important;width:calc((100% - 8px)/2)!important;}}
+
+/* Final dashboard carousel override: two cards visible */
+@media(max-width:650px){
+  .shell .grid.stat-carousel{
+    display:flex!important;flex-flow:row nowrap!important;grid-template-columns:none!important;
+    align-items:stretch!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;
+    scroll-snap-type:x mandatory!important;scrollbar-width:thin;scrollbar-color:#59634d transparent;
+    -webkit-overflow-scrolling:touch;padding:2px 1px 10px!important;
+  }
+  .shell .grid.stat-carousel>.stat{
+    flex:0 0 calc((100% - 8px)/2)!important;width:calc((100% - 8px)/2)!important;
+    min-width:calc((100% - 8px)/2)!important;max-width:calc((100% - 8px)/2)!important;
+    scroll-snap-align:start!important;
+  }
+}
 </style></head><body><main class="shell">
 <header class="top"><div class="therapist-head"><div id="therapistAvatar" class="therapist-avatar">BE</div><div class="therapist-ident"><div class="brand">BODYEXPERTX</div><h1 id="hello">Namaste, Therapist</h1><div class="sub" id="therapistIdLabel"></div></div></div><button type="button" id="settingsOpen" class="soft settings-open" aria-label="Settings">⚙️</button><input type="file" id="therapistPhotoInput" accept="image/jpeg,image/png,image/webp" hidden></header>
 <section id="bexAvailability" class="hidden" aria-label="Availability Calendar">
