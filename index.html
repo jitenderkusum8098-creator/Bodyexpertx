@@ -2161,7 +2161,7 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
    }
   }catch(e){console.warn("BodyExpe<style id="bex-public-review-styles">
 #bex-public-reviews-section{overflow:hidden}
-.bex-public-review-grid{display:flex;align-items:stretch;gap:16px;margin:22px auto 0;padding:8px max(11%,calc((100% - 520px)/2)) 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bex-public-review-grid{display:flex;align-items:stretch;gap:16px;margin:22px auto 0;padding:8px 11% 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .bex-public-review-grid::-webkit-scrollbar{display:none}
 .bex-public-review-card{box-sizing:border-box;flex:0 0 78%;max-width:520px;min-width:0;scroll-snap-align:center;border:1px solid #8c6b29;border-radius:20px;padding:18px;background:linear-gradient(145deg,#202020,#121212);box-shadow:0 10px 28px #0006;display:flex;flex-direction:column;min-height:285px}
 .bex-public-review-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
@@ -2213,11 +2213,6 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
  root.addEventListener("touchstart",stop,{passive:true});root.addEventListener("touchend",start,{passive:true});root.addEventListener("mouseenter",stop);root.addEventListener("mouseleave",start);root.addEventListener("focusin",stop);root.addEventListener("focusout",start);
  load();
  client.channel("bex-public-reviews-home-carousel").on("postgres_changes",{event:"*",schema:"public",table:"bex_public_reviews"},()=>load()).subscribe();
-})();
-</script>dyExpertX का जवाब</b>'+esc(r.admin_reply)+'</div>':'')+'</article>';
-  }).join("");
- }catch(e){console.warn("BodyExpertX Public Reviews could not load",e);root.innerHTML='<p class="bex-public-review-empty">Customer Reviews अभी लोड नहीं हो पाए। कृपया थोड़ी देर बाद दोबारा देखें।</p>'}}
- load();
 })();
 </script>
 </body></html>
