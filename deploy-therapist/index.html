@@ -321,6 +321,39 @@
   }
 }
 
+
+/* Minimal dashboard cards: remove helper lines, emphasize values */
+.shell .grid.stat-carousel>.stat{
+  height:100px!important;min-height:100px!important;max-height:100px!important;
+  padding:10px 11px!important;gap:6px!important;border-radius:14px!important;
+}
+.shell .grid.stat-carousel>.stat small{
+  font-size:11px!important;line-height:1.2!important;
+}
+.shell .grid.stat-carousel>.stat strong{
+  font-size:25px!important;line-height:1.15!important;margin:4px 0 0!important;
+}
+.shell .grid.stat-carousel>.stat .stat-summary{display:none!important}
+.shell .grid.stat-carousel>.stat .stat-extra{display:none!important}
+.shell .grid.stat-carousel>.stat.expanded{
+  height:auto!important;min-height:100px!important;max-height:none!important;
+}
+.shell .grid.stat-carousel>.stat.expanded .stat-extra{
+  display:block!important;font-size:11px!important;line-height:1.35!important;
+  padding-top:7px!important;border-top:1px solid #59634d!important;
+}
+@media(max-width:650px){
+  .shell .grid.stat-carousel>.stat{
+    height:88px!important;min-height:88px!important;max-height:88px!important;
+    padding:9px 10px!important;gap:5px!important;
+  }
+  .shell .grid.stat-carousel>.stat small{font-size:10px!important}
+  .shell .grid.stat-carousel>.stat strong{font-size:23px!important;margin-top:3px!important}
+  .shell .grid.stat-carousel>.stat.expanded{
+    height:auto!important;min-height:88px!important;max-height:none!important;
+  }
+}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="therapist-head"><div id="therapistAvatar" class="therapist-avatar">BE</div><div class="therapist-ident"><div class="brand">BODYEXPERTX</div><h1 id="hello">Namaste, Therapist</h1><div class="sub" id="therapistIdLabel"></div></div></div><button type="button" id="settingsOpen" class="soft settings-open" aria-label="Settings">⚙️</button><input type="file" id="therapistPhotoInput" accept="image/jpeg,image/png,image/webp" hidden></header>
 <section id="bexAvailability" class="hidden" aria-label="Availability Calendar">
