@@ -2155,6 +2155,7 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
   }catch(e){console.warn("BodyExpertX offers could not load",e)}
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load,{once:true});else load();
+ client.channel("bex-public-reviews-home").on("postgres_changes",{event:"*",schema:"public",table:"bex_public_reviews"},()=>load()).subscribe();
 })();
 </script>
 
