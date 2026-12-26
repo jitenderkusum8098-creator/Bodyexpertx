@@ -2159,7 +2159,15 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
      show(0);restart();
     }
    }
-  }catch(e){console.warn("BodyExpe<style id="bex-public-review-styles">
+  }catch(e){console.warn("BodyExpertX offers could not load",e)}
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load,{once:true});else load();
+ client.channel("bex-public-reviews-home").on("postgres_changes",{event:"*",schema:"public",table:"bex_public_reviews"},()=>load()).subscribe();
+})();
+</script>
+
+
+<style id="bex-public-review-styles">
 #bex-public-reviews-section{overflow:hidden}
 .bex-public-review-grid{display:flex;align-items:stretch;gap:16px;margin:22px auto 0;padding:8px 11% 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .bex-public-review-grid::-webkit-scrollbar{display:none}
