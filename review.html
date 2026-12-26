@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010"><title>BodyExpertX | अपना Review दें</title>
+<style>
+:root{color-scheme:dark;--gold:#d9aa35;--gold2:#f2c75b;--bg:#0b0b0d;--card:#171719;--muted:#c2bdb0;--line:#4a3b20}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#241b0b,#0b0b0d 48%);color:#f7f3e8;font:16px/1.55 Inter,system-ui,Arial,sans-serif;padding:24px 14px}
+main{width:min(100%,620px);margin:30px auto}.brand{text-align:center;color:var(--gold2);font-weight:900;letter-spacing:.12em}.card{margin-top:20px;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px #0007}h1{text-align:center;margin:8px 0 5px;font-size:clamp(25px,6vw,34px)}.sub{text-align:center;color:var(--muted);margin:0 0 22px}label{display:block;font-weight:750;margin:16px 0 7px}input,textarea,select{width:100%;padding:13px;border:1px solid #5b4a2a;border-radius:10px;background:#0e0e10;color:#fff;font:inherit}textarea{min-height:130px;resize:vertical}.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:8px}.stars input{position:absolute;opacity:0;width:1px;height:1px}.stars label{font-size:34px;line-height:1;color:#68615a;cursor:pointer;margin:0}.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--gold2)}.hint{font-size:12px;color:var(--muted)}button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:999px;background:linear-gradient(135deg,#f5d16e,#c18a1d);color:#17120a;font-size:16px;font-weight:900;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.msg{padding:12px;border-radius:10px;margin-top:14px;background:#192a20;color:#a7efc1}.error{background:#351b1b;color:#ffc2b8}.back{display:block;text-align:center;color:var(--gold2);margin-top:18px;text-decoration:none}.hp{position:absolute!important;left:-9999px!important;opacity:0!important}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body><main>
+<div class="brand">BODYEXPERTX</div>
+<section class="card">
+<h1>अपना अनुभव साझा करें</h1><p class="sub">आपका सुझाव हमारे लिए महत्वपूर्ण है।</p>
+<form id="reviewForm">
+<label for="customerName">आपका नाम</label><input id="customerName" maxlength="80" autocomplete="name" required placeholder="अपना नाम लिखें">
+<label>आपकी Rating</label>
+<div class="stars" aria-label="Star rating">
+<input id="star5" type="radio" name="rating" value="5" checked><label for="star5" title="5 stars">★</label>
+<input id="star4" type="radio" name="rating" value="4"><label for="star4" title="4 stars">★</label>
+<input id="star3" type="radio" name="rating" value="3"><label for="star3" title="3 stars">★</label>
+<input id="star2" type="radio" name="rating" value="2"><label for="star2" title="2 stars">★</label>
+<input id="star1" type="radio" name="rating" value="1"><label for="star1" title="1 star">★</label>
+</div>
+<label for="reviewText">आपका Review</label><textarea id="reviewText" maxlength="1500" minlength="5" required placeholder="BodyExpertX के बारे में अपना अनुभव लिखें…"></textarea>
+<label for="reviewPhoto">आपकी Photo (Optional)</label><input id="reviewPhoto" type="file" accept="image/jpeg,image/png,image/webp"><p class="hint">JPG, PNG या WebP · अधिकतम 3 MB</p>
+<div class="hp"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
+<button id="submitReview" type="submit">Submit Review</button><div id="reviewMessage" class="msg" hidden role="status"></div>
+</form>
+</section><a class="back" href="./index.html">← BodyExpertX Home Page</a>
+</main>
+<script>
+(()=> {
+ const URL="https://myjstwbpmbrhaiwytpnq.supabase.co";
+ const KEY="sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy";
+ const client=window.supabase.createClient(URL,KEY);
+ const form=document.getElementById("reviewForm"),btn=document.getElementById("submitReview"),msg=document.getElementById("reviewMessage");
+ const params=new URLSearchParams(location.search),token=params.get("token")||"";
+ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+ function show(text,error=false){msg.textContent=text;msg.hidden=false;msg.classList.toggle("error",error)}
+ if(!uuid.test(token)){form.querySelectorAll("input,textarea,button").forEach(x=>x.disabled=true);show("यह Review Link सही नहीं है। कृपया BodyExpertX से मिला लिंक खोलें।",true);return}
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();if(document.getElementById("website").value)return;
+  const name=document.getElementById("customerName").value.trim(),review=document.getElementById("reviewText").value.trim(),rating=Number(form.querySelector('input[name="rating"]:checked')?.value||5),file=document.getElementById("reviewPhoto").files[0];
+  if(name.length<2||review.length<5){show("कृपया नाम और कम-से-कम 5 अक्षरों का Review लिखें।",true);return}
+  if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3145728)){show("Photo JPG, PNG या WebP हो और 3 MB से छोटी होनी चाहिए।",true);return}
+  btn.disabled=true;btn.textContent="Submitting…";msg.hidden=true;let photo_path=null;
+  try{
+   if(file){const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";photo_path="public-reviews/"+crypto.randomUUID()+"."+ext;const up=await client.storage.from("bex-public-review-photos").upload(photo_path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});if(up.error)throw up.error}
+   const ins=await client.from("bex_public_reviews").insert({review_link_token:token,customer_name:name,photo_path,rating,review_text:review});
+   if(ins.error){if(photo_path)await client.storage.from("bex-public-review-photos").remove([photo_path]);throw ins.error}
+   form.reset();show("धन्यवाद! आपका Review BodyExpertX Website पर सफलतापूर्वक प्रकाशित हो गया है।");
+   btn.textContent="Review Submitted";btn.disabled=true;
+  }catch(err){show(err.message||"Review submit नहीं हो पाया। कृपया दोबारा कोशिश करें।",true);btn.disabled=false;btn.textContent="Submit Review"}
+ });
+})();
+</script></body></html>
