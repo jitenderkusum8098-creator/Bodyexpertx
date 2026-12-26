@@ -556,6 +556,23 @@
   }
 }
 
+
+/* Reposition booking action buttons without changing their size */
+#jobDetailActions.job-detail-actions{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+}
+#jobDetailActions [data-detail-action="arrived"],
+#jobDetailActions [data-detail-action="start"],
+#jobDetailActions [data-detail-action="end"]{grid-column:1!important;grid-row:1!important}
+#jobDetailActions [data-detail-action="cancel"]{grid-column:2!important;grid-row:1!important}
+#jobDetailActions .call-btn{grid-column:1!important;grid-row:2!important}
+#jobDetailActions [data-detail-action="message-customer"]{
+  grid-column:2!important;grid-row:2!important;
+  width:auto!important;flex:initial!important;margin-top:0!important;
+}
+#jobDetailActions .map-btn{grid-column:1 / -1!important;grid-row:3!important}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="therapist-head"><div id="therapistAvatar" class="therapist-avatar">BE</div><div class="therapist-ident"><div class="brand">BODYEXPERTX</div><h1 id="hello">Namaste, Therapist</h1><div class="sub" id="therapistIdLabel"></div></div></div><button type="button" id="settingsOpen" class="soft settings-open" aria-label="Settings">⚙️</button><input type="file" id="therapistPhotoInput" accept="image/jpeg,image/png,image/webp" hidden></header>
 <section id="bexAvailability" class="hidden" aria-label="Availability Calendar">
