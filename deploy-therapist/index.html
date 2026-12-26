@@ -284,6 +284,43 @@
   .shell .grid.stat-carousel>.stat .stat-summary{font-size:9px!important;line-height:1.2!important}
 }
 
+
+/* Compact availability panel and date buttons */
+#bexAvailability{
+  padding:11px 12px!important;margin:9px 0 12px!important;
+  border-radius:15px!important;
+}
+#bexAvailability .bex-av-heading{gap:6px!important}
+#bexAvailability h2{font-size:17px!important;margin:0 0 3px!important;line-height:1.2!important}
+#bexAvailability .bex-av-heading .sub{font-size:11px!important;line-height:1.3!important}
+#bexAvailability .bex-av-dates{
+  gap:6px!important;margin:8px 0 3px!important;
+}
+#bexAvailability .bex-date-chip{
+  min-height:36px!important;height:36px!important;
+  padding:6px 7px!important;border-radius:9px!important;
+  gap:4px!important;font-size:12px!important;line-height:1.1!important;
+}
+#bexAvailability .bex-calendar-icon{
+  flex:0 0 36px!important;width:36px!important;height:36px!important;
+  min-height:36px!important;padding:4px!important;border-radius:9px!important;
+  font-size:17px!important;
+}
+@media(max-width:650px){
+  #bexAvailability{padding:10px 11px!important;margin:8px 0 10px!important}
+  #bexAvailability h2{font-size:16px!important}
+  #bexAvailability .bex-av-heading .sub{font-size:10px!important}
+  #bexAvailability .bex-av-dates{gap:5px!important;margin:7px 0 2px!important}
+  #bexAvailability .bex-date-chip{
+    min-height:32px!important;height:32px!important;padding:5px 5px!important;
+    border-radius:8px!important;font-size:11px!important;
+  }
+  #bexAvailability .bex-calendar-icon{
+    flex-basis:32px!important;width:32px!important;height:32px!important;
+    min-height:32px!important;font-size:15px!important;
+  }
+}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="therapist-head"><div id="therapistAvatar" class="therapist-avatar">BE</div><div class="therapist-ident"><div class="brand">BODYEXPERTX</div><h1 id="hello">Namaste, Therapist</h1><div class="sub" id="therapistIdLabel"></div></div></div><button type="button" id="settingsOpen" class="soft settings-open" aria-label="Settings">⚙️</button><input type="file" id="therapistPhotoInput" accept="image/jpeg,image/png,image/webp" hidden></header>
 <section id="bexAvailability" class="hidden" aria-label="Availability Calendar">
