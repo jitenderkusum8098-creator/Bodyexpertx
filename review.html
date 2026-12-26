@@ -25,7 +25,16 @@ main{width:min(100%,620px);margin:30px auto}.brand{text-align:center;color:var(-
 <input id="star1" type="radio" name="rating" value="1"><label for="star1" title="1 star">★</label>
 </div>
 <label for="reviewText">आपका Review</label><textarea id="reviewText" maxlength="1500" minlength="5" required placeholder="BodyExpertX के बारे में अपना अनुभव लिखें…"></textarea>
-<label for="reviewPhoto">आपकी Photo (Optional)</label><input id="reviewPhoto" type="file" accept="image/jpeg,image/png,image/webp"><p class="hint">JPG, PNG या WebP · अधिकतम 3 MB</p>
+<label for="reviewPhoto">आपकी Profile Photo (Optional)</label>
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;border:1px dashed #80632b;border-radius:14px;background:#111">
+ <div id="profilePhotoPreview" style="width:92px;height:92px;border-radius:50%;border:2px solid var(--gold);background:#24211a;display:grid;place-items:center;overflow:hidden;color:var(--gold2);font-size:12px;text-align:center">आपकी Photo</div>
+ <input id="reviewPhoto" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:100%">
+</div>
+<p class="hint">गोल फोटो · JPG, PNG या WebP · अधिकतम 3 MB</p>
+<label for="reviewMedia">आपकी Photos और Videos (Optional)</label>
+<input id="reviewMedia" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple>
+<p class="hint">अधिकतम 5 Photos + 2 Videos · प्रत्येक फाइल अधिकतम 20 MB · कुल 40 MB तक</p>
+<div id="reviewMediaPreview" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div>
 <div class="hp"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
 <button id="submitReview" type="submit">Submit Review</button><div id="reviewMessage" class="msg" hidden role="status"></div>
 </form>
@@ -37,23 +46,62 @@ main{width:min(100%,620px);margin:30px auto}.brand{text-align:center;color:var(-
  const KEY="sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy";
  const client=window.supabase.createClient(URL,KEY);
  const form=document.getElementById("reviewForm"),btn=document.getElementById("submitReview"),msg=document.getElementById("reviewMessage");
+ const profileInput=document.getElementById("reviewPhoto"),mediaInput=document.getElementById("reviewMedia");
+ const profilePreview=document.getElementById("profilePhotoPreview"),mediaPreview=document.getElementById("reviewMediaPreview");
  const params=new URLSearchParams(location.search),token=params.get("token")||"";
  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+ const imageTypes=["image/jpeg","image/png","image/webp","image/gif"],videoTypes=["video/mp4","video/webm","video/quicktime"];
+ const maxFile=20*1024*1024,maxTotal=40*1024*1024;
  function show(text,error=false){msg.textContent=text;msg.hidden=false;msg.classList.toggle("error",error)}
+ function ext(file){return ({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov"})[file.type]||"bin"}
+ function validateMedia(files){
+  const images=files.filter(f=>imageTypes.includes(f.type)),videos=files.filter(f=>videoTypes.includes(f.type));
+  if(files.length!==images.length+videos.length)return "केवल JPG, PNG, WebP, GIF और MP4, WebM, MOV फाइलें अपलोड करें।";
+  if(images.length>5)return "अधिकतम 5 Photos अपलोड कर सकते हैं।";
+  if(videos.length>2)return "अधिकतम 2 Videos अपलोड कर सकते हैं।";
+  if(files.some(f=>f.size>maxFile))return "हर Photo या Video 20 MB से छोटी होनी चाहिए।";
+  if(files.reduce((n,f)=>n+f.size,0)>maxTotal)return "सभी Photos और Videos का कुल आकार 40 MB से कम रखें।";
+  return "";
+ }
+ function renderMediaPreview(){
+  mediaPreview.replaceChildren();const files=[...mediaInput.files],problem=validateMedia(files);
+  if(problem){show(problem,true);mediaInput.value="";return}
+  files.forEach(file=>{
+   const url=URL.createObjectURL(file),box=document.createElement("div");
+   box.style.cssText="min-width:0;border:1px solid #5b4a2a;border-radius:9px;overflow:hidden;background:#101010";
+   if(file.type.startsWith("video/")){const v=document.createElement("video");v.src=url;v.muted=true;v.playsInline=true;v.controls=true;v.style.cssText="width:100%;height:86px;object-fit:cover";box.append(v)}
+   else{const img=document.createElement("img");img.src=url;img.alt="Selected review photo";img.style.cssText="width:100%;height:86px;object-fit:cover";box.append(img)}
+   const label=document.createElement("div");label.textContent=file.type.startsWith("video/")?"Video":"Photo";label.style.cssText="font-size:11px;padding:4px 6px;color:#d9aa35";box.append(label);mediaPreview.append(box);
+  });
+ }
+ profileInput.addEventListener("change",()=>{
+  const file=profileInput.files[0];profilePreview.replaceChildren();
+  if(!file){profilePreview.textContent="आपकी Photo";return}
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3145728){show("Profile Photo JPG, PNG या WebP हो और 3 MB से छोटी होनी चाहिए।",true);profileInput.value="";profilePreview.textContent="आपकी Photo";return}
+  const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt="Profile photo preview";img.style.cssText="width:100%;height:100%;object-fit:cover";profilePreview.append(img);
+ });
+ mediaInput.addEventListener("change",renderMediaPreview);
  if(!uuid.test(token)){form.querySelectorAll("input,textarea,button").forEach(x=>x.disabled=true);show("यह Review Link सही नहीं है। कृपया BodyExpertX से मिला लिंक खोलें।",true);return}
  form.addEventListener("submit",async e=>{
   e.preventDefault();if(document.getElementById("website").value)return;
-  const name=document.getElementById("customerName").value.trim(),review=document.getElementById("reviewText").value.trim(),rating=Number(form.querySelector('input[name="rating"]:checked')?.value||5),file=document.getElementById("reviewPhoto").files[0];
+  const name=document.getElementById("customerName").value.trim(),review=document.getElementById("reviewText").value.trim(),rating=Number(form.querySelector('input[name="rating"]:checked')?.value||5),profile=profileInput.files[0]||null,media=[...mediaInput.files];
   if(name.length<2||review.length<5){show("कृपया नाम और कम-से-कम 5 अक्षरों का Review लिखें।",true);return}
-  if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3145728)){show("Photo JPG, PNG या WebP हो और 3 MB से छोटी होनी चाहिए।",true);return}
-  btn.disabled=true;btn.textContent="Submitting…";msg.hidden=true;let photo_path=null;
+  if(profile&&(!["image/jpeg","image/png","image/webp"].includes(profile.type)||profile.size>3145728)){show("Profile Photo JPG, PNG या WebP हो और 3 MB से छोटी होनी चाहिए।",true);return}
+  const mediaError=validateMedia(media);if(mediaError){show(mediaError,true);return}
+  btn.disabled=true;btn.textContent="Uploading Photos & Videos…";msg.hidden=true;
+  const uploadedProfile=[],uploadedMedia=[];let photo_path=null;
   try{
-   if(file){const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";photo_path="public-reviews/"+crypto.randomUUID()+"."+ext;const up=await client.storage.from("bex-public-review-photos").upload(photo_path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});if(up.error)throw up.error}
-   const ins=await client.from("bex_public_reviews").insert({review_link_token:token,customer_name:name,photo_path,rating,review_text:review});
-   if(ins.error){if(photo_path)await client.storage.from("bex-public-review-photos").remove([photo_path]);throw ins.error}
-   form.reset();show("धन्यवाद! आपका Review BodyExpertX Website पर सफलतापूर्वक प्रकाशित हो गया है।");
+   if(profile){photo_path="public-reviews/"+crypto.randomUUID()+"."+ext(profile);const up=await client.storage.from("bex-public-review-photos").upload(photo_path,profile,{upsert:false,contentType:profile.type,cacheControl:"3600"});if(up.error)throw up.error;uploadedProfile.push(photo_path)}
+   for(const file of media){const path="public-reviews/"+crypto.randomUUID()+"."+ext(file);const up=await client.storage.from("bex-public-review-media").upload(path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});if(up.error)throw up.error;uploadedMedia.push(path)}
+   const ins=await client.from("bex_public_reviews").insert({review_link_token:token,customer_name:name,photo_path,rating,review_text:review,media_paths:uploadedMedia});
+   if(ins.error)throw ins.error;
+   form.reset();profilePreview.textContent="आपकी Photo";mediaPreview.replaceChildren();show("धन्यवाद! आपका Review, Photos और Videos BodyExpertX Website पर प्रकाशित हो गए हैं।");
    btn.textContent="Review Submitted";btn.disabled=true;
-  }catch(err){show(err.message||"Review submit नहीं हो पाया। कृपया दोबारा कोशिश करें।",true);btn.disabled=false;btn.textContent="Submit Review"}
+  }catch(err){
+   if(uploadedProfile.length)await client.storage.from("bex-public-review-photos").remove(uploadedProfile);
+   if(uploadedMedia.length)await client.storage.from("bex-public-review-media").remove(uploadedMedia);
+   show(err.message||"Review submit नहीं हो पाया। कृपया दोबारा कोशिश करें।",true);btn.disabled=false;btn.textContent="Submit Review";
+  }
  });
 })();
 </script></body></html>
