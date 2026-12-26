@@ -7,7 +7,7 @@
 :root{color-scheme:dark;--gold:#d9aa35;--gold2:#f2c75b;--bg:#0b0b0d;--card:#171719;--muted:#c2bdb0;--line:#4a3b20}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#241b0b,#0b0b0d 48%);color:#f7f3e8;font:16px/1.55 Inter,system-ui,Arial,sans-serif;padding:24px 14px}
 main{width:min(100%,620px);margin:30px auto}.brand{text-align:center;color:var(--gold2);font-weight:900;letter-spacing:.12em}.card{margin-top:20px;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px #0007}h1{text-align:center;margin:8px 0 5px;font-size:clamp(25px,6vw,34px)}.sub{text-align:center;color:var(--muted);margin:0 0 22px}label{display:block;font-weight:750;margin:16px 0 7px}input,textarea,select{width:100%;padding:13px;border:1px solid #5b4a2a;border-radius:10px;background:#0e0e10;color:#fff;font:inherit}textarea{min-height:130px;resize:vertical}.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:8px}.stars input{position:absolute;opacity:0;width:1px;height:1px}.stars label{font-size:34px;line-height:1;color:#68615a;cursor:pointer;margin:0}.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--gold2)}.hint{font-size:12px;color:var(--muted)}button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:999px;background:linear-gradient(135deg,#f5d16e,#c18a1d);color:#17120a;font-size:16px;font-weight:900;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.msg{padding:12px;border-radius:10px;margin-top:14px;background:#192a20;color:#a7efc1}.error{background:#351b1b;color:#ffc2b8}.back{display:block;text-align:center;color:var(--gold2);margin-top:18px;text-decoration:none}.hp{position:absolute!important;left:-9999px!important;opacity:0!important}
-</style>
+.bex-crop-modal{position:fixed;inset:0;z-index:9999;background:#000d;display:none;align-items:center;justify-content:center;padding:16px}.bex-crop-modal.open{display:flex}.bex-crop-panel{width:min(100%,440px);background:#171719;border:1px solid var(--gold);border-radius:18px;padding:18px;box-shadow:0 20px 70px #000}.bex-crop-canvas-wrap{width:min( min(78vw,320px),100%);aspect-ratio:1;margin:14px auto;border-radius:50%;overflow:hidden;border:3px solid var(--gold);background:#080808;touch-action:none}.bex-crop-canvas-wrap canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.bex-crop-canvas-wrap canvas:active{cursor:grabbing}.bex-crop-actions{display:flex;gap:9px}.bex-crop-actions button{margin-top:10px}.bex-crop-secondary{background:#30291d;color:#f5d16e;border:1px solid #80632b}.bex-crop-reopen{width:auto;margin:0;padding:8px 15px;font-size:13px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body><main>
@@ -29,8 +29,18 @@ main{width:min(100%,620px);margin:30px auto}.brand{text-align:center;color:var(-
 <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;border:1px dashed #80632b;border-radius:14px;background:#111">
  <div id="profilePhotoPreview" style="width:92px;height:92px;border-radius:50%;border:2px solid var(--gold);background:#24211a;display:grid;place-items:center;overflow:hidden;color:var(--gold2);font-size:12px;text-align:center">आपकी Photo</div>
  <input id="reviewPhoto" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:100%">
+ <button type="button" id="reopenPhotoCrop" class="bex-crop-reopen bex-crop-secondary" hidden>फोटो फिर से सेट करें</button>
 </div>
-<p class="hint">गोल फोटो · JPG, PNG या WebP · अधिकतम 3 MB</p>
+<p class="hint">पहले फोटो को अपनी पसंद से सेट करें · JPG, PNG या WebP · अधिकतम 3 MB</p>
+<div id="photoCropModal" class="bex-crop-modal" role="dialog" aria-modal="true" aria-label="Profile Photo सेट करें">
+ <div class="bex-crop-panel">
+  <h3 style="margin:0;text-align:center;color:var(--gold2)">अपनी Photo सेट करें</h3>
+  <p class="hint" style="text-align:center">फोटो को उंगली से खिसकाएँ और Zoom से चेहरा सही जगह रखें।</p>
+  <div class="bex-crop-canvas-wrap"><canvas id="photoCropCanvas" width="640" height="640"></canvas></div>
+  <label for="photoCropZoom">Zoom</label><input id="photoCropZoom" type="range" min="1" max="3" step="0.01" value="1" style="padding:0">
+  <div class="bex-crop-actions"><button type="button" id="cancelPhotoCrop" class="bex-crop-secondary">Cancel</button><button type="button" id="savePhotoCrop">फोटो सेट करें</button></div>
+ </div>
+</div>
 <label for="reviewMedia">आपकी Photos और Videos (Optional)</label>
 <input id="reviewMedia" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple>
 <p class="hint">अधिकतम 5 Photos + 2 Videos · प्रत्येक फाइल अधिकतम 20 MB · कुल 40 MB तक</p>
@@ -48,6 +58,8 @@ main{width:min(100%,620px);margin:30px auto}.brand{text-align:center;color:var(-
  const form=document.getElementById("reviewForm"),btn=document.getElementById("submitReview"),msg=document.getElementById("reviewMessage");
  const profileInput=document.getElementById("reviewPhoto"),mediaInput=document.getElementById("reviewMedia");
  const profilePreview=document.getElementById("profilePhotoPreview"),mediaPreview=document.getElementById("reviewMediaPreview");
+ const cropModal=document.getElementById("photoCropModal"),cropCanvas=document.getElementById("photoCropCanvas"),cropCtx=cropCanvas.getContext("2d"),zoomInput=document.getElementById("photoCropZoom"),reopenCrop=document.getElementById("reopenPhotoCrop");
+ let cropImage=null,cropScale=1,cropX=0,cropY=0,cropDragging=false,cropPointer=null,cropStart=null,cropFile=null,profileCroppedFile=null;
  const params=new URLSearchParams(location.search),token=params.get("token")||"";
  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
  const imageTypes=["image/jpeg","image/png","image/webp","image/gif"],videoTypes=["video/mp4","video/webm","video/quicktime"];
@@ -74,17 +86,52 @@ main{width:min(100%,620px);margin:30px auto}.brand{text-align:center;color:var(-
    const label=document.createElement("div");label.textContent=file.type.startsWith("video/")?"Video":"Photo";label.style.cssText="font-size:11px;padding:4px 6px;color:#d9aa35";box.append(label);mediaPreview.append(box);
   });
  }
+ function drawCrop(){
+  if(!cropImage)return;
+  const size=cropCanvas.width,base=Math.max(size/cropImage.naturalWidth,size/cropImage.naturalHeight),scale=base*cropScale;
+  const w=cropImage.naturalWidth*scale,h=cropImage.naturalHeight*scale;
+  cropX=Math.min(0,Math.max(size-w,cropX));cropY=Math.min(0,Math.max(size-h,cropY));
+  cropCtx.clearRect(0,0,size,size);cropCtx.fillStyle="#080808";cropCtx.fillRect(0,0,size,size);
+  cropCtx.drawImage(cropImage,cropX,cropY,w,h);
+ }
+ function openCropEditor(){
+  if(!cropImage)return;
+  cropModal.classList.add("open");zoomInput.value="1";
+  const size=cropCanvas.width,base=Math.max(size/cropImage.naturalWidth,size/cropImage.naturalHeight);
+  cropX=(size-cropImage.naturalWidth*base)/2;cropY=(size-cropImage.naturalHeight*base)/2;cropScale=1;drawCrop();
+ }
+ function closeCropEditor(){cropModal.classList.remove("open");}
  profileInput.addEventListener("change",()=>{
-  const file=profileInput.files[0];profilePreview.replaceChildren();
-  if(!file){profilePreview.textContent="आपकी Photo";return}
+  const file=profileInput.files[0];profilePreview.replaceChildren();profileCroppedFile=null;cropFile=file||null;reopenCrop.hidden=true;
+  if(!file){profilePreview.textContent="आपकी Photo";cropImage=null;return}
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3145728){show("Profile Photo JPG, PNG या WebP हो और 3 MB से छोटी होनी चाहिए।",true);profileInput.value="";profilePreview.textContent="आपकी Photo";return}
-  const img=document.createElement("img");img.src=window.URL.createObjectURL(file);img.alt="Profile photo preview";img.style.cssText="width:100%;height:100%;object-fit:cover";profilePreview.append(img);
+  const img=new Image();img.onload=()=>{cropImage=img;openCropEditor()};img.onerror=()=>show("यह फोटो खुल नहीं पाई। दूसरी फोटो चुनें।",true);img.src=window.URL.createObjectURL(file);
  });
+ zoomInput.addEventListener("input",()=>{
+  if(!cropImage)return;
+  const size=cropCanvas.width,base=Math.max(size/cropImage.naturalWidth,size/cropImage.naturalHeight),old=cropScale,next=Number(zoomInput.value);
+  const centerX=size/2,centerY=size/2,ratio=next/old;
+  cropX=centerX-(centerX-cropX)*ratio;cropY=centerY-(centerY-cropY)*ratio;cropScale=next;drawCrop();
+ });
+ cropCanvas.addEventListener("pointerdown",e=>{if(!cropImage)return;cropDragging=true;cropCanvas.setPointerCapture(e.pointerId);cropPointer={x:e.clientX,y:e.clientY};cropStart={x:cropX,y:cropY}});
+ cropCanvas.addEventListener("pointermove",e=>{if(!cropDragging||!cropPointer)return;const rect=cropCanvas.getBoundingClientRect(),factor=cropCanvas.width/rect.width;cropX=cropStart.x+(e.clientX-cropPointer.x)*factor;cropY=cropStart.y+(e.clientY-cropPointer.y)*factor;drawCrop()});
+ ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>cropCanvas.addEventListener(ev,()=>{cropDragging=false;cropPointer=null;cropStart=null}));
+ document.getElementById("cancelPhotoCrop").addEventListener("click",()=>{closeCropEditor();if(!profileCroppedFile){profileInput.value="";profilePreview.textContent="आपकी Photo";cropImage=null;reopenCrop.hidden=true}});
+ document.getElementById("savePhotoCrop").addEventListener("click",()=>{
+  if(!cropImage)return;
+  cropCanvas.toBlob(blob=>{
+   if(!blob){show("फोटो सेट नहीं हो पाई। दोबारा कोशिश करें।",true);return}
+   profileCroppedFile=new File([blob],"bodyexpertx-profile.jpg",{type:"image/jpeg"});
+   profilePreview.replaceChildren();const img=document.createElement("img");img.src=window.URL.createObjectURL(blob);img.alt="Adjusted profile photo";img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:50%";profilePreview.append(img);
+   reopenCrop.hidden=false;closeCropEditor();show("Profile Photo सही से सेट हो गई।");
+  },"image/jpeg",.9);
+ });
+ reopenCrop.addEventListener("click",openCropEditor);
  mediaInput.addEventListener("change",renderMediaPreview);
  if(!uuid.test(token)){form.querySelectorAll("input,textarea,button").forEach(x=>x.disabled=true);show("यह Review Link सही नहीं है। कृपया BodyExpertX से मिला लिंक खोलें।",true);return}
  form.addEventListener("submit",async e=>{
   e.preventDefault();if(document.getElementById("website").value)return;
-  const name=document.getElementById("customerName").value.trim(),review=document.getElementById("reviewText").value.trim(),rating=Number(form.querySelector('input[name="rating"]:checked')?.value||5),profile=profileInput.files[0]||null,media=[...mediaInput.files];
+  const name=document.getElementById("customerName").value.trim(),review=document.getElementById("reviewText").value.trim(),rating=Number(form.querySelector('input[name="rating"]:checked')?.value||5),profile=profileCroppedFile||profileInput.files[0]||null,media=[...mediaInput.files];
   if(name.length<2||review.length<5){show("कृपया नाम और कम-से-कम 5 अक्षरों का Review लिखें।",true);return}
   if(profile&&(!["image/jpeg","image/png","image/webp"].includes(profile.type)||profile.size>3145728)){show("Profile Photo JPG, PNG या WebP हो और 3 MB से छोटी होनी चाहिए।",true);return}
   const mediaError=validateMedia(media);if(mediaError){show(mediaError,true);return}
