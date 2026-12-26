@@ -2193,6 +2193,10 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
 @media(min-width:900px){.bex-public-review-card{flex-basis:42%}.bex-public-review-grid{padding-left:29%;padding-right:29%}}
 @media(max-width:560px){.bex-public-review-grid{gap:12px;padding-left:11%;padding-right:11%;margin-top:14px}.bex-public-review-card{flex-basis:78%;padding:15px;border-radius:18px;min-height:285px}.bex-public-review-text{font-size:12px}.bex-public-review-reply{font-size:11px}}
 
+.bex-public-review-gallery{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.bex-review-media-item{display:block;min-width:0;overflow:hidden;border:1px solid #725923;border-radius:9px;background:#0d0d0e;aspect-ratio:1/1}
+.bex-review-media-item img,.bex-review-media-item video{width:100%;height:100%;object-fit:cover;display:block}
+.bex-review-media-item video{background:#000}
 /* Compact review card height */
 .bex-public-review-card{min-height:0;padding:10px 13px}
 .bex-public-review-head{gap:2px;margin-bottom:4px}
@@ -2233,14 +2237,20 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
  function updateDots(){const cards=[...root.querySelectorAll(".bex-public-review-card")];const dots=document.getElementById("bexPublicReviewDots");if(dots)dots.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",String(i===active)));const count=document.getElementById("bexPublicReviewCount");if(count)count.textContent=(active+1)+" / "+cards.length}
  function setup(){const cards=[...root.querySelectorAll(".bex-public-review-card")];const controls=document.getElementById("bexPublicReviewControls");if(!cards.length){if(controls)controls.hidden=true;return}if(controls)controls.hidden=cards.length<2;const dots=document.getElementById("bexPublicReviewDots");if(dots){dots.replaceChildren();cards.forEach((card,i)=>{const b=document.createElement("button");b.type="button";b.className="bex-public-review-dot";b.setAttribute("aria-label","Show review "+(i+1));b.setAttribute("aria-current",String(i===0));b.addEventListener("click",()=>go(i));dots.append(b)})}active=0;updateDots();start()}
  async function load(){try{
-  const {data,error}=await client.from("bex_public_reviews").select("id,customer_name,photo_path,rating,review_text,admin_reply,created_at").order("created_at",{ascending:false}).limit(12);
+  const {data,error}=await client.from("bex_public_reviews").select("id,customer_name,photo_path,rating,review_text,admin_reply,media_paths,created_at").order("created_at",{ascending:false}).limit(12);
   if(error)throw error;if(!data?.length){root.innerHTML='<p class="bex-public-review-empty">Abhi naye customer reviews aa rahe hain. Apna experience share karne ke liye BodyExpertX se Review Link maangein.</p>';stop();const c=document.getElementById("bexPublicReviewControls");if(c)c.hidden=true;return}
   root.innerHTML=data.map(r=>{
    const photo=r.photo_path?client.storage.from("bex-public-review-photos").getPublicUrl(r.photo_path).data.publicUrl:"";
    const avatar=photo?'<img class="bex-public-review-avatar" src="'+esc(photo)+'" alt="'+esc(r.customer_name)+'">':'<div class="bex-public-review-avatar" style="display:grid;place-items:center;color:#f2c75b;font-weight:900">BX</div>';
+   const media=(r.media_paths||[]).map(path=>{
+    const url=client.storage.from("bex-public-review-media").getPublicUrl(path).data.publicUrl,safe=esc(url),ext=path.split(".").pop().toLowerCase();
+    if(["mp4","webm","mov"].includes(ext))return '<div class="bex-review-media-item"><video src="'+safe+'" controls playsinline preload="metadata"></video></div>';
+    return '<a class="bex-review-media-item" href="'+safe+'" target="_blank" rel="noopener" data-preview-src="'+safe+'" data-preview-title="Customer Review Photo"><img src="'+safe+'" alt="Customer review photo" loading="lazy"></a>';
+   }).join("");
+   const gallery=media?'<div class="bex-public-review-gallery">'+media+'</div>':"";
    const reply=r.admin_reply?'<div class="bex-public-review-reply"><b>BODYEXPERTX REPLY</b>'+esc(r.admin_reply)+'</div>':'';
    const long=(r.review_text||"").length>170||(r.admin_reply||"").length>110;
-   return '<article class="bex-public-review-card"><div class="bex-public-review-head">'+avatar+'<div class="bex-public-review-name">'+esc(r.customer_name)+'</div><div class="bex-public-review-date">'+esc(when(r.created_at))+'</div><div class="bex-public-review-stars" aria-label="'+Number(r.rating)+' out of 5 stars">'+("★".repeat(Number(r.rating))+"☆".repeat(5-Number(r.rating)))+'</div><div class="bex-public-review-rating">'+Number(r.rating)+'/5 Rating</div></div><div class="bex-public-review-text">'+esc(String(r.review_text||'').replace(/^(?:[⭐★🌟]\s*){1,10}(?:\r?\n\s*)*/u,''))+'</div>'+reply+'<button type="button" class="bex-public-review-read" data-review-expand>Read Full Review ↗</button></article>';
+   return '<article class="bex-public-review-card"><div class="bex-public-review-head">'+avatar+'<div class="bex-public-review-name">'+esc(r.customer_name)+'</div><div class="bex-public-review-date">'+esc(when(r.created_at))+'</div><div class="bex-public-review-stars" aria-label="'+Number(r.rating)+' out of 5 stars">'+("★".repeat(Number(r.rating))+"☆".repeat(5-Number(r.rating)))+'</div><div class="bex-public-review-rating">'+Number(r.rating)+'/5 Rating</div></div><div class="bex-public-review-text">'+esc(String(r.review_text||'').replace(/^(?:[⭐★🌟]\s*){1,10}(?:\r?\n\s*)*/u,''))+'</div>'+gallery+reply+'<button type="button" class="bex-public-review-read" data-review-expand>Read Full Review ↗</button></article>';
   }).join("");setup();
  }catch(e){console.warn("BodyExpertX Public Reviews could not load",e);root.innerHTML='<p class="bex-public-review-empty">Customer Reviews अभी लोड नहीं हो पाए। कृपया थोड़ी देर बाद दोबारा देखें।</p>';stop()}}
  root.addEventListener("click",e=>{const b=e.target.closest("[data-review-expand]");if(!b)return;const card=b.closest(".bex-public-review-card"),expanded=card.classList.toggle("is-expanded");b.textContent=expanded?"Show Less ↑":"Read Full Review ↗"});
