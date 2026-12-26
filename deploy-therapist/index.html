@@ -524,6 +524,38 @@
   #jobDetailContent>.customer-details-card .detail-line{font-size:13px!important;line-height:1.4!important;margin-top:9px!important}
 }
 
+
+/* Smaller booking detail action buttons */
+#jobDetailActions.job-detail-actions{
+  gap:7px!important;margin-top:11px!important;
+}
+#jobDetailActions.job-detail-actions button,
+#jobDetailActions.job-detail-actions a{
+  min-height:40px!important;height:auto!important;
+  padding:7px 8px!important;border-radius:10px!important;
+  font-size:12px!important;line-height:1.2!important;
+  font-weight:800!important;
+}
+#jobDetailActions.job-detail-actions [data-detail-action="message-customer"]{
+  min-height:42px!important;height:auto!important;
+  margin-top:5px!important;padding:8px 10px!important;
+  font-size:13px!important;border-width:1px!important;
+  border-radius:11px!important;
+}
+@media(max-width:650px){
+  #jobDetailActions.job-detail-actions{gap:6px!important;margin-top:9px!important}
+  #jobDetailActions.job-detail-actions button,
+  #jobDetailActions.job-detail-actions a{
+    min-height:36px!important;padding:6px 6px!important;
+    font-size:11px!important;border-radius:9px!important;
+  }
+  #jobDetailActions.job-detail-actions [data-detail-action="message-customer"]{
+    min-height:38px!important;margin-top:3px!important;
+    padding:6px 8px!important;font-size:12px!important;
+    border-radius:9px!important;
+  }
+}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="therapist-head"><div id="therapistAvatar" class="therapist-avatar">BE</div><div class="therapist-ident"><div class="brand">BODYEXPERTX</div><h1 id="hello">Namaste, Therapist</h1><div class="sub" id="therapistIdLabel"></div></div></div><button type="button" id="settingsOpen" class="soft settings-open" aria-label="Settings">⚙️</button><input type="file" id="therapistPhotoInput" accept="image/jpeg,image/png,image/webp" hidden></header>
 <section id="bexAvailability" class="hidden" aria-label="Availability Calendar">
