@@ -1469,7 +1469,7 @@ article.service .bx-massage-photo img {
     <div class="bx-media-row bx-review-row" aria-label="Swipe to explore customer review videos">
       <article class="bx-media-card bx-review-placeholder"><div class="bx-review-icon">▶</div><div class="bx-media-copy"><h3>Customer Video Reviews</h3><p>Yahan real customer testimonial videos add kiye jayenge, customer ki permission ke saath.</p><span class="bx-media-status">YOUR REAL REVIEWS WILL APPEAR HERE</span></div></article>
       <article class="bx-media-card bx-review-placeholder"><div class="bx-review-icon">★</div><div class="bx-media-copy"><h3>Share Your Experience</h3><p>Apna experience video mein share karke doosre customers ki madad karein.</p><span class="bx-media-status">CUSTOMER STORIES</span></div></article>
-    </div><p class="bx-media-swipe-hint">← Swipe to watch more →</p>
+    <div id="bexPublicReviewCards" class="bex-public-review-grid" aria-live="polite"><p class="bex-public-review-empty">Customer Reviews loading…</p></div></div><p class="bx-media-swipe-hint">← Swipe to watch more →</p>
   </div>
 </section>
 
@@ -2158,4 +2158,39 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
 })();
 </script>
 
+
+<style id="bex-public-review-styles">
+.bex-public-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 0}
+.bex-public-review-card{min-width:0;border:1px solid #5b471f;border-radius:16px;padding:18px;background:linear-gradient(145deg,#202020,#121212);box-shadow:0 8px 24px #0005}
+.bex-public-review-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.bex-public-review-avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;object-fit:cover;border:1px solid #d9aa35;background:#211a0d}
+.bex-public-review-name{font-weight:850;color:#f7f3e8;overflow-wrap:anywhere}
+.bex-public-review-date{font-size:11px;color:#aaa394}
+.bex-public-review-stars{color:#f2c75b;letter-spacing:2px;font-size:17px}
+.bex-public-review-text{white-space:pre-wrap;color:#ddd5c4;font-size:14px;overflow-wrap:anywhere}
+.bex-public-review-reply{margin-top:14px;padding:12px;border-left:2px solid #d9aa35;background:#211b10;border-radius:0 9px 9px 0;color:#e9dfc8;font-size:13px;white-space:pre-wrap}
+.bex-public-review-reply b{display:block;color:#f2c75b;margin-bottom:4px}
+.bex-public-review-empty{grid-column:1/-1;text-align:center;color:#c2bdb0;padding:20px}
+@media(max-width:850px){.bex-public-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bex-public-review-grid{grid-template-columns:1fr}.bex-public-review-card{padding:15px}}
+</style>
+<script id="bex-public-review-home-loader">
+(()=> {
+ const URL="https://myjstwbpmbrhaiwytpnq.supabase.co",KEY="sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy";
+ const root=document.getElementById("bexPublicReviewCards");if(!root||!window.supabase?.createClient)return;
+ const client=window.supabase.createClient(URL,KEY);
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const when=s=>s?new Date(s).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
+ async function load(){try{
+  const {data,error}=await client.from("bex_public_reviews").select("id,customer_name,photo_path,rating,review_text,admin_reply,created_at").order("created_at",{ascending:false}).limit(6);
+  if(error)throw error;if(!data?.length){root.innerHTML='<p class="bex-public-review-empty">Abhi naye customer reviews aa rahe hain. Apna experience share karne ke liye BodyExpertX se Review Link maangein.</p>';return}
+  root.innerHTML=data.map(r=>{
+   const photo=r.photo_path?client.storage.from("bex-public-review-photos").getPublicUrl(r.photo_path).data.publicUrl:"";
+   const avatar=photo?'<img class="bex-public-review-avatar" src="'+esc(photo)+'" alt="'+esc(r.customer_name)+'">':'<div class="bex-public-review-avatar" style="display:grid;place-items:center;color:#f2c75b;font-weight:900">BX</div>';
+   return '<article class="bex-public-review-card"><div class="bex-public-review-head">'+avatar+'<div style="min-width:0"><div class="bex-public-review-name">'+esc(r.customer_name)+'</div><div class="bex-public-review-date">'+esc(when(r.created_at))+'</div><div class="bex-public-review-stars" aria-label="'+Number(r.rating)+' out of 5 stars">'+("★".repeat(Number(r.rating))+"☆".repeat(5-Number(r.rating)))+'</div></div></div><div class="bex-public-review-text">'+esc(r.review_text)+'</div>'+(r.admin_reply?'<div class="bex-public-review-reply"><b>BodyExpertX का जवाब</b>'+esc(r.admin_reply)+'</div>':'')+'</article>';
+  }).join("");
+ }catch(e){console.warn("BodyExpertX Public Reviews could not load",e);root.innerHTML='<p class="bex-public-review-empty">Customer Reviews अभी लोड नहीं हो पाए। कृपया थोड़ी देर बाद दोबारा देखें।</p>'}}
+ load();
+})();
+</script>
 </body></html>
