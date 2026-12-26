@@ -67,7 +67,7 @@ main{width:min(100%,620px);margin:30px auto}.brand{text-align:center;color:var(-
   mediaPreview.replaceChildren();const files=[...mediaInput.files],problem=validateMedia(files);
   if(problem){show(problem,true);mediaInput.value="";return}
   files.forEach(file=>{
-   const url=URL.createObjectURL(file),box=document.createElement("div");
+   const url=window.URL.createObjectURL(file),box=document.createElement("div");
    box.style.cssText="min-width:0;border:1px solid #5b4a2a;border-radius:9px;overflow:hidden;background:#101010";
    if(file.type.startsWith("video/")){const v=document.createElement("video");v.src=url;v.muted=true;v.playsInline=true;v.controls=true;v.style.cssText="width:100%;height:86px;object-fit:cover";box.append(v)}
    else{const img=document.createElement("img");img.src=url;img.alt="Selected review photo";img.style.cssText="width:100%;height:86px;object-fit:cover";box.append(img)}
@@ -78,7 +78,7 @@ main{width:min(100%,620px);margin:30px auto}.brand{text-align:center;color:var(-
   const file=profileInput.files[0];profilePreview.replaceChildren();
   if(!file){profilePreview.textContent="आपकी Photo";return}
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3145728){show("Profile Photo JPG, PNG या WebP हो और 3 MB से छोटी होनी चाहिए।",true);profileInput.value="";profilePreview.textContent="आपकी Photo";return}
-  const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt="Profile photo preview";img.style.cssText="width:100%;height:100%;object-fit:cover";profilePreview.append(img);
+  const img=document.createElement("img");img.src=window.URL.createObjectURL(file);img.alt="Profile photo preview";img.style.cssText="width:100%;height:100%;object-fit:cover";profilePreview.append(img);
  });
  mediaInput.addEventListener("change",renderMediaPreview);
  if(!uuid.test(token)){form.querySelectorAll("input,textarea,button").forEach(x=>x.disabled=true);show("यह Review Link सही नहीं है। कृपया BodyExpertX से मिला लिंक खोलें।",true);return}
