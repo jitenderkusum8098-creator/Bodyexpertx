@@ -2853,6 +2853,44 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
  #bx3dSelector .bx3d-arrow{width:34px!important;height:34px!important;min-width:34px!important}
  #bx3dSelector .bx3d-dots{margin:15px auto 10px!important}
 }
+
+/* Final gender-card alignment: full character visible and compact selection button */
+#bx3dSelector .bx3d-stage{
+  height:570px!important;min-height:570px!important;
+  overflow:visible!important;
+  display:grid!important;align-items:center!important;justify-items:center!important;
+}
+#bx3dSelector .bx3d-character{
+  height:570px!important;min-height:570px!important;
+  width:100%!important;max-width:100%!important;
+  padding:28px 8px 18px!important;
+  overflow:visible!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#bx3dSelector .bx3d-character img{
+  display:block!important;
+  width:min(100%,330px)!important;
+  height:425px!important;max-height:425px!important;
+  margin:0 auto!important;
+  object-fit:contain!important;object-position:center center!important;
+  flex:0 0 auto!important;
+}
+#bx3dSelector .bx3d-character-label{
+  width:115px!important;min-width:115px!important;
+  padding:7px 8px!important;margin-top:8px!important;
+  border-radius:13px!important;
+  gap:1px!important;
+}
+#bx3dSelector .bx3d-character-label b{font-size:17px!important;letter-spacing:.08em!important;line-height:1.2!important}
+#bx3dSelector .bx3d-character-label small{font-size:10px!important;line-height:1.25!important}
+@media(max-width:560px){
+ #bx3dSelector .bx3d-stage{height:520px!important;min-height:520px!important}
+ #bx3dSelector .bx3d-character{height:520px!important;min-height:520px!important;padding:28px 4px 16px!important}
+ #bx3dSelector .bx3d-character img{height:385px!important;max-height:385px!important;width:min(100%,290px)!important}
+ #bx3dSelector .bx3d-character-label{width:112px!important;min-width:112px!important;padding:6px 7px!important;margin-top:7px!important}
+ #bx3dSelector .bx3d-character-label b{font-size:16px!important}
+ #bx3dSelector .bx3d-character-label small{font-size:10px!important}
+}
 </style>
 <script id="bex-public-review-home-loader">
 (()=> {
