@@ -2727,6 +2727,11 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
      function restart(){if(timer)clearInterval(timer);if(cards.length>1)timer=setInterval(()=>show(active+1),5200)}
      stage.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
      stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){show(active+(dx<0?1:-1));restart()}},{passive:true});
+     // Pointer swipe support for phones/tablets as well as mouse drag. Supabase-rendered offers use this path.
+     let pointerStartX=0,pointerStartY=0,pointerActive=false;
+     stage.addEventListener("pointerdown",e=>{pointerStartX=e.clientX;pointerStartY=e.clientY;pointerActive=true;if(timer)clearInterval(timer);});
+     stage.addEventListener("pointerup",e=>{if(!pointerActive)return;pointerActive=false;const dx=e.clientX-pointerStartX,dy=e.clientY-pointerStartY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){show(active+(dx<0?1:-1));restart()}else restart();});
+     stage.addEventListener("pointercancel",()=>{pointerActive=false;restart()});
      stage.addEventListener("mouseenter",()=>{if(timer)clearInterval(timer)});stage.addEventListener("mouseleave",restart);stage.addEventListener("focusin",()=>{if(timer)clearInterval(timer)});stage.addEventListener("focusout",restart);
      show(0);restart();
     }
