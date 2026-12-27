@@ -1562,6 +1562,51 @@ article.service .bx-massage-photo img {
   -webkit-text-fill-color:transparent!important;
   text-shadow:0 1px 0 #fff2c5,0 2px 0 #a96b16,0 3px 0 #71440c,0 4px 5px #0003!important;
 }
+
+/* Refine gold title, slightly enlarge character, and make gender label a real button */
+#bx3dSelector .bx3d-heading h2{
+  font-size:clamp(25px,5.4vw,34px)!important;
+  color:#f4c542!important;
+  background:linear-gradient(180deg,#fff3b0 0%,#ffd34f 32%,#d99a16 68%,#8c5108 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:.45px #9b620d!important;
+  text-shadow:0 1px 0 #fff4bd,0 2px 0 #bd8015,0 3px 0 #754308,0 4px 5px #0003!important;
+}
+#bx3dSelector .bx3d-character img{
+  width:min(100%,260px)!important;
+  max-height:370px!important;
+}
+#bx3dSelector .bx3d-character-label{
+  min-width:178px!important;
+  margin-top:5px!important;
+  padding:10px 27px!important;
+  border:2px solid #c99a2e!important;
+  border-radius:14px!important;
+  background:linear-gradient(180deg,#fff0b0 0%,#e7bd55 100%)!important;
+  box-shadow:0 3px 0 #9a6b17,0 5px 10px #0002!important;
+}
+#bx3dSelector .bx3d-character-label b{
+  color:#211807!important;
+  font-size:21px!important;
+  letter-spacing:.12em!important;
+}
+#bx3dSelector .bx3d-character-label small{
+  color:#51401d!important;
+  font-size:11px!important;
+  font-weight:700!important;
+}
+@media(max-width:560px){
+  #bx3dSelector .bx3d-character img{
+    width:min(100%,255px)!important;
+    max-height:365px!important;
+  }
+  #bx3dSelector .bx3d-character-label{
+    min-width:178px!important;
+    padding:9px 25px!important;
+  }
+}
 </style>
 </head>
 <body>
