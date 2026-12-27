@@ -1909,7 +1909,7 @@ article.service .bx-massage-photo img {
     <button class="bx3d-arrow" type="button" data-3d-step="-1" aria-label="Show previous person">‹</button>
     <button class="bx3d-character" type="button" data-3d-select="male" aria-label="Select Male">
       <span class="bx3d-orbit" aria-hidden="true"></span>
-      <img id="bx3dCharacterImage" src="./file_00000000b4909211a821e04eab13570d.png" alt="3D Male character" fetchpriority="high">
+      <img id="bx3dCharacterImage" src="./1000346917.png" alt="3D Male character" fetchpriority="high">
       <span class="bx3d-character-label"><b id="bx3dCharacterName">MALE</b><small>Tap to choose</small></span>
     </button>
     <button class="bx3d-arrow" type="button" data-3d-step="1" aria-label="Show next person">›</button>
@@ -2554,7 +2554,7 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     active=value==='female'?'female':'male';
     stage.dataset.active=active;
     root.dataset.active=active;
-    image.src=active==='male'?'./file_00000000b4909211a821e04eab13570d.png':'./file_000000007bd49211b7e071ac6892e450.png';
+    image.src=active==='male'?'./1000346917.png':'./1000346919.png';
     image.alt=active==='male'?'3D Male character':'3D Female character';
     name.textContent=active.toUpperCase();
     character.dataset['3dSelect']=active;
@@ -2753,6 +2753,25 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
  .bex-public-review-card{min-height:0;padding:12px 13px}
  .bex-public-review-avatar{width:62px;height:62px;flex-basis:62px}
  .bex-public-review-text{-webkit-line-clamp:3;line-height:1.4}
+}
+
+/* Gender-specific backgrounds for the uploaded transparent characters */
+#bx3dSelector .bx3d-stage,
+#bx3dSelector .bx3d-character{
+  transition:background .28s ease!important;
+}
+#bx3dSelector[data-active="male"] .bx3d-stage,
+#bx3dSelector[data-active="male"] .bx3d-character{
+  background:linear-gradient(145deg,#fffdf7 0%,#f8edcf 100%)!important;
+}
+#bx3dSelector[data-active="female"] .bx3d-stage,
+#bx3dSelector[data-active="female"] .bx3d-character{
+  background:linear-gradient(145deg,#fffafd 0%,#f8eaf2 100%)!important;
+}
+#bx3dSelector .bx3d-character img{
+  background:transparent!important;
+  object-fit:contain!important;
+  mix-blend-mode:normal!important;
 }
 </style>
 <script id="bex-public-review-home-loader">
