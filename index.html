@@ -2932,6 +2932,81 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
  #bx3dSelector .bx3d-character-label small{font-size:9px!important}
  #bx3dSelector .bx3d-dots{margin:5px auto 0!important}
 }
+
+/* Responsive gender selector: fit the complete card on laptop screens */
+#bx3dSelector{
+  box-sizing:border-box!important;
+  width:min(100%,980px)!important;
+  margin:18px auto!important;
+  padding:22px 18px 20px!important;
+  border:1px solid rgba(231,190,82,.8)!important;
+  border-radius:26px!important;
+  overflow:hidden!important;
+  color:#fff!important;
+  background:radial-gradient(ellipse at 50% 40%,#243d69 0%,#102747 55%,#07172d 100%)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.25)!important;
+}
+#bx3dSelector[data-active="female"]{
+  background:radial-gradient(ellipse at 50% 40%,#55204f 0%,#321039 55%,#19091f 100%)!important;
+}
+#bx3dSelector .bx3d-heading{margin:0 auto 8px!important}
+#bx3dSelector .bx3d-heading h2{
+  color:#fff!important;background:none!important;
+  -webkit-background-clip:initial!important;background-clip:initial!important;
+  -webkit-text-fill-color:#fff!important;-webkit-text-stroke:0!important;
+  font-size:clamp(25px,3vw,34px)!important;
+  line-height:1.12!important;text-shadow:0 2px 4px #0005!important;
+}
+#bx3dSelector .bx3d-stage,
+#bx3dSelector .bx3d-character,
+#bx3dSelector .bx3d-character-label{
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;border-color:transparent!important;
+}
+#bx3dSelector .bx3d-stage{
+  height:300px!important;min-height:300px!important;
+  max-width:100%!important;overflow:visible!important;
+}
+#bx3dSelector .bx3d-character{
+  height:300px!important;min-height:300px!important;
+  max-width:100%!important;padding:0 4px 5px!important;
+  justify-content:center!important;
+}
+#bx3dSelector .bx3d-character img{
+  width:min(100%,225px)!important;height:auto!important;
+  max-height:245px!important;object-fit:contain!important;
+  background:transparent!important;
+}
+#bx3dSelector .bx3d-character-label{
+  min-width:125px!important;margin-top:3px!important;
+  padding:7px 15px!important;border:1px solid #c99a2e!important;
+  border-radius:12px!important;
+  background:linear-gradient(180deg,#fff0b0 0%,#e7bd55 100%)!important;
+  box-shadow:0 3px 0 #9a6b17!important;
+}
+#bx3dSelector .bx3d-character-label b{font-size:17px!important;color:#211807!important}
+#bx3dSelector .bx3d-character-label small{font-size:10px!important;color:#51401d!important}
+#bx3dSelector .bx3d-dots{margin:6px auto 10px!important}
+#bx3dSelector .bx3d-dot:not(.is-active){background:#ffffff55!important;border-color:#ffffff99!important}
+#bx3dSelector .bx3d-dot.is-active{background:#e8bd4e!important;border-color:#fff0b4!important}
+#bx3dSelector .bx3d-status{margin:7px auto 0!important;color:#fff!important;font-size:12px!important}
+@media(min-width:561px) and (max-height:850px){
+  #bx3dSelector{padding:14px 18px 12px!important;margin:10px auto!important}
+  #bx3dSelector .bx3d-heading{margin-bottom:4px!important}
+  #bx3dSelector .bx3d-stage,
+  #bx3dSelector .bx3d-character{height:260px!important;min-height:260px!important}
+  #bx3dSelector .bx3d-character img{max-height:205px!important;width:min(100%,205px)!important}
+  #bx3dSelector .bx3d-dots{margin:4px auto 6px!important}
+  #bx3dSelector .bx3d-status{font-size:11px!important;margin-top:4px!important}
+}
+@media(max-width:560px){
+  #bx3dSelector{width:calc(100% - 34px)!important;padding:14px 10px 12px!important;margin:12px auto!important}
+  #bx3dSelector .bx3d-stage,
+  #bx3dSelector .bx3d-character{height:300px!important;min-height:300px!important}
+  #bx3dSelector .bx3d-character img{max-height:245px!important;width:min(100%,220px)!important}
+  #bx3dSelector .bx3d-status{font-size:11px!important}
+}
+
 </style>
 <script id="bex-public-review-home-loader">
 (()=> {
@@ -2984,56 +3059,3 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
 })();
 </script>
 </body></html>
-
-/* Gender carousel: distinct rich colors for male and female slides */
-#bx3dSelector,
-#bx3dSelector[data-active="male"],
-#bx3dSelector[data-active="female"]{
-  color:#fff!important;
-  border:1px solid rgba(231,190,82,.75)!important;
-  border-radius:28px!important;
-  overflow:hidden!important;
-  background:radial-gradient(ellipse at 50% 42%,#243d69 0%,#102747 52%,#07172d 100%)!important;
-  box-shadow:0 14px 36px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.06)!important;
-}
-#bx3dSelector[data-active="female"]{
-  background:radial-gradient(ellipse at 50% 42%,#55204f 0%,#321039 55%,#19091f 100%)!important;
-}
-#bx3dSelector .bx3d-heading h2{
-  color:#fff!important;
-  background:none!important;
-  -webkit-background-clip:initial!important;
-  background-clip:initial!important;
-  -webkit-text-fill-color:#fff!important;
-  -webkit-text-stroke:0!important;
-  text-shadow:0 2px 4px rgba(0,0,0,.35)!important;
-}
-#bx3dSelector .bx3d-stage,
-#bx3dSelector .bx3d-stage[data-active="male"],
-#bx3dSelector .bx3d-stage[data-active="female"],
-#bx3dSelector .bx3d-character,
-#bx3dSelector .bx3d-character-label{
-  background:transparent!important;
-  background-image:none!important;
-  box-shadow:none!important;
-}
-#bx3dSelector .bx3d-character img{
-  background:transparent!important;
-}
-#bx3dSelector[data-active="male"] .bx3d-dot.is-active{
-  background:#e8bd4e!important;
-  border-color:#fff0b4!important;
-  box-shadow:0 0 12px rgba(63,157,255,.65)!important;
-}
-#bx3dSelector[data-active="female"] .bx3d-dot.is-active{
-  background:#e8bd4e!important;
-  border-color:#fff0b4!important;
-  box-shadow:0 0 12px rgba(236,76,192,.65)!important;
-}
-#bx3dSelector .bx3d-dot:not(.is-active){
-  background:rgba(255,255,255,.22)!important;
-  border-color:rgba(255,255,255,.35)!important;
-}
-#bx3dSelector .bx3d-status{
-  color:rgba(255,255,255,.88)!important;
-}
