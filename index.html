@@ -1821,6 +1821,56 @@ article.service .bx-massage-photo img {
     padding:4px 6px!important;
   }
 }
+
+/* Remove leftover fixed stage height so the white card ends just below the choice */
+#bx3dSelector{
+  padding-top:10px!important;
+  padding-bottom:8px!important;
+}
+#bx3dSelector .bx3d-stage{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#bx3dSelector .bx3d-character{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  align-self:auto!important;
+  padding:0 2px 2px!important;
+}
+#bx3dSelector .bx3d-character img{
+  height:235px!important;
+  max-height:235px!important;
+  width:min(100%,205px)!important;
+  flex:0 0 auto!important;
+}
+#bx3dSelector .bx3d-character-label{
+  margin-top:2px!important;
+}
+#bx3dSelector .bx3d-dots{
+  margin:6px auto 6px!important;
+}
+#bx3dSelector .bx3d-status{
+  margin:4px auto 0!important;
+}
+@media(max-width:560px){
+  #bx3dSelector{
+    padding-top:8px!important;
+    padding-bottom:6px!important;
+  }
+  #bx3dSelector .bx3d-stage,
+  #bx3dSelector .bx3d-character{
+    height:auto!important;
+    min-height:0!important;
+  }
+  #bx3dSelector .bx3d-character img{
+    height:225px!important;
+    max-height:225px!important;
+    width:min(100%,200px)!important;
+  }
+}
 </style>
 </head>
 <body>
