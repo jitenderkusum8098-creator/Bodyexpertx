@@ -1472,7 +1472,7 @@ article.service .bx-massage-photo img {
     <button class="bx3d-arrow" type="button" data-3d-step="-1" aria-label="Show previous person">‹</button>
     <button class="bx3d-character" type="button" data-3d-select="male" aria-label="Select Male">
       <span class="bx3d-orbit" aria-hidden="true"></span>
-      <img id="bx3dCharacterImage" src="./bex-3d-male.jpg" alt="3D Male character" fetchpriority="high">
+      <img id="bx3dCharacterImage" src="./bex-3d-male.png" alt="3D Male character" fetchpriority="high">
       <span class="bx3d-character-label"><b id="bx3dCharacterName">MALE</b><small>Tap to choose</small></span>
     </button>
     <button class="bx3d-arrow" type="button" data-3d-step="1" aria-label="Show next person">›</button>
@@ -2117,7 +2117,7 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     active=value==='female'?'female':'male';
     stage.dataset.active=active;
     root.dataset.active=active;
-    image.src=active==='male'?'./bex-3d-male.jpg':'./bex-3d-female.jpg';
+    image.src=active==='male'?'./bex-3d-male.png':'./bex-3d-female.png';
     image.alt=active==='male'?'3D Male character':'3D Female character';
     name.textContent=active.toUpperCase();
     character.dataset['3dSelect']=active;
