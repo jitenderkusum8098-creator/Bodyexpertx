@@ -1413,6 +1413,26 @@ article.service .bx-massage-photo img {
   ]
 }
 </script>
+<style id="bx3d-selector-styles">
+.bx3d-selector{--bx3d-accent:#e5b94f;position:relative;isolation:isolate;overflow:hidden;padding:34px 18px 42px;border-top:1px solid #5c451b;border-bottom:1px solid #5c451b;background:radial-gradient(ellipse at 50% 10%,#4b2e08 0%,#171108 42%,#08090b 78%);color:#f8f2e4;transition:background .45s ease}
+.bx3d-selector[data-active="female"]{--bx3d-accent:#e3a0ff;background:radial-gradient(ellipse at 50% 10%,#482052 0%,#1c1025 42%,#08090b 78%)}
+.bx3d-heading{text-align:center;max-width:760px;margin:0 auto 12px}.bx3d-heading h2{margin:7px 0;color:#f6d47c;font-size:clamp(25px,4vw,38px);line-height:1.15}.bx3d-heading p{margin:0;color:#c9c0ae;font-size:13px}
+.bx3d-stage{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;justify-items:center;max-width:850px;min-height:390px;margin:0 auto;border:1px solid #8b6825;border-radius:24px;background:radial-gradient(ellipse at 50% 75%,#6e450f55,transparent 52%),linear-gradient(135deg,#15110b,#08090b 65%,#1c120a);box-shadow:0 14px 42px #0008;overflow:hidden;transition:background .4s,border-color .4s}
+.bx3d-stage[data-active="female"]{border-color:#9b5db4;background:radial-gradient(ellipse at 50% 75%,#8b3eaa44,transparent 52%),linear-gradient(135deg,#211027,#09090d 65%,#2b1232)}
+.bx3d-stage:before,.bx3d-stage:after{content:"";position:absolute;pointer-events:none;width:340px;height:340px;border:1px solid var(--bx3d-accent);border-radius:50%;opacity:.2;filter:blur(.2px)}.bx3d-stage:before{left:-210px;bottom:-220px}.bx3d-stage:after{right:-210px;top:-220px}
+.bx3d-arrow{position:relative;z-index:3;width:42px;height:42px;border:1px solid var(--bx3d-accent);border-radius:50%;background:#08090be8;color:var(--bx3d-accent);font-size:30px;line-height:1;cursor:pointer}
+.bx3d-character{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;align-self:stretch;width:min(100%,340px);min-height:390px;padding:10px 4px 14px;border:0;background:transparent;color:#f6d47c;cursor:pointer}
+.bx3d-character img{display:block;width:min(100%,190px);height:315px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 20px #0009);mix-blend-mode:screen;transition:transform .3s}
+.bx3d-character:hover img{transform:translateY(-5px) scale(1.025)}
+.bx3d-character-label{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:150px;margin-top:-2px;padding:8px 22px;border:1px solid var(--bx3d-accent);border-radius:999px;background:#09090beF;box-shadow:0 0 20px color-mix(in srgb,var(--bx3d-accent) 28%,transparent)}
+.bx3d-character-label b{font-size:17px;letter-spacing:.12em;color:var(--bx3d-accent)}.bx3d-character-label small{font-size:10px;color:#c9c0ae}
+.bx3d-dots{display:flex;justify-content:center;gap:11px;margin:14px auto 22px}.bx3d-dot{width:10px;height:10px;padding:0;border:1px solid var(--bx3d-accent);border-radius:50%;background:#655b4c;cursor:pointer}.bx3d-dot.is-active{background:var(--bx3d-accent);box-shadow:0 0 12px var(--bx3d-accent)}
+.bx3d-services{max-width:760px;margin:0 auto;padding:21px;border:1px solid var(--bx3d-accent);border-radius:20px;background:linear-gradient(145deg,#17130dF2,#08090bf5);box-shadow:0 12px 34px #0008;animation:bx3d-reveal .35s ease both}.bx3d-services[hidden]{display:none!important}
+.bx3d-services-heading{text-align:center;margin-bottom:17px}.bx3d-services-heading span{display:inline-block;color:var(--bx3d-accent);font-weight:900;letter-spacing:.13em;font-size:clamp(19px,3vw,27px)}.bx3d-services-heading h3{margin:3px 0 0;color:#fff8e8;font-size:clamp(18px,2.5vw,25px)}
+.bx3d-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.bx3d-service-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:17px 12px;border:1px solid var(--bx3d-accent);border-radius:16px;background:radial-gradient(circle at 50% 0%,#ffffff12,transparent 55%),#111114;color:#f7e6b8;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}.bx3d-service-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #0008}.bx3d-service-icon{display:grid;place-items:center;width:47px;height:47px;border:1px solid var(--bx3d-accent);border-radius:50%;color:var(--bx3d-accent);font-size:27px}.bx3d-service-card strong{font-size:20px}.bx3d-service-card small{display:inline-flex;gap:8px;align-items:center;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#f8d878,#c48a22);color:#17120a;font-weight:900}.bx3d-status{text-align:center;margin:13px 0 0;color:#d3c6a5;font-size:11px}
+@keyframes bx3d-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.bx3d-selector{padding:27px 12px 34px}.bx3d-stage{grid-template-columns:38px minmax(0,1fr) 38px;min-height:350px;border-radius:19px}.bx3d-arrow{width:34px;height:34px;font-size:25px}.bx3d-character{min-height:350px}.bx3d-character img{height:285px;width:min(100%,175px)}.bx3d-services{padding:15px}.bx3d-service-grid{gap:10px}.bx3d-service-card{min-height:135px;padding:12px 7px}.bx3d-service-card strong{font-size:17px}.bx3d-service-card small{padding:7px 12px;font-size:11px}}
+</style>
 </head>
 <body>
 <header class="header"><div class="wrap nav">
@@ -1442,27 +1462,39 @@ article.service .bx-massage-photo img {
 
 
 <section class="category-section" id="categories"><div class="wrap">
-<div class="bx-audience-picker" aria-labelledby="bx-audience-title">
-  <div class="bx-audience-heading"><span class="eyebrow">STEP 1 · CUSTOMER CATEGORY</span><h3 id="bx-audience-title">Who are you booking for?</h3><p>Select the person who will receive the service.</p></div>
-  <div class="bx-audience-options">
-    <button class="bx-audience-card" type="button" data-audience="male" aria-pressed="false">
-      <span class="bx-audience-symbol" aria-hidden="true">M</span><span class="bx-audience-copy"><strong>Male</strong><small>Services for Men</small></span><span class="bx-audience-check" aria-hidden="true">✓</span>
-    </button>
-    <button class="bx-audience-card" type="button" data-audience="female" aria-pressed="false">
-      <span class="bx-audience-symbol" aria-hidden="true">F</span><span class="bx-audience-copy"><strong>Female</strong><small>Services for Women</small></span><span class="bx-audience-check" aria-hidden="true">✓</span>
-    </button>
+<div class="bx3d-selector" id="bx3dSelector" data-active="male">
+  <div class="bx3d-heading">
+    <span class="eyebrow">STEP 1 · CHOOSE WHO THE SERVICE IS FOR</span>
+    <h2>Choose Your Experience</h2>
+    <p>Swipe to switch between Male and Female. Tap the character to continue.</p>
   </div>
-  <p class="bx-audience-status" aria-live="polite">Please choose Male or Female to continue.</p>
+  <div class="bx3d-stage" id="bx3dStage" data-active="male">
+    <button class="bx3d-arrow" type="button" data-3d-step="-1" aria-label="Show previous person">‹</button>
+    <button class="bx3d-character" type="button" data-3d-select="male" aria-label="Select Male">
+      <span class="bx3d-orbit" aria-hidden="true"></span>
+      <img id="bx3dCharacterImage" src="./bex-3d-male.jpg" alt="3D Male character" fetchpriority="high">
+      <span class="bx3d-character-label"><b id="bx3dCharacterName">MALE</b><small>Tap to choose</small></span>
+    </button>
+    <button class="bx3d-arrow" type="button" data-3d-step="1" aria-label="Show next person">›</button>
+  </div>
+  <div class="bx3d-dots" aria-label="Choose gender">
+    <button type="button" class="bx3d-dot is-active" data-3d-select="male" aria-label="Male"></button>
+    <button type="button" class="bx3d-dot" data-3d-select="female" aria-label="Female"></button>
+  </div>
+  <div class="bx3d-services" id="bx3dServices" hidden aria-live="polite">
+    <div class="bx3d-services-heading"><span id="bx3dGenderLabel">3D MALE</span><h3>Choose Your Service</h3></div>
+    <div class="bx3d-service-grid">
+      <a class="bx3d-service-card" href="./massage-choice-v2.html?v=20261227-3d-selector&amp;audience=male">
+        <span class="bx3d-service-icon" aria-hidden="true">✦</span><strong>Massage</strong><small>Book Now <b aria-hidden="true">↗</b></small>
+      </a>
+      <a class="bx3d-service-card" href="./salon-choice.html?v=20261227-3d-selector&amp;audience=male">
+        <span class="bx3d-service-icon bx3d-scissors" aria-hidden="true">✂</span><strong>Salon</strong><small>Book Now <b aria-hidden="true">↗</b></small>
+      </a>
+    </div>
+  </div>
+  <p class="bx3d-status" aria-live="polite">Swipe left or right to change. Tap the character to see Massage and Salon.</p>
 </div>
-<div class="category-grid bx-clean-service-grid">
-<a class="category-card bx-clean-service-card" href="./massage-choice-v2.html?v=20261012-gold-card-layout-2" aria-label="Book Massage">
-<div class="category-card-media"><img loading="lazy" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" alt="Professional massage therapy"><span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11.5c1.2-1.2 2.4-1.8 3.7-1.8 1.1 0 1.8.6 2.3 1.4l1.2 2.1c.5.9 1.2 1.3 2.1 1.3h1.2"/><path d="M4 14.5c1.6-2.1 3.4-3.2 5.2-3.2 1.2 0 2.2.6 2.8 1.7l1.1 1.8c.5.8 1.1 1.2 2 1.2H19"/><path d="M8 7.5c.7-1.2 1.8-2 3.2-2.3M16.5 5.5l1 1M5 19h14"/></svg></span></div>
-<h2>Massage</h2><div class="category-select-row"><span class="category-select">Book Now <span aria-hidden="true">↗</span></span></div></a>
-<a class="category-card bx-clean-service-card" href="./salon-choice.html?v=20261102-salon-gender-choice" aria-label="Book Salon">
-<div class="category-card-media"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" alt="Professional salon haircut and styling"><span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="m8.2 7.2 11 10.1M8.2 16.8 19 6.5M14 11l-2 2"/></svg></span></div>
-<h2>Salon</h2><div class="category-select-row"><span class="category-select">Book Now <span aria-hidden="true">↗</span></span></div></a>
-</div>
-</div></section>
+</div></section>>
 
 <section class="bx-trending-section" aria-label="Trending services">
   <div class="wrap">
@@ -2079,55 +2111,47 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
   try{selected=sessionStorage.getItem('bex_booking_audience')||'';}catch(e){}
   function apply(value){
     selected=value;
-    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.audience===value)));
-    links.forEach(link=>{
-      const url=new URL(link.getAttribute('href'),location.href);
-      url.searchParams.set('audience',value);
-      link.href=url.pathname+url.search+url.hash;
-      link.classList.remove('bx-audience-locked');
-    });
-    status.textContent=value==='male'?'Selected: Male — now choose Massage or Salon.':'Selected: Female — now choose Massage or Salon.';
-    try{sessionStorage.setItem('bex_booking_audience',value);}catch(e){}
-  }
-  buttons.forEach(button=>button.addEventListener('click',()=>apply(button.dataset.audience)));
-  const modal=document.createElement('div');
-  modal.className='bx-audience-modal';
-  modal.setAttribute('role','dialog');
-  modal.setAttribute('aria-modal','true');
-  modal.setAttribute('aria-labelledby','bx-audience-modal-title');
-  modal.hidden=true;
-  modal.innerHTML='<div class="bx-audience-modal-backdrop" data-close="1"></div><div class="bx-audience-modal-box"><button type="button" class="bx-audience-modal-close" aria-label="Close">×</button><p class="bx-audience-modal-kicker">ONE-TIME SELECTION</p><h3 id="bx-audience-modal-title">Who is this service for?</h3><p>Choose once to continue to Massage or Salon.</p><div class="bx-audience-modal-actions"><button type="button" data-pick="male">Male</button><button type="button" data-pick="female">Female</button></div></div>';
-  document.body.appendChild(modal);
-  function closeModal(){modal.hidden=true;}
-  function openModal(){modal.hidden=false;modal.querySelector('[data-pick="male"]').focus();}
-  modal.addEventListener('click',event=>{
-    if(event.target.closest('[data-close]')||event.target.closest('.bx-audience-modal-close'))closeModal();
-    const choice=event.target.closest('[data-pick]');
-    if(choice){apply(choice.dataset.pick);closeModal();}
-  });
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)closeModal();});
-  links.forEach(link=>{
-    link.classList.add('bx-audience-locked');
-    link.addEventListener('click',event=>{
-      if(!selected){event.preventDefault();openModal();}
-    });
-  });
-  if(selected==='male'||selected==='female')apply(selected);
-})();
-</script>
-
-<script id="bex-special-offers-carousel-script">
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button<script>
 (function(){
-  const stage=document.getElementById('bxOffersStage');
-  if(!stage || stage.dataset.ready==='true') return;
-  stage.dataset.ready='true';
-  const cards=Array.from(stage.querySelectorAll('.bx-offer-card'));
-  const count=document.getElementById('bxOffersCount');
-  const dots=document.getElementById('bxOffersDots');
-  if(!cards.length) return;
-  let active=0,startX=0,startY=0,dragging=false,timer=null;
-  cards.forEach((card,i)=>{
-    const dot=document.createElement('button');
+  const root=document.getElementById('bx3dSelector');
+  if(!root)return;
+  const stage=root.querySelector('#bx3dStage');
+  const image=root.querySelector('#bx3dCharacterImage');
+  const name=root.querySelector('#bx3dCharacterName');
+  const services=root.querySelector('#bx3dServices');
+  const genderLabel=root.querySelector('#bx3dGenderLabel');
+  const status=root.querySelector('.bx3d-status');
+  const dots=[...root.querySelectorAll('.bx3d-dot')];
+  const character=root.querySelector('.bx3d-character');
+  let active='male',touchStartX=0;
+  function show(value,reveal){
+    active=value==='female'?'female':'male';
+    stage.dataset.active=active;
+    root.dataset.active=active;
+    image.src=active==='male'?'./bex-3d-male.jpg':'./bex-3d-female.jpg';
+    image.alt=active==='male'?'3D Male character':'3D Female character';
+    name.textContent=active.toUpperCase();
+    character.dataset['3dSelect']=active;
+    character.setAttribute('aria-label','Select '+(active==='male'?'Male':'Female'));
+    genderLabel.textContent='3D '+active.toUpperCase();
+    dots.forEach(dot=>dot.classList.toggle('is-active',dot.dataset['3dSelect']===active));
+    services.hidden=!reveal;
+    status.textContent=reveal?'Selected '+(active==='male'?'Male':'Female')+'. Choose Massage or Salon below.':'Swipe left or right to change. Tap the character to see Massage and Salon.';
+    try{sessionStorage.setItem('bex_booking_audience',active);}catch(e){}
+  }
+  root.querySelectorAll('[data-3d-select]').forEach(button=>button.addEventListener('click',()=>show(button.dataset['3dSelect'],true)));
+  root.querySelectorAll('[data-3d-step]').forEach(button=>button.addEventListener('click',()=>show(active==='male'?'female':'male',false)));
+  stage.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',event=>{
+    const dx=event.changedTouches[0].clientX-touchStartX;
+    if(Math.abs(dx)>42)show(dx<0?'female':'male',false);
+  },{passive:true});
+  stage.addEventListener('keydown',event=>{
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();show(active==='male'?'female':'male',false);}
+  });
+  show('male',false);
+})();
+</script>nt.createElement('button');
     dot.type='button';dot.setAttribute('aria-label','Show offer '+(i+1));
     dot.addEventListener('click',()=>show(i,true));
     dots.appendChild(dot);
