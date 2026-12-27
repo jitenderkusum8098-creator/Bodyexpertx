@@ -1434,7 +1434,7 @@ article.service .bx-massage-photo img {
 @keyframes bx3d-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){.bx3d-selector{padding:27px 12px 34px}.bx3d-stage{min-height:400px}.bx3d-character{min-height:400px;padding:10px 2px 14px}.bx3d-character img{height:335px;width:min(100%,270px)}.bx3d-character-label{margin-top:5px}.bx3d-services{padding:15px}.bx3d-service-grid{gap:10px}.bx3d-service-card{min-height:135px;padding:12px 7px}.bx3d-service-card strong{font-size:17px}.bx3d-service-card small{padding:7px 12px;font-size:11px}}
 
-/* Final clean white gender card: remove every decorative gold circle and shorten height */
+/* Corrected compact white selector: keep stage visible, remove decorative circles */
 #bx3dSelector,
 #bx3dSelector[data-active="male"],
 #bx3dSelector[data-active="female"],
@@ -1447,7 +1447,6 @@ article.service .bx-massage-photo img {
   background-image:none!important;
   box-shadow:none!important;
 }
-#bx3dSelector .bx3d-stage,
 #bx3dSelector .bx3d-stage:before,
 #bx3dSelector .bx3d-stage:after,
 #bx3dSelector .bx3d-character:before,
@@ -1460,19 +1459,28 @@ article.service .bx-massage-photo img {
   content:none!important;
   display:none!important;
 }
+#bx3dSelector .bx3d-arrow{display:none!important}
 #bx3dSelector .bx3d-stage{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
   min-height:320px!important;
   height:320px!important;
   max-width:100%!important;
-  overflow:visible!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
 }
 #bx3dSelector .bx3d-character{
+  display:flex!important;
   min-height:320px!important;
   height:320px!important;
   max-width:100%!important;
   padding:0 4px 8px!important;
+  border:0!important;
+  border-radius:0!important;
 }
 #bx3dSelector .bx3d-character img{
+  display:block!important;
   width:min(100%,250px)!important;
   height:260px!important;
   max-height:260px!important;
@@ -1483,6 +1491,7 @@ article.service .bx-massage-photo img {
   mix-blend-mode:normal!important;
 }
 #bx3dSelector .bx3d-character-label{
+  display:flex!important;
   margin-top:2px!important;
   padding:5px 18px!important;
   min-width:140px!important;
@@ -1490,7 +1499,6 @@ article.service .bx-massage-photo img {
   border-radius:0!important;
 }
 #bx3dSelector .bx3d-dots{margin:12px auto 18px!important}
-#bx3dSelector .bx3d-selector{background:#fff!important}
 @media(max-width:560px){
   #bx3dSelector{padding:20px 12px 24px!important}
   #bx3dSelector .bx3d-stage,
