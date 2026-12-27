@@ -177,18 +177,25 @@ Deno.serve(async(req:Request)=>{
    return json({success:true,token,therapist_name:therapist.display_name,service_name:job.service_name,reference_code:job.reference_code,rating_url:"https://jitenderkusum8098-creator.github.io/Bodyexpertx/therapist-rating.html?token="+token});
   }
   if(action==="job"){
-   const id=String(body.booking_id??""),decision=String(body.decision??"");if(!/^[0-9a-f-]{36}$/i.test(id)||!["accept","reject","start","request-end-otp","verify-end-otp","cancel"].includes(decision))return json({error:"Invalid job action."},400);
+   const id=String(body.booking_id??""),decision=String(body.decision??"");if(!/^[0-9a-f-]{36}$/i.test(id)||!["accept","reject","arrived","start","request-end-otp","verify-end-otp","cancel"].includes(decision))return json({error:"Invalid job action."},400);
    const {data:job,error:jError}=await db.from("booking_assignments").select("id,therapist_id,zone_id,service_type,tier,status,reference_code,service_name,customer_name,customer_phone,customer_address,booking_amount,partner_id,partner_referral_id,completion_otp_hash,completion_otp_expires_at,completion_otp_attempts,job_started_at,rating_reissue_count").eq("id",id).maybeSingle();if(jError)throw jError;if(!job||job.therapist_id!==therapist.id)return json({error:"This job is not assigned to your account."},403);
    if(decision==="accept"){if(!["awaiting_whatsapp","whatsapp_opened"].includes(job.status))return json({error:"This job is no longer waiting for acceptance."},409);const {error}=await db.from("booking_assignments").update({status:"confirmed",updated_at:new Date().toISOString()}).eq("id",id).eq("therapist_id",therapist.id);if(error)throw error;return json({success:true,message:"Job accepted. Admin record updated."})}
-   if(decision==="start"){
-    if(job.status!=="confirmed")return json({error:"Pehle job accept honi chahiye. Sirf accepted job start ho sakti hai."},409);
-    const startedAt=new Date().toISOString();
-    const {data:changed,error}=await db.from("booking_assignments").update({status:"reached",job_started_at:startedAt,updated_at:startedAt}).eq("id",id).eq("therapist_id",therapist.id).eq("status","confirmed").select("id").maybeSingle();
+   if(decision==="arrived"){
+    if(job.status!=="confirmed")return json({error:"Pehle job accept honi chahiye. Sirf accepted job par arrival mark ho sakta hai."},409);
+    const arrivedAt=new Date().toISOString();
+    const {data:changed,error}=await db.from("booking_assignments").update({status:"reached",updated_at:arrivedAt}).eq("id",id).eq("therapist_id",therapist.id).eq("status","confirmed").is("job_started_at",null).select("id").maybeSingle();
     if(error)throw error;if(!changed)return json({error:"Job status badal chuka hai. Refresh karke dobara dekhein."},409);
-    return json({success:true,message:"Job start ho gayi. Service poori hone par Customer OTP verify karke End Job karein."});
+    return json({success:true,message:"Aapki arrival Admin booking record mein save ho gayi. Service shuru karne ke liye Start Job dabayein aur Customer ka Start Job OTP verify karein."});
+   }
+   if(decision==="start"){
+    if(job.status!=="reached"||job.job_started_at)return json({error:"Pehle Main Pahunch Gaya mark karein. Sirf arrival ke baad Start Job ho sakti hai."},409);
+    const startedAt=new Date().toISOString();
+    const {data:changed,error}=await db.from("booking_assignments").update({job_started_at:startedAt,updated_at:startedAt}).eq("id",id).eq("therapist_id",therapist.id).eq("status","reached").is("job_started_at",null).select("id").maybeSingle();
+    if(error)throw error;if(!changed)return json({error:"Job status badal chuka hai. Refresh karke dobara dekhein."},409);
+    return json({success:true,message:"Start Job OTP verify ho gaya. Service timer shuru ho gaya. Service poori hone par Customer OTP verify karke End Job karein."});
    }
    if(decision==="request-end-otp"){
-    if(job.status!=="reached")return json({error:"Pehle Start Job dabayein; OTP sirf in-progress job ke liye milega."},409);
+    if(job.status!=="reached"||!job.job_started_at)return json({error:"Pehle Start Job OTP verify karke service shuru karein."},409);
     if(!job.customer_phone)return json({error:"Customer ka mobile number saved nahi hai. Admin se number update karwayein."},409);
     const n=crypto.getRandomValues(new Uint32Array(1))[0]%1000000,otp=String(n).padStart(6,"0"),expiresAt=new Date(Date.now()+10*60*1000).toISOString();
     const {error}=await db.from("booking_assignments").update({completion_otp_hash:await hashToken(id+":"+otp),completion_otp_expires_at:expiresAt,completion_otp_attempts:0,updated_at:new Date().toISOString()}).eq("id",id).eq("therapist_id",therapist.id).eq("status","reached");
@@ -198,7 +205,7 @@ Deno.serve(async(req:Request)=>{
     return json({success:true,message:"Customer ko WhatsApp par OTP message bhejein. OTP 10 minute valid rahega.",whatsapp_url:"https://wa.me/"+waPhone+"?text="+encodeURIComponent(message),expires_at:expiresAt});
    }
    if(decision==="verify-end-otp"){
-    if(job.status!=="reached")return json({error:"Sirf in-progress job End Job ho sakti hai."},409);
+    if(job.status!=="reached"||!job.job_started_at)return json({error:"Sirf Start Job OTP verify hone ke baad in-progress job End Job ho sakti hai."},409);
     const otp=String(body.otp??"").trim();
     if(!/^\d{6}$/.test(otp))return json({error:"6 digit Customer OTP daalein."},400);
     if(Number(job.completion_otp_attempts||0)>=5)return json({error:"OTP ke 5 galat attempts ho chuke hain. Naya OTP mangwayein."},429);
