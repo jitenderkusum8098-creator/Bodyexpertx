@@ -2721,16 +2721,17 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
       const cta=document.createElement("span");cta.className="bx-offer-cta";cta.textContent="BOOK NOW ↗";content.append(cta);
       card.append(content);stage.append(card);
      });
-     const cards=Array.from(stage.querySelectorAll(".bx-offer-card"));let active=0,timer=null,pointerStartX=0,pointerStartY=0,pointerActive=false,suppressClick=false;
-     function show(next){active=(next+cards.length)%cards.length;cards.forEach((card,i)=>{const delta=(i-active+cards.length)%cards.length;const pos=delta===0?"0":delta===1?"1":delta===cards.length-1?"-1":"hidden";card.dataset.position=pos;card.setAttribute("aria-hidden",pos==="hidden"?"true":"false")});count.textContent=(active+1)+" / "+cards.length;Array.from(dots.children).forEach((d,i)=>d.setAttribute("aria-current",String(i===active)))}
-     cards.forEach((card,i)=>{const dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","Show offer "+(i+1));dot.addEventListener("click",()=>{show(i);restart()});dots.append(dot);card.addEventListener("click",e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;return}const pos=card.dataset.position;if(pos==="1"||pos==="-1"){e.preventDefault();show((active+(pos==="1"?1:-1)+cards.length)%cards.length);restart()}})});
-     function restart(){if(timer)clearInterval(timer);if(cards.length>1)timer=setInterval(()=>show(active+1),5200)}
-     // Use Pointer Events only: touch browsers also emit pointer events, so separate touch handlers double-fired and could cancel the swipe.
-     stage.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;pointerStartX=e.clientX;pointerStartY=e.clientY;pointerActive=true;if(timer)clearInterval(timer);try{stage.setPointerCapture(e.pointerId)}catch(_){}});
-     stage.addEventListener("pointerup",e=>{if(!pointerActive)return;pointerActive=false;const dx=e.clientX-pointerStartX,dy=e.clientY-pointerStartY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){suppressClick=true;show(active+(dx<0?1:-1));restart();setTimeout(()=>{suppressClick=false},450)}else restart();});
-     stage.addEventListener("pointercancel",()=>{pointerActive=false;restart()});
-     stage.addEventListener("mouseenter",()=>{if(timer)clearInterval(timer)});stage.addEventListener("mouseleave",restart);stage.addEventListener("focusin",()=>{if(timer)clearInterval(timer)});stage.addEventListener("focusout",restart);
-     show(0);restart();
+     const cards=Array.from(stage.querySelectorAll(".bx-offer-card"));let active=0,timer=null,pointerStartX=0,pointerStartY=0,pointerId=null,suppressClick=false;
+      function show(next){active=(next+cards.length)%cards.length;cards.forEach((card,i)=>{const delta=(i-active+cards.length)%cards.length;const pos=delta===0?"0":delta===1?"1":delta===cards.length-1?"-1":"hidden";card.dataset.position=pos;card.setAttribute("aria-hidden",pos==="hidden"?"true":"false")});count.textContent=(active+1)+" / "+cards.length;Array.from(dots.children).forEach((d,i)=>d.setAttribute("aria-current",String(i===active)))}
+      function restart(){if(timer)clearInterval(timer);if(cards.length>1)timer=setInterval(()=>show(active+1),5200)}
+      cards.forEach((card,i)=>{const dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","Show offer "+(i+1));dot.addEventListener("click",()=>{show(i);restart()});dots.append(dot);card.addEventListener("click",e=>{const pos=card.dataset.position;if(pos==="1"||pos==="-1"){e.preventDefault();show((active+(pos==="1"?1:-1)+cards.length)%cards.length);restart()}})});
+      // Preserve the original layered 3D stack. Listen for pointer release on window so a drag can finish outside the card.
+      stage.addEventListener("pointerdown",e=>{if(!e.isPrimary||(e.pointerType==="mouse"&&e.button!==0))return;pointerId=e.pointerId;pointerStartX=e.clientX;pointerStartY=e.clientY;if(timer)clearInterval(timer);});
+      stage.addEventListener("click",e=>{if(!suppressClick)return;suppressClick=false;e.preventDefault();e.stopPropagation();},true);
+      window.addEventListener("pointerup",e=>{if(pointerId===null||e.pointerId!==pointerId)return;pointerId=null;const dx=e.clientX-pointerStartX,dy=e.clientY-pointerStartY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){suppressClick=true;show(active+(dx<0?1:-1));restart();setTimeout(()=>{suppressClick=false},500)}else restart();});
+      window.addEventListener("pointercancel",e=>{if(pointerId!==null&&e.pointerId===pointerId){pointerId=null;restart()}});
+      stage.addEventListener("mouseenter",()=>{if(timer)clearInterval(timer)});stage.addEventListener("mouseleave",restart);stage.addEventListener("focusin",()=>{if(timer)clearInterval(timer)});stage.addEventListener("focusout",restart);
+      show(0);restart();
     }
    } else {
     // Fallback: initialize the four offers already present in index.html when Supabase has no active offer rows.
@@ -2738,50 +2739,53 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     if(stage&&dots&&count){
      const cards=Array.from(stage.querySelectorAll(".bx-offer-card"));
      if(cards.length){
-      dots.replaceChildren();
-      let active=0,pointerStartX=0,pointerStartY=0,pointerActive=false,suppressClick=false,timer=null;
-      function show(next){
-       active=(next+cards.length)%cards.length;
+       dots.replaceChildren();
+       let active=0,pointerStartX=0,pointerStartY=0,pointerId=null,suppressClick=false,timer=null;
+       function show(next){
+        active=(next+cards.length)%cards.length;
+        cards.forEach((card,i)=>{
+         const delta=(i-active+cards.length)%cards.length;
+         const pos=delta===0?"0":delta===1?"1":delta===cards.length-1?"-1":"hidden";
+         card.dataset.position=pos;
+         card.setAttribute("aria-hidden",pos==="hidden"?"true":"false");
+        });
+        count.textContent=(active+1)+" / "+cards.length;
+        Array.from(dots.children).forEach((dot,i)=>dot.setAttribute("aria-current",String(i===active)));
+       }
+       function restart(){if(timer)clearInterval(timer);if(cards.length>1)timer=setInterval(()=>show(active+1),5200)}
        cards.forEach((card,i)=>{
-        const delta=(i-active+cards.length)%cards.length;
-        const pos=delta===0?"0":delta===1?"1":delta===cards.length-1?"-1":"hidden";
-        card.dataset.position=pos;
-        card.setAttribute("aria-hidden",pos==="hidden"?"true":"false");
+        const dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","Show offer "+(i+1));
+        dot.addEventListener("click",()=>{show(i);restart()});dots.append(dot);
+        card.addEventListener("click",event=>{
+         const pos=card.dataset.position;
+         if(pos==="1"||pos==="-1"){event.preventDefault();show(active+(pos==="1"?1:-1));restart()}
+        });
        });
-       count.textContent=(active+1)+" / "+cards.length;
-       Array.from(dots.children).forEach((dot,i)=>dot.setAttribute("aria-current",String(i===active)));
-      }
-      function restart(){if(timer)clearInterval(timer);if(cards.length>1)timer=setInterval(()=>show(active+1),5200)}
-      cards.forEach((card,i)=>{
-       const dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","Show offer "+(i+1));
-       dot.addEventListener("click",()=>{show(i);restart()});dots.append(dot);
-       card.addEventListener("click",event=>{
-        if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false;return}
-        const pos=card.dataset.position;
-        if(pos==="1"||pos==="-1"){event.preventDefault();show(active+(pos==="1"?1:-1));restart()}
+       // Preserve the original layered 3D stack; window-level release handles touch and mouse drags.
+       stage.addEventListener("pointerdown",event=>{
+        if(!event.isPrimary||(event.pointerType==="mouse"&&event.button!==0))return;
+        pointerId=event.pointerId;pointerStartX=event.clientX;pointerStartY=event.clientY;
+        if(timer)clearInterval(timer);
        });
-      });
-      // A single Pointer Events path handles touch, pen and mouse without duplicate touch+pointer swipes.
-      stage.addEventListener("pointerdown",event=>{
-       if(event.pointerType==="mouse"&&event.button!==0)return;
-       pointerStartX=event.clientX;pointerStartY=event.clientY;pointerActive=true;
-       if(timer)clearInterval(timer);
-       try{stage.setPointerCapture(event.pointerId)}catch(_){}
-      });
-      stage.addEventListener("pointerup",event=>{
-       if(!pointerActive)return;pointerActive=false;
-       const dx=event.clientX-pointerStartX,dy=event.clientY-pointerStartY;
-       if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){
-        suppressClick=true;show(active+(dx<0?1:-1));restart();
-        setTimeout(()=>{suppressClick=false},450);
-       }else restart();
-      });
-      stage.addEventListener("pointercancel",()=>{pointerActive=false;restart()});
-      stage.addEventListener("mouseenter",()=>{if(timer)clearInterval(timer)});
-      stage.addEventListener("mouseleave",restart);
-      stage.addEventListener("focusin",()=>{if(timer)clearInterval(timer)});
-      stage.addEventListener("focusout",restart);
-      show(0);restart();
+       stage.addEventListener("click",event=>{
+        if(!suppressClick)return;suppressClick=false;event.preventDefault();event.stopPropagation();
+       },true);
+       window.addEventListener("pointerup",event=>{
+        if(pointerId===null||event.pointerId!==pointerId)return;pointerId=null;
+        const dx=event.clientX-pointerStartX,dy=event.clientY-pointerStartY;
+        if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){
+         suppressClick=true;show(active+(dx<0?1:-1));restart();
+         setTimeout(()=>{suppressClick=false},500);
+        }else restart();
+       });
+       window.addEventListener("pointercancel",event=>{
+        if(pointerId!==null&&event.pointerId===pointerId){pointerId=null;restart()}
+       });
+       stage.addEventListener("mouseenter",()=>{if(timer)clearInterval(timer)});
+       stage.addEventListener("mouseleave",restart);
+       stage.addEventListener("focusin",()=>{if(timer)clearInterval(timer)});
+       stage.addEventListener("focusout",restart);
+       show(0);restart();
      }
     }
    }
