@@ -1433,6 +1433,70 @@ article.service .bx-massage-photo img {
 .bx3d-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.bx3d-service-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:17px 12px;border:1px solid #d3a83f;border-radius:16px;background:#fff;color:#171717;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}.bx3d-service-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #0001}.bx3d-service-icon{display:grid;place-items:center;width:47px;height:47px;border:1px solid #d3a83f;border-radius:50%;color:#a77b18;font-size:27px}.bx3d-service-card strong{font-size:20px}.bx3d-service-card small{display:inline-flex;gap:8px;align-items:center;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#f8d878,#c48a22);color:#17120a;font-weight:900}.bx3d-status{text-align:center;margin:13px 0 0;color:#555;font-size:11px}
 @keyframes bx3d-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){.bx3d-selector{padding:27px 12px 34px}.bx3d-stage{min-height:400px}.bx3d-character{min-height:400px;padding:10px 2px 14px}.bx3d-character img{height:335px;width:min(100%,270px)}.bx3d-character-label{margin-top:5px}.bx3d-services{padding:15px}.bx3d-service-grid{gap:10px}.bx3d-service-card{min-height:135px;padding:12px 7px}.bx3d-service-card strong{font-size:17px}.bx3d-service-card small{padding:7px 12px;font-size:11px}}
+
+/* Final clean white gender card: remove every decorative gold circle and shorten height */
+#bx3dSelector,
+#bx3dSelector[data-active="male"],
+#bx3dSelector[data-active="female"],
+#bx3dSelector .bx3d-stage,
+#bx3dSelector .bx3d-stage[data-active="male"],
+#bx3dSelector .bx3d-stage[data-active="female"],
+#bx3dSelector .bx3d-character,
+#bx3dSelector .bx3d-character-label{
+  background:#fff!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+#bx3dSelector .bx3d-stage,
+#bx3dSelector .bx3d-stage:before,
+#bx3dSelector .bx3d-stage:after,
+#bx3dSelector .bx3d-character:before,
+#bx3dSelector .bx3d-character:after,
+#bx3dSelector .bx3d-orbit,
+#bx3dSelector .bx3d-character-label:before,
+#bx3dSelector .bx3d-character-label:after{
+  border:0!important;
+  outline:0!important;
+  content:none!important;
+  display:none!important;
+}
+#bx3dSelector .bx3d-stage{
+  min-height:320px!important;
+  height:320px!important;
+  max-width:100%!important;
+  overflow:visible!important;
+}
+#bx3dSelector .bx3d-character{
+  min-height:320px!important;
+  height:320px!important;
+  max-width:100%!important;
+  padding:0 4px 8px!important;
+}
+#bx3dSelector .bx3d-character img{
+  width:min(100%,250px)!important;
+  height:260px!important;
+  max-height:260px!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#fff!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+#bx3dSelector .bx3d-character-label{
+  margin-top:2px!important;
+  padding:5px 18px!important;
+  min-width:140px!important;
+  border:0!important;
+  border-radius:0!important;
+}
+#bx3dSelector .bx3d-dots{margin:12px auto 18px!important}
+#bx3dSelector .bx3d-selector{background:#fff!important}
+@media(max-width:560px){
+  #bx3dSelector{padding:20px 12px 24px!important}
+  #bx3dSelector .bx3d-stage,
+  #bx3dSelector .bx3d-character{min-height:320px!important;height:320px!important}
+  #bx3dSelector .bx3d-character img{height:260px!important;max-height:260px!important;width:min(100%,235px)!important}
+}
 </style>
 </head>
 <body>
