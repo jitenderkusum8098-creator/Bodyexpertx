@@ -1494,7 +1494,7 @@ article.service .bx-massage-photo img {
   </div>
   <p class="bx3d-status" aria-live="polite">Swipe left or right to change. Tap the character to see Massage and Salon.</p>
 </div>
-</div></section>>
+</div></section>
 
 <section class="bx-trending-section" aria-label="Trending services">
   <div class="wrap">
@@ -2102,17 +2102,6 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
 
 <script>
 (function(){
-  const picker=document.querySelector('.bx-audience-picker');
-  if(!picker)return;
-  const buttons=[...picker.querySelectorAll('[data-audience]')];
-  const links=[...document.querySelectorAll('.category-card[href]')];
-  const status=picker.querySelector('.bx-audience-status');
-  let selected='';
-  try{selected=sessionStorage.getItem('bex_booking_audience')||'';}catch(e){}
-  function apply(value){
-    selected=value;
-    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button<script>
-(function(){
   const root=document.getElementById('bx3dSelector');
   if(!root)return;
   const stage=root.querySelector('#bx3dStage');
@@ -2150,45 +2139,6 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();show(active==='male'?'female':'male',false);}
   });
   show('male',false);
-})();
-</script>nt.createElement('button');
-    dot.type='button';dot.setAttribute('aria-label','Show offer '+(i+1));
-    dot.addEventListener('click',()=>show(i,true));
-    dots.appendChild(dot);
-    card.addEventListener('click',e=>{
-      const pos=card.dataset.position;
-      if(pos==='-1'||pos==='1'){e.preventDefault();show((active+(pos==='1'?1:-1)+cards.length)%cards.length,true);}
-    });
-  });
-  function show(next,manual){
-    active=(next+cards.length)%cards.length;
-    cards.forEach((card,i)=>{
-      const delta=(i-active+cards.length)%cards.length;
-      let pos='hidden';
-      if(delta===0) pos='0';
-      else if(delta===1) pos='1';
-      else if(delta===cards.length-1) pos='-1';
-      card.dataset.position=pos;
-      card.setAttribute('aria-hidden',pos==='hidden'?'true':'false');
-      if(pos==='hidden') card.setAttribute('tabindex','-1'); else card.removeAttribute('tabindex');
-    });
-    count.textContent=(active+1)+' / '+cards.length;
-    Array.from(dots.children).forEach((dot,i)=>dot.setAttribute('aria-current',i===active?'true':'false'));
-    if(manual) restart();
-  }
-  function restart(){if(timer)clearInterval(timer);timer=setInterval(()=>show(active+1,false),5200);}
-  stage.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;dragging=true;});
-  stage.addEventListener('pointerup',e=>{
-    if(!dragging)return;dragging=false;
-    const dx=e.clientX-startX,dy=e.clientY-startY;
-    if(Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)) show(active+(dx<0?1:-1),true);
-  });
-  stage.addEventListener('pointercancel',()=>{dragging=false;});
-  stage.addEventListener('mouseenter',()=>{if(timer)clearInterval(timer);});
-  stage.addEventListener('mouseleave',restart);
-  stage.addEventListener('focusin',()=>{if(timer)clearInterval(timer);});
-  stage.addEventListener('focusout',restart);
-  show(0,false);restart();
 })();
 </script>
 
