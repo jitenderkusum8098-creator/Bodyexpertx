@@ -2891,6 +2891,34 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
  #bx3dSelector .bx3d-character-label b{font-size:16px!important}
  #bx3dSelector .bx3d-character-label small{font-size:10px!important}
 }
+
+/* Tighten selector card so its bottom sits just below the gender button */
+@media(max-width:560px){
+ #bx3dSelector{
+   padding:18px 12px 10px!important;
+   margin:18px auto!important;
+ }
+ #bx3dSelector .bx3d-heading{margin:0 auto 8px!important}
+ #bx3dSelector .bx3d-stage{
+   height:425px!important;min-height:425px!important;
+   margin:0 auto!important;
+ }
+ #bx3dSelector .bx3d-character{
+   height:425px!important;min-height:425px!important;
+   padding:8px 4px 8px!important;
+ }
+ #bx3dSelector .bx3d-character img{
+   height:320px!important;max-height:320px!important;
+   width:min(100%,270px)!important;
+ }
+ #bx3dSelector .bx3d-character-label{
+   margin-top:5px!important;
+   width:112px!important;min-width:112px!important;
+   padding:6px 7px!important;
+ }
+ #bx3dSelector .bx3d-dots{margin:7px auto 0!important}
+ #bx3dSelector .bx3d-status{display:none!important}
+}
 </style>
 <script id="bex-public-review-home-loader">
 (()=> {
