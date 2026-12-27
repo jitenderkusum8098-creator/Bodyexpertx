@@ -1969,7 +1969,7 @@ article.service .bx-massage-photo img {
     <button type="button" class="bx3d-dot" data-3d-select="female" aria-label="Female"></button>
   </div>
   <div class="bx3d-services" id="bx3dServices" hidden aria-live="polite">
-    <div class="bx3d-services-heading"><span id="bx3dGenderLabel">3D MALE</span><h3>Choose Your Service</h3></div>
+    <div class="bx3d-services-heading"><h3>Choose Your Service</h3></div>
     <div class="bx3d-service-grid">
       <a class="bx3d-service-card" href="./massage-choice-v2.html?v=20261227-3d-selector&amp;audience=male">
         <img loading="lazy" src="./1000346956.png" alt="BodyExpertX 3D massage service">
@@ -2611,7 +2611,6 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     name.textContent=active.toUpperCase();
     character.dataset['3dSelect']=active;
     character.setAttribute('aria-label','Select '+(active==='male'?'Male':'Female'));
-    genderLabel.textContent='3D '+active.toUpperCase();
     dots.forEach(dot=>dot.classList.toggle('is-active',dot.dataset['3dSelect']===active));
     services.hidden=!reveal;
     status.textContent=reveal?'Selected '+(active==='male'?'Male':'Female')+'. Choose Massage or Salon below.':'Swipe left or right to change. Tap the character to see Massage and Salon.';
@@ -3110,4 +3109,24 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
  client.channel("bex-public-reviews-home-carousel").on("postgres_changes",{event:"*",schema:"public",table:"bex_public_reviews"},()=>{load();loadOverallRating()}).subscribe();
 })();
 </script>
+
+<style id="bx3d-service-card-final-polish">
+#bx3dSelector .bx3d-services-heading{margin:0 0 20px!important;text-align:center!important}
+#bx3dSelector .bx3d-services-heading h3{margin:0!important;color:#f5d477!important;font-size:clamp(23px,3vw,30px)!important;font-weight:900!important;letter-spacing:.01em!important}
+#bx3dSelector .bx3d-service-card{min-height:250px!important;padding:12px!important;gap:10px!important}
+#bx3dSelector .bx3d-service-card img{height:150px!important;object-fit:contain!important;background:#fff!important}
+#bx3dSelector .bx3d-service-card strong{color:#b58a25!important;font-size:23px!important;font-weight:900!important;line-height:1.2!important}
+#bx3dSelector .bx3d-service-card small{font-size:15px!important;padding:10px 20px!important}
+@media(max-width:560px){
+ #bx3dSelector .bx3d-services{padding:18px 12px!important}
+ #bx3dSelector .bx3d-services-heading{margin-bottom:17px!important}
+ #bx3dSelector .bx3d-services-heading h3{font-size:clamp(22px,6vw,27px)!important}
+ #bx3dSelector .bx3d-service-grid{gap:10px!important}
+ #bx3dSelector .bx3d-service-card{min-height:250px!important;padding:9px!important;gap:9px!important}
+ #bx3dSelector .bx3d-service-card img{height:150px!important}
+ #bx3dSelector .bx3d-service-card strong{font-size:22px!important}
+ #bx3dSelector .bx3d-service-card small{font-size:13px!important;padding:9px 14px!important}
+}
+</style>
+
 </body></html>
