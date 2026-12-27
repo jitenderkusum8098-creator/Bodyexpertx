@@ -1505,6 +1505,43 @@ article.service .bx-massage-photo img {
   #bx3dSelector .bx3d-character{min-height:320px!important;height:320px!important}
   #bx3dSelector .bx3d-character img{height:260px!important;max-height:260px!important;width:min(100%,235px)!important}
 }
+/* Fix full character visibility: preserve head and feet without cropping */
+#bx3dSelector .bx3d-stage{
+  height:430px!important;
+  min-height:430px!important;
+  overflow:visible!important;
+}
+#bx3dSelector .bx3d-character{
+  height:430px!important;
+  min-height:430px!important;
+  overflow:visible!important;
+  justify-content:center!important;
+  gap:0!important;
+}
+#bx3dSelector .bx3d-character img{
+  width:min(100%,235px)!important;
+  height:auto!important;
+  max-height:355px!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  flex:0 1 auto!important;
+}
+#bx3dSelector .bx3d-character-label{
+  flex:0 0 auto!important;
+  margin-top:3px!important;
+}
+@media(max-width:560px){
+  #bx3dSelector .bx3d-stage,
+  #bx3dSelector .bx3d-character{
+    height:430px!important;
+    min-height:430px!important;
+  }
+  #bx3dSelector .bx3d-character img{
+    width:min(100%,235px)!important;
+    height:auto!important;
+    max-height:355px!important;
+  }
+}
 </style>
 </head>
 <body>
