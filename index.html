@@ -2730,6 +2730,51 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
      stage.addEventListener("mouseenter",()=>{if(timer)clearInterval(timer)});stage.addEventListener("mouseleave",restart);stage.addEventListener("focusin",()=>{if(timer)clearInterval(timer)});stage.addEventListener("focusout",restart);
      show(0);restart();
     }
+   } else {
+    // Fallback: initialize the four offers already present in index.html when Supabase has no active offer rows.
+    const stage=document.getElementById("bxOffersStage"),dots=document.getElementById("bxOffersDots"),count=document.getElementById("bxOffersCount");
+    if(stage&&dots&&count){
+     const cards=Array.from(stage.querySelectorAll(".bx-offer-card"));
+     if(cards.length){
+      dots.replaceChildren();
+      let active=0,startX=0,startY=0,mouseX=0,dragging=false,timer=null;
+      function show(next){
+       active=(next+cards.length)%cards.length;
+       cards.forEach((card,i)=>{
+        const delta=(i-active+cards.length)%cards.length;
+        const pos=delta===0?"0":delta===1?"1":delta===cards.length-1?"-1":"hidden";
+        card.dataset.position=pos;
+        card.setAttribute("aria-hidden",pos==="hidden"?"true":"false");
+       });
+       count.textContent=(active+1)+" / "+cards.length;
+       Array.from(dots.children).forEach((dot,i)=>dot.setAttribute("aria-current",String(i===active)));
+      }
+      function restart(){if(timer)clearInterval(timer);if(cards.length>1)timer=setInterval(()=>show(active+1),5200)}
+      cards.forEach((card,i)=>{
+       const dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","Show offer "+(i+1));
+       dot.addEventListener("click",()=>{show(i);restart()});dots.append(dot);
+       card.addEventListener("click",event=>{
+        const pos=card.dataset.position;
+        if(pos==="1"||pos==="-1"){event.preventDefault();show(active+(pos==="1"?1:-1));restart()}
+       });
+      });
+      stage.addEventListener("touchstart",event=>{startX=event.touches[0].clientX;startY=event.touches[0].clientY},{passive:true});
+      stage.addEventListener("touchend",event=>{
+       const dx=event.changedTouches[0].clientX-startX,dy=event.changedTouches[0].clientY-startY;
+       if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){show(active+(dx<0?1:-1));restart()}
+      },{passive:true});
+      stage.addEventListener("pointerdown",event=>{if(event.pointerType==="mouse"){dragging=true;mouseX=event.clientX}});
+      stage.addEventListener("pointerup",event=>{
+       if(dragging&&event.pointerType==="mouse"){const dx=event.clientX-mouseX;if(Math.abs(dx)>35){show(active+(dx<0?1:-1));restart()}}
+       dragging=false;
+      });
+      stage.addEventListener("mouseenter",()=>{if(timer)clearInterval(timer)});
+      stage.addEventListener("mouseleave",()=>{dragging=false;restart()});
+      stage.addEventListener("focusin",()=>{if(timer)clearInterval(timer)});
+      stage.addEventListener("focusout",restart);
+      show(0);restart();
+     }
+    }
    }
   }catch(e){console.warn("BodyExpertX offers could not load",e)}
  }
