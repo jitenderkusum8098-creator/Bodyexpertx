@@ -2525,7 +2525,7 @@ const coupons={RELAX10:{kind:"percent",value:10,min:800,label:"10% off"},WELCOME
 function updateGenderPricing(){const female=currentGender()==="Female";cart=cart.map(x=>({...x,price:(x.basePrice??x.price)+((x.type==="salon"||selectedCategory==="LUXE"||x.category?.includes("LUXE"))?0:(female?150:0))}));couponApplied=false;appliedCoupon="";renderCart();updateCouponAvailability()}
 function updateCouponAvailability(){const select=document.getElementById("coupon"),el=document.getElementById("couponStatus");const hasOffer=cart.some(x=>x.type==="offer");const blocked=hasOffer;Array.from(select.options).forEach(o=>{if(o.value)o.disabled=blocked});const apply=select.parentElement.querySelector("button");apply.disabled=blocked;apply.style.opacity=blocked?".5":"1";if(blocked){couponApplied=false;appliedCoupon="";select.value="";el.textContent="The ₹399 first-booking offer cannot be combined with coupons."}else{el.textContent="Coupons are available for regular bookings, including first-time customers. Minimum spend applies.";el.style.color="var(--gold2)"}renderCart()}
 function applyCoupon(){const code=(document.getElementById("coupon")||{}).value.trim().toUpperCase();const el=document.getElementById("couponStatus");const hasOffer=cart.some(x=>x.type==="offer");if(referralApplied){el.textContent="Referral discount aur coupon ek saath use nahi ho sakte.";return}if(hasOffer){couponApplied=false;appliedCoupon="";el.textContent="Coupons cannot be combined with the ₹399 first-booking offer.";renderCart();return}if(!code){couponApplied=false;appliedCoupon="";el.textContent="No coupon selected.";renderCart();return}const cp=coupons[code];if(!cp){couponApplied=false;appliedCoupon="";el.textContent="Please choose one of the listed coupon codes.";renderCart();return}if(totalPrice()<cp.min){couponApplied=false;appliedCoupon="";el.textContent=code+" applies to bookings of "+money(cp.min)+" or more.";renderCart();return}couponApplied=true;appliedCoupon=code;renderCart();el.textContent=code+" applied — "+cp.label+".";el.style.color="var(--gold2)"}
-function totalPrice(){return cart.reduce((n,x)=>n+x.price,0)}
+function totalPrice(){return cart.reduce((n,x)=>n+(Number(x.price)||0)*Math.max(1,Number(x.quantity)||1),0)}
 function applyReferral(){const status=document.getElementById("referralStatus");const phone=bxReferralParam.length===10?bxReferralParam:"";if(!phone){status.textContent="Referral discount ke liye homepage se share kiye gaye referral link se aana zaroori hai.";return}if(!cart.length){status.textContent="Pehle massage ya add-on cart mein add karein.";return}if((document.getElementById("customerType")||{}).value!=="First-time customer"){referralApplied=false;referrerPhone="";status.textContent="Referral discount sirf naye customer ki pehli booking par milega.";renderCart();return}if(cart.some(x=>x.type==="offer")){status.textContent="₹399 first-booking offer ke saath referral discount use nahi ho sakta.";return}if(totalPrice()<400){status.textContent="Referral discount ke liye booking total kam se kam ₹400 hona chahiye.";return}if(phone.length!==10){status.textContent="Referral link valid nahi hai. Referrer se naya link mangwayein.";return}const customerPhone=((document.getElementById("phone")||{}).value||"").replace(/\D/g,"").slice(-10);if(customerPhone&&customerPhone===phone){status.textContent="Apne hi number ka referral use nahi kar sakte.";return}if(couponApplied){status.textContent="Referral discount aur coupon ek saath use nahi ho sakte. Pehle coupon hata dein.";return}referrerPhone=phone;referralApplied=true;status.textContent="Referral apply ho gaya: ₹100 off. Referrer ka reward booking complete hone ke baad verify hoga.";renderCart()}
 function discountPrice(){let d=0;if(couponApplied&&coupons[appliedCoupon]){const cp=coupons[appliedCoupon];d=Math.min(totalPrice(),Math.round(cp.kind==="percent"?totalPrice()*cp.value/100:cp.value))}if(referralApplied)d+=100;return Math.min(totalPrice(),d+tableDiscount())}
 function finalPrice(){return Math.max(0,totalPrice()-discountPrice())}
@@ -2534,7 +2534,7 @@ function renderCart(){
  const box=document.getElementById("cartItems");
  box.className=cart.length?"":"cart-empty";
  box.innerHTML=cart.length?cart.map((item,i)=>`
-  <div class="cart-item"><span>${item.name} · ${item.duration} min<br><b>${money(item.price)}</b>${currentGender()==="Female"&&selectedCategory==="PRIME"?"<br><small>PRIME female pricing included</small>":""}</span><button type="button" aria-label="Remove item" onclick="removeItem(${i})">Remove</button></div>
+  <div class="cart-item"><span>${item.name} · ${item.duration} min · Qty ${Math.max(1,Number(item.quantity)||1)}<br><b>${money((Number(item.price)||0)*Math.max(1,Number(item.quantity)||1))}</b>${currentGender()==="Female"&&selectedCategory==="PRIME"?"<br><small>PRIME female pricing included</small>":""}</span><button type="button" aria-label="Remove item" onclick="removeItem(${i})">Remove</button></div>
  `).join(""):"Your booking is empty. Add a massage or add-on above.";
  const subtotalEl=document.getElementById("subtotal");if(subtotalEl)subtotalEl.textContent=money(totalPrice());
  document.getElementById("discount").textContent=money(discountPrice());
@@ -3013,8 +3013,18 @@ body[data-bx-flow-stage="booking"] #booking{display:block!important}
     go("booking");
   }
   if (stage === "booking") {
-    if (typeof renderCart === "function") renderCart();
     if (typeof updateCouponAvailability === "function") updateCouponAvailability();
+    try {
+      const checkout = JSON.parse(sessionStorage.getItem("bexCartCheckoutState") || "null");
+      if (checkout && typeof checkout === "object") {
+        const customerTypeField = document.getElementById("customerType");
+        if (customerTypeField && checkout.customerType) customerTypeField.value = checkout.customerType;
+        const couponField = document.getElementById("coupon");
+        if (checkout.coupon && couponField) { couponField.value = checkout.coupon; if (typeof applyCoupon === "function") applyCoupon(); }
+        if (checkout.referral && typeof applyReferral === "function") applyReferral();
+      }
+    } catch (e) {}
+    if (typeof renderCart === "function") renderCart();
     const booking = document.getElementById("booking");
     if (booking) booking.scrollIntoView({block:"start",behavior:"auto"});
   }
