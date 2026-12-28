@@ -1972,11 +1972,11 @@ article.service .bx-massage-photo img {
     <div class="bx3d-services-heading"><h3>Choose Your Service</h3></div>
     <div class="bx3d-service-grid">
       <a class="bx3d-service-card" href="./massage-choice-v2.html?v=20261227-3d-selector&amp;audience=male">
-        <img loading="lazy" src="./1000346956.png" alt="BodyExpertX 3D massage service">
+        <img id="bx3dMassageImage" loading="lazy" src="./1000346956.png" data-male="./1000346956.png" data-female="./1000347332.png" alt="BodyExpertX massage service">
         <strong>Massage</strong><small>Book Now <b aria-hidden="true">↗</b></small>
       </a>
       <a class="bx3d-service-card" href="./salon-choice.html?v=20261227-3d-selector&amp;audience=male">
-        <img loading="lazy" src="./1000346958.png" alt="BodyExpertX 3D salon haircut service">
+        <img id="bx3dSalonImage" loading="lazy" src="./1000346958.png" data-male="./1000346958.png" data-female="./1000347333.png" alt="BodyExpertX salon facial service">
         <strong>Salon</strong><small>Book Now <b aria-hidden="true">↗</b></small>
       </a>
     </div>
@@ -2608,6 +2608,10 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     root.dataset.active=active;
     image.src=active==='male'?'./1000346917.png':'./1000346919.png';
     image.alt=active==='male'?'3D Male character':'3D Female character';
+    const massageImage=root.querySelector('#bx3dMassageImage');
+    if(massageImage)massageImage.src=active==='male'?massageImage.dataset.male:massageImage.dataset.female;
+    const salonImage=root.querySelector('#bx3dSalonImage');
+    if(salonImage)salonImage.src=active==='male'?salonImage.dataset.male:salonImage.dataset.female;
     name.textContent=active.toUpperCase();
     character.dataset['3dSelect']=active;
     character.setAttribute('aria-label','Select '+(active==='male'?'Male':'Female'));
