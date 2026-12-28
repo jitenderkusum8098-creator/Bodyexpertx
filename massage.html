@@ -3396,9 +3396,13 @@ document.getElementById("bexPaymentContinue").addEventListener("click",()=>{
  p.payment_mode="Cash at Visit";
  p.customer_notes=((p.customer_notes||"")+"\nPayment mode selected: Cash at Visit").trim();
  p.details=(p.details||"")+"\n💳 *Payment Mode:* Cash at Visit\n💵 *Payment Status:* Pending — payable at visit";
- status.textContent="Cash booking request WhatsApp par bheji ja rahi hai…";
- const existing=document.getElementById("continueWhatsApp");
- if(existing){existing.click()}else{status.textContent="Booking action available nahi hai. Please contact BodyExpertX support."}
+ status.textContent="Cash at Visit select ho gaya. Neeche WhatsApp par booking request bhejne ka button milega.";
+ const preview=document.getElementById("assignedTherapistPreview");
+ const detail=document.getElementById("assignedTherapistDetails");
+ if(detail)detail.textContent="Cash at Visit selected. Aapki booking request WhatsApp par bheji jayegi. Payment service visit ke samay hoga.";
+ const webButton=document.getElementById("websiteConfirmBooking");if(webButton)webButton.hidden=true;
+ const waButton=document.getElementById("continueWhatsApp");if(waButton){waButton.hidden=false;waButton.textContent="WhatsApp Booking Karein";}
+ if(preview){preview.hidden=false;preview.scrollIntoView({behavior:"smooth",block:"center"});}
 });
 document.getElementById("bexPaymentEdit").addEventListener("click",()=>{
  document.getElementById("bexPaymentReview").hidden=true;
