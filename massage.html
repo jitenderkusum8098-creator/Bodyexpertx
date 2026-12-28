@@ -2274,7 +2274,7 @@ article.service .bx-massage-photo img {
 <div class="field"><label for="bexFullAddress">Full address / building details *</label><textarea id="bexFullAddress" placeholder="Building, floor, society, complete address"></textarea></div>
 </div>
 <label for="landmark" style="margin-top:8px">Landmark (optional)</label><input id="landmark" placeholder="Nearby landmark"><div class="bex-location-panel" id="bexHomeLocationPanel"><div><strong>📍 Home Visit Location</strong><p id="bexLocationStatus" class="hint" aria-live="polite">Pehle apna address bharein, phir current location ke liye permission dein.</p></div><button type="button" id="bexUseCurrentLocation" class="btn bex-location-btn">📍 Use My Current Location</button></div><input type="hidden" id="bexLatitude"><input type="hidden" id="bexLongitude"><input type="hidden" id="bexLocationAccuracy"></div>
-<div class="field" id="centerVisitPanel" hidden><div class="bex-center-panel"><strong>🏢 BodyExpertX Center Visit</strong><p class="hint">Center Visit के लिए BodyExpertX का सही center address और directions नीचे दिए गए official map pin से देखें। Home Visit की GPS location यहाँ इस्तेमाल नहीं होगी।</p><a class="btn small ghost" id="bexCenterSearch" href="https://maps.app.goo.gl/Mv1UytgnzkpyNfuS7" target="_blank" rel="noopener">📍 BodyExpertX Center Address & Directions देखें</a></div></div>
+<div class="field" id="centerVisitPanel" hidden><div class="bex-center-panel"><strong>🏢 BodyExpertX Center Visit</strong><p class="hint">Center Visit के लिए BodyExpertX का सही center address और directions नीचे दिए गए official map pin से देखें। Home Visit की GPS location यहाँ इस्तेमाल नहीं होगी।</p><a class="btn small ghost" id="bexCenterSearch" href="https://maps.app.goo.gl/Mv1UytgnzkpyNfuS7" target="_blank" rel="noopener">📍 Center Address & Directions देखें</a></div></div>
 <div class="field detected-zone-field" hidden aria-hidden="true"><div id="detectedZoneCard" class="detected-zone-card"><span class="zone-pin">📍</span><div><strong id="detectedZoneName">Service area</strong><p id="detectedZoneHelp" class="hint">Internal service routing</p></div><button type="button" class="btn small ghost" id="retryZone" onclick="detectServiceZone()">Retry</button></div><select id="serviceZone" class="zone-manual-select" aria-label="Internal service routing zone" hidden><option value="">Internal zone</option></select></div>
 <div class="field-grid"><div class="field"><label for="date">Preferred date *</label><input type="date" id="date" required></div><div class="field"><label>Preferred time *</label><input type="hidden" id="time" name="time"><div id="bexTimeSlotGrid" class="bex-time-slot-grid" role="group" aria-label="Available time slots"></div><p id="bexTimeSlotHelp" class="bex-time-slot-help" aria-live="polite">Date select karein. Live time se kam-se-kam 2 ghante baad ke slots dikhaye jayenge.</p></div></div>
 
@@ -2901,17 +2901,17 @@ body[data-bx-flow-stage="booking"] #booking{display:block!important}
 @media(max-width:560px){.flow-selected-panel{padding:16px}.flow-selected-item{align-items:flex-start}.flow-selected-item h3{font-size:16px}.flow-selected-price{font-size:18px}}
 
 
-/* Compact BodyExpertX Center Visit panel */
-body[data-bx-flow-stage="booking"] #centerVisitPanel{margin-top:8px!important;margin-bottom:8px!important}
-body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel{padding:16px 18px!important;border-radius:18px!important;gap:8px!important}
-body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel>strong{display:block;font-size:18px!important;line-height:1.3!important;font-weight:900!important}
-body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel p.hint{font-size:13px!important;line-height:1.5!important;margin:8px 0 12px!important;font-weight:650!important}
-body[data-bx-flow-stage="booking"] #centerVisitPanel #bexCenterSearch{display:flex!important;width:50%!important;max-width:50%!important;min-width:0!important;min-height:44px!important;padding:10px 12px!important;margin:0 auto!important;border-radius:999px!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-size:13px!important;line-height:1.3!important;font-weight:900!important;white-space:normal!important}
+/* Compact Center Visit card with a balanced, readable directions button */
+body[data-bx-flow-stage="booking"] #centerVisitPanel{margin-top:4px!important;margin-bottom:4px!important}
+body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel{padding:12px 16px!important;border-radius:16px!important;gap:4px!important}
+body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel>strong{display:block;font-size:16px!important;line-height:1.25!important;font-weight:900!important}
+body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel p.hint{font-size:12px!important;line-height:1.35!important;margin:5px 0 8px!important;font-weight:650!important}
+body[data-bx-flow-stage="booking"] #centerVisitPanel #bexCenterSearch{display:flex!important;width:78%!important;max-width:380px!important;min-width:250px!important;min-height:48px!important;padding:10px 16px!important;margin:0 auto!important;border-radius:999px!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-size:13px!important;line-height:1.25!important;font-weight:900!important;white-space:nowrap!important;letter-spacing:0!important}
 @media(max-width:480px){
- body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel{padding:14px!important}
- body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel>strong{font-size:16px!important}
- body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel p.hint{font-size:12px!important}
- body[data-bx-flow-stage="booking"] #centerVisitPanel #bexCenterSearch{width:50%!important;max-width:50%!important;font-size:12px!important;padding:9px 8px!important}
+ body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel{padding:11px 12px!important}
+ body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel>strong{font-size:15px!important}
+ body[data-bx-flow-stage="booking"] #centerVisitPanel .bex-center-panel p.hint{font-size:11.5px!important;line-height:1.35!important;margin:4px 0 7px!important}
+ body[data-bx-flow-stage="booking"] #centerVisitPanel #bexCenterSearch{width:90%!important;max-width:340px!important;min-width:0!important;min-height:46px!important;font-size:12px!important;padding:9px 10px!important}
 }
 
 /* Booking page daylight readability: stronger text contrast and weight */
