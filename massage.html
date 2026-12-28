@@ -3364,6 +3364,26 @@ body[data-bx-flow-stage="booking"] #bookingForm #bexTimeSlotGrid::-webkit-scroll
 @media(max-width:420px){
  body[data-bx-flow-stage="booking"] #bookingForm #bexTimeSlotGrid .bex-time-slot{flex-basis:100px!important;width:100px!important;min-width:100px!important;max-width:100px!important;font-size:12.5px!important}
 }
+
+/* FINAL OVERRIDE: compact black pill button only; override legacy important styles */
+#bookingForm #finalConfirmation.final-confirmation-button-only{
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ width:100%!important;margin:14px 0 0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;min-height:0!important;
+}
+#bookingForm #finalConfirmation.final-confirmation-button-only>.final-submit{
+ display:block!important;width:min(100%,310px)!important;max-width:310px!important;
+ min-height:0!important;height:auto!important;margin:0 auto!important;
+ padding:12px 18px!important;border:1px solid #8b7548!important;
+ border-radius:999px!important;background:#211f1a!important;color:#fff!important;
+ font-size:16px!important;font-weight:900!important;line-height:1.25!important;
+ box-shadow:none!important;transform:none!important;white-space:normal!important;
+}
+#bookingForm #finalConfirmation.final-confirmation-button-only>.final-submit:hover{
+ background:#211f1a!important;color:#fff!important;transform:none!important;
+}
+
 </style>
 
 <script id="bex-payment-review-script">
