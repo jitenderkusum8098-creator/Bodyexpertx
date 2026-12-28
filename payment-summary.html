@@ -52,9 +52,9 @@ button{font-weight:900}
 input,button{font-family:inherit}
 button{letter-spacing:.01em}
 
-/* Compact payment actions: half-width buttons, centered */
-.actions{display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important}
-.actions button{width:50%!important;max-width:320px!important;min-width:0!important;padding:11px 12px!important;font-size:14px!important;line-height:1.25!important;border-radius:12px!important}
+/* Single primary action spans the payment panel */
+.actions{display:block!important;margin-top:16px!important}
+.actions #continue{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;padding:14px 16px!important;font-size:16px!important;line-height:1.35!important;border-radius:12px!important}
 .footnote{font-weight:400!important}
 </style>
 </head>
@@ -81,7 +81,7 @@ button{letter-spacing:.01em}
   <label class="method"><input type="radio" name="payment" value="online"><span class="method-copy"><b>Online Payment</b><small>UPI, Debit/Credit Card &amp; Net Banking</small></span><span class="pill">Secure</span></label>
   <label class="method"><input type="radio" name="payment" value="cash"><span class="method-copy"><b>Cash at Visit</b><small>Service visit ke samay cash payment karein.</small></span></label>
   <p id="hint" class="hint">Aage badhne ke liye apna payment mode select karein.</p>
-  <div class="actions"><button id="continue" class="primary" disabled>Confirm Booking →</button><button id="edit" class="secondary">← Edit Booking Details</button></div>
+  <div class="actions"><button id="continue" class="primary" disabled>Confirm Booking →</button></div>
   <p id="status" class="status" aria-live="polite"></p>
   <p class="footnote">Online payment tabhi process hoga jab secure payment gateway connect ho. Payment success ke bina Paid status nahi dikhaya jayega.</p>
  </section>
@@ -110,7 +110,7 @@ function rememberCustomer(){try{const digits=String(p.customer_phone||"").replac
 async function createBooking(){const r=await fetch(API_URL+"/functions/v1/therapist-ratings",{method:"POST",headers:{"Content-Type":"application/json","apikey":API_KEY},body:JSON.stringify({action:"public-create-booking-request",guest_session_token:guestToken(),partner_code:p.partner_code||null,zone_id:null,service_type:p.service_type,tier:p.tier,service_name:p.service_name,appointment_date:p.appointment_date,appointment_time:p.appointment_time,booking_amount:p.booking_amount,discount_amount:p.discount_amount,coupon_code:p.coupon_code,service_details:p.service_details,customer_name:p.customer_name,customer_phone:p.customer_phone,customer_age:p.customer_age,recipient_gender:p.recipient_gender,visit_type:p.visit_type,customer_address:p.customer_address,customer_latitude:p.customer_latitude,customer_longitude:p.customer_longitude,customer_landmark:p.customer_landmark,customer_gps_accuracy_meters:p.customer_gps_accuracy_meters,customer_notes:p.customer_notes,customer_type:p.customer_type,preferred_pressure:p.preferred_pressure,main_concern:p.main_concern})});const d=await r.json().catch(()=>({error:"Server response समझ नहीं आया।"}));if(!r.ok)throw new Error(d.error||"Booking save nahi hui.");if(!d.tracking_token)throw new Error("Booking tracking link nahi mila.");return d}
 function saveHistory(result){try{rememberCustomer();localStorage.setItem("bex_current_booking_tracking",result.tracking_token);const list=JSON.parse(localStorage.getItem("bex_customer_bookings")||"[]");list.unshift({trackingToken:result.tracking_token,reference:result.reference_code||"",createdAt:new Date().toISOString(),service:p.service_name||"",serviceType:p.service_type||"Massage",tier:p.tier||"",appointmentDate:p.appointment_date||"",appointmentTime:p.appointment_time||""});localStorage.setItem("bex_customer_bookings",JSON.stringify(list.filter((x,i,a)=>x.trackingToken&&a.findIndex(y=>y.trackingToken===x.trackingToken)===i).slice(0,100)))}catch(e){}}
 document.querySelectorAll('input[name="payment"]').forEach(r=>r.addEventListener("change",()=>{$("continue").disabled=false;$("hint").textContent=r.value==="online"?"Online payment gateway abhi connect nahi hai. Filhaal Cash at Visit select karein.":"Cash at Visit select hua. Booking request WhatsApp par bheji jayegi; payment service visit ke samay hoga.";$("continue").textContent=r.value==="online"?"Online Payment Setup Required":"Confirm Cash Booking →"}));
-$("edit").addEventListener("click",()=>{if(p?.return_url){location.href=new URL(p.return_url,location.href).href}else{location.href="./massage.html"}});
+
 $("continue").addEventListener("click",async()=>{const selected=document.querySelector('input[name="payment"]:checked');if(!selected||!p)return;if(selected.value==="online"){$("status").textContent="Online payment abhi activate nahi hai kyunki secure payment gateway connect nahi hai. Filhaal Cash at Visit select karein.";return}
  const tab=window.open("about:blank","_blank");if(!tab){$("status").textContent="WhatsApp kholne ke liye browser pop-ups allow karein.";return}
  const button=$("continue");button.disabled=true;button.textContent="Booking save ho rahi hai…";
