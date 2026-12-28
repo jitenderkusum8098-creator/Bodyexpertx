@@ -17,4 +17,6 @@ async function load(){if(!admin)return;$('status').textContent='Loading…';cons
 $('refresh').onclick=()=>load();$('logout').onclick=async()=>{admin=false;await sb.auth.signOut();$('dashboard').classList.add('hidden');$('auth').classList.remove('hidden')};sb.auth.onAuthStateChange(()=>setTimeout(checkRole,0));checkRole();
 </script>
 <script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
+
+<link rel="stylesheet" href="./bex-cart-theme.css?v=20261229-final">
 </body></html>
