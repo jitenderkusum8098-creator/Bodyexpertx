@@ -193,3 +193,55 @@ footer p,footer small,.footer p,.footer small{color:#51483B!important;-webkit-te
   p,li,.description,.subtitle,.hint,.helper-text{line-height:1.65!important}
   .card,.panel,.service,.service-card,.course-option,.profile-card{border-radius:18px!important}
 }
+
+
+/* ===== HARD OVERRIDES: remove legacy homepage contrast conflicts ===== */
+#categories.category-section{
+  background:#E8DCC4!important;background-image:none!important;
+  border-block:1px solid #D2C3A8!important;
+}
+#categories.category-section:before{display:none!important;content:none!important}
+#bx3dSelector[data-active="male"],#bx3dSelector[data-active="female"]{
+  background:#FBF8F1!important;background-image:none!important;
+  color:#29251F!important;border:1px solid #D2C3A8!important;
+  box-shadow:0 8px 24px #6F54281A!important;
+}
+#bx3dSelector[data-active="male"] .bx3d-heading h2,
+#bx3dSelector[data-active="female"] .bx3d-heading h2{
+  color:#29251F!important;-webkit-text-fill-color:#29251F!important;
+  text-shadow:none!important;
+}
+#bx3dSelector[data-active="male"] .bx3d-stage,
+#bx3dSelector[data-active="female"] .bx3d-stage{
+  background:#F8F4EC!important;background-image:none!important;
+  border:1px solid #D2C3A8!important;box-shadow:none!important;
+}
+#bx3dSelector[data-active="male"] .bx3d-character,
+#bx3dSelector[data-active="female"] .bx3d-character{
+  background:transparent!important;background-image:none!important;
+}
+#bx3dSelector[data-active="male"] .bx3d-character-label,
+#bx3dSelector[data-active="female"] .bx3d-character-label{
+  background:linear-gradient(135deg,#34302A,#171512)!important;
+  color:#F8F4EC!important;border:1px solid #806334!important;
+  box-shadow:none!important;
+}
+#bx3dSelector[data-active="male"] .bx3d-character-label b,
+#bx3dSelector[data-active="male"] .bx3d-character-label small,
+#bx3dSelector[data-active="female"] .bx3d-character-label b,
+#bx3dSelector[data-active="female"] .bx3d-character-label small{
+  color:#F8F4EC!important;-webkit-text-fill-color:#F8F4EC!important;
+}
+#bx3dSelector[data-active="male"] .bx3d-status,
+#bx3dSelector[data-active="female"] .bx3d-status{
+  color:#51483B!important;-webkit-text-fill-color:#51483B!important;
+}
+.bx-trending-section{
+  background:#E8DCC4!important;background-image:none!important;
+}
+.bx-trending-heading h2{
+  color:#29251F!important;-webkit-text-fill-color:#29251F!important;
+  text-shadow:none!important;
+}
+.bx-trending-heading p{color:#51483B!important;-webkit-text-fill-color:#51483B!important}
+.bx-trending-heading>span{color:#6F5428!important;-webkit-text-fill-color:#6F5428!important}
