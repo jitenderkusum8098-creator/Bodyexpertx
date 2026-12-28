@@ -1842,6 +1842,42 @@ article.service .bx-massage-photo img {
 </style>
 
 <link rel="canonical" href="https://jitenderkusum8098-creator.github.io/Bodyexpertx/massage.html">
+
+<style id="bex-swedish-card-lime-green">
+/* Apply the carousel lime-green theme to Swedish Massage only. */
+#serviceCards .bx-swedish-green{
+  background:#B8D936!important;
+  border:2px solid #171717!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.22)!important;
+  transition:background-color .45s ease,border-color .45s ease,box-shadow .45s ease!important;
+}
+#serviceCards .bx-swedish-green .bx-massage-photo{background:#B8D936!important}
+#serviceCards .bx-swedish-green .bx-massage-photo:after{display:none!important}
+#serviceCards .bx-swedish-green .bx-massage-photo img{object-fit:contain!important;background:#B8D936!important}
+#serviceCards .bx-swedish-green .bx-tier-badge,
+#serviceCards .bx-swedish-green .bx-popular-badge{
+  background:#171717!important;color:#B8D936!important;border:1px solid #171717!important;
+}
+#serviceCards .bx-swedish-green .bx-massage-body{background:#B8D936!important;color:#171717!important}
+#serviceCards .bx-swedish-green .bx-massage-body .tag,
+#serviceCards .bx-swedish-green .bx-massage-body h3,
+#serviceCards .bx-swedish-green .bx-massage-desc,
+#serviceCards .bx-swedish-green .bx-duration-heading{color:#171717!important}
+#serviceCards .bx-swedish-green .bx-view-details{
+  background:#171717!important;color:#B8D936!important;border:1px solid #171717!important;
+}
+#serviceCards .bx-swedish-green .bx-massage-prices .price-choice{
+  background:#CBE65B!important;color:#171717!important;border:1px solid #171717!important;
+}
+#serviceCards .bx-swedish-green .bx-massage-prices .price-choice>span,
+#serviceCards .bx-swedish-green .bx-massage-prices .price-choice .bx-session-top,
+#serviceCards .bx-swedish-green .bx-massage-prices .price-choice .bx-session-duration{color:#171717!important}
+#serviceCards .bx-swedish-green .bx-massage-prices .price-choice b{color:#171717!important}
+#serviceCards .bx-swedish-green .bx-massage-prices .price-choice .btn{
+  background:#171717!important;color:#B8D936!important;border:1px solid #171717!important;
+}
+</style>
+
 </head>
 <body>
 <div class="topbar">PROFESSIONAL MASSAGE & WELLNESS · HOME SERVICE · NARNAUL + 35 KM</div>
@@ -2094,8 +2130,8 @@ function renderServices(){
  const bxVisibleServices=services.map((item,i)=>({item,i})).filter(({item})=>!bxChosen||bxNormalizeName(item.name)===bxWanted);
  if(bxChosen){document.getElementById("add-ons").hidden=true;document.getElementById("addonCards").innerHTML="";}
  serviceBox.innerHTML=bxVisibleServices.map(({item,i})=>({item,i})).map(({item,i})=>`
-  <article class="service bx-massage-card">
-   <div class="bx-massage-photo"><img loading="lazy" src="${photo(item.img)}" alt="${item.name}"><span class="bx-tier-badge">${selectedCategory==="LUXE"?"✦ LUXE · PREMIUM CARE":"✓ PRIME · ESSENTIAL CARE"}</span>${item.tag?`<span class="bx-popular-badge">${item.tag}</span>`:""}</div>
+  <article class="service bx-massage-card${item.name==="Swedish Massage"?" bx-swedish-green":""}">
+   <div class="bx-massage-photo"><img loading="lazy" src="${item.name==="Swedish Massage"?"./1000347603.png":photo(item.img)}" alt="${item.name}"><span class="bx-tier-badge">${selectedCategory==="LUXE"?"✦ LUXE · PREMIUM CARE":"✓ PRIME · ESSENTIAL CARE"}</span>${item.tag?`<span class="bx-popular-badge">${item.tag}</span>`:""}</div>
    <div class="service-body bx-massage-body">
     <div class="tag">${selectedCategory} MASSAGE · ${selectedCategory==="LUXE"?"PERSONALISED EXPERIENCE":"PROFESSIONAL CARE"}</div>
     <h3>${item.name}</h3><p class="bx-massage-desc">${item.desc}</p>${item.name==="Swedish Massage"?`<a class="btn small bx-view-details" style="display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:40px!important;min-height:40px!important;max-height:40px!important;padding:4px 10px!important;margin:0 0 8px!important;font-size:15px!important;line-height:1.1!important;overflow:hidden!important;border-radius:999px!important" href="./swedish-massage-details.html?category=${selectedCategory}&v=20261012-swedish-guide-1" aria-label="स्वीडिश मसाज की जानकारी देखें">पूरी जानकारी देखें ↗</a>`:`<a class="btn small bx-view-details" style="display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:40px!important;min-height:40px!important;max-height:40px!important;padding:4px 10px!important;margin:0 0 8px!important;font-size:15px!important;line-height:1.1!important;overflow:hidden!important;border-radius:999px!important" href="./massage-service-details.html?service=${encodeURIComponent(item.name)}&category=${selectedCategory}&v=20261012-hindi-guides-2" aria-label="${item.name} की पूरी हिंदी जानकारी देखें">पूरी जानकारी देखें ↗</a>`}
