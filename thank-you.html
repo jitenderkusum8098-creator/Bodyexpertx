@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171715">
+<title>Thank You | BodyExpertX</title>
+<style>
+:root{color-scheme:light;--gold:#d7b45f;--gold-dark:#98742f;--ink:#29251f;--muted:#625b4e;--cream:#f8f4eb;--sand:#e8dcc4;--line:#d1c2a4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--sand);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column}
+header{background:#171715;border-bottom:1px solid #4a3b20;padding:18px 16px}
+.brand{display:block;width:min(100%,760px);margin:auto;color:#f7f1e5;text-decoration:none;font-weight:950;font-size:20px;letter-spacing:.06em}
+.brand span{color:var(--gold)}
+main{width:min(100% - 28px,620px);margin:30px auto 42px;flex:1}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,6vw,38px) clamp(18px,5vw,34px);box-shadow:0 12px 32px #5d4c2b12;text-align:center}
+.mark{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:#eee3c9;border:1px solid #c9ad70;color:#8c6928;font-size:39px}
+.kicker{font-size:11px;letter-spacing:.18em;font-weight:900;color:var(--gold-dark);margin:0 0 10px}
+h1{font-size:clamp(29px,7vw,40px);line-height:1.12;margin:0;color:#29251f;font-weight:950}
+.sub{font-size:18px;line-height:1.45;font-weight:850;color:#98742f;margin:10px 0 18px}
+.copy{font-size:16px;line-height:1.75;color:#514a3e;font-weight:650;margin:0 auto 20px;max-width:480px}
+.note{padding:16px;border:1px solid #d9c9a8;border-radius:16px;background:#f1eadb;text-align:left;color:#514a3e;font-size:14px;line-height:1.65;font-weight:600;margin:20px 0}
+.note strong{color:#29251f;font-weight:900}
+.reference{font-size:13px;color:#625b4e;font-weight:750;margin:16px 0 22px}
+.reference strong{color:#29251f}
+button{width:100%;border:1px solid #a98232;border-radius:14px;padding:16px 18px;background:#211f1a;color:#fff4dc;font-size:17px;font-weight:900;cursor:pointer}
+.small{font-size:12px;line-height:1.6;color:#716858;margin:14px 0 0;font-weight:600}
+footer{text-align:center;padding:18px;color:#625b4e;font-size:12px;font-weight:650}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html">BODYEXPERT<span>X</span></a></header>
+<main>
+<section class="panel">
+ <div class="mark" aria-hidden="true">✓</div>
+ <p class="kicker">BODYEXPERTX · BOOKING RECEIVED</p>
+ <h1>Thank You!</h1>
+ <p class="sub">Your Booking Request Is Confirmed</p>
+ <p class="copy">BodyExpertX ko chunne aur hum par bharosa karne ke liye dil se shukriya! ❤️</p>
+ <div class="note"><strong>Aapki comfort aur satisfaction hamari priority hai.</strong><br>Hamari team aapki booking details check karegi. Therapist assign hote hi unka naam aur details aapke My Account page par dikh jayengi. Aapki relaxation journey ko behtar banana hamara vaada hai.</div>
+ <p class="reference" id="reference"></p>
+ <button id="viewTherapist" type="button">View Therapist →</button>
+ <p class="small">Therapist assignment pending hone par bhi aap yahan booking status check kar sakte hain.</p>
+</section>
+</main>
+<footer>© 2026 BodyExpertX · Expert hands. Better you.</footer>
+<script>
+const q=new URLSearchParams(location.search);
+const token=q.get("tracking")||"";
+const dashboard=new URL("./customer-dashboard.html",location.href);
+if(token)dashboard.searchParams.set("tracking",token);
+const ref=q.get("reference")||"";
+if(ref){document.getElementById("reference").innerHTML="Booking Reference: <strong></strong>";document.querySelector("#reference strong").textContent=ref}
+document.getElementById("viewTherapist").addEventListener("click",()=>{location.href=dashboard.href});
+</script>
+</body>
+</html>
