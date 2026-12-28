@@ -2634,7 +2634,9 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
   stage.addEventListener('keydown',event=>{
     if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();show(active==='male'?'female':'male',false);}
   });
-  show('male',false);
+  let rememberedGender='male';
+  try{const savedGender=(sessionStorage.getItem('bex_booking_audience')||'').toLowerCase();if(savedGender==='female'||savedGender==='male')rememberedGender=savedGender;}catch(e){}
+  show(rememberedGender,false);
 })();
 </script>
 
