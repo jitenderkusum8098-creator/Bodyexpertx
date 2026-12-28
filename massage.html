@@ -237,9 +237,10 @@ button, .btn, .category-card, .price-choice { position:relative; z-index:1; }
 #referralPhone{width:100%;min-height:50px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d0d0f;color:#fff;font-size:17px}#referralStatus{font-size:14px;line-height:1.5}
 
 
-/* Final step: keep only the primary action, without the surrounding card or extra copy */
-#finalConfirmation.final-confirmation-button-only{display:block;margin:14px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-#finalConfirmation.final-confirmation-button-only .final-submit{display:block;width:100%;min-height:58px;margin:0;padding:15px 20px;border-radius:999px;font-size:18px;font-weight:900;line-height:1.25}
+/* Final step: compact black-and-white primary action, no surrounding card */
+#finalConfirmation.final-confirmation-button-only{display:flex;justify-content:center;align-items:center;margin:14px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#finalConfirmation.final-confirmation-button-only .final-submit{display:block;width:min(100%,310px);min-height:0;margin:0 auto;padding:12px 18px;border:1px solid #8b7548;border-radius:999px;background:#211f1a;color:#fff;font-size:16px;font-weight:900;line-height:1.25;white-space:normal;box-shadow:0 5px 12px #0002}
+#finalConfirmation.final-confirmation-button-only .final-submit:focus-visible{outline:3px solid #cba94c;outline-offset:3px}
 #finalConfirmation .bex-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 
 /* Compact, polished final booking step */
