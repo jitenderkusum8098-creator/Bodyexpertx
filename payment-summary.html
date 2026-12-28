@@ -6,16 +6,40 @@
 <meta name="theme-color" content="#111111">
 <title>Booking & Payment Summary | BodyExpertX</title>
 <style>
-:root{color-scheme:dark;--gold:#e0b44d;--gold2:#f7d681;--ink:#111;--panel:#191817;--line:#554528;--muted:#c8c0b2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0 0,#292217 0,transparent 42%),#0c0c0d;color:#f7f3e8;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
-header{padding:18px 16px;border-bottom:1px solid #332b1c;background:#101010}header .brand{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:19px;font-weight:900;letter-spacing:.06em}header em{color:var(--gold);font-style:normal}
-main{width:min(100% - 28px,700px);margin:26px auto 50px}.kicker{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}h1{font-family:Georgia,serif;font-size:clamp(26px,6vw,36px);line-height:1.16;margin:0;color:#fff5df} .welcome{color:#d7d0c4;line-height:1.6;font-size:14px;margin:12px 0 20px}
-.card,.methods{background:linear-gradient(145deg,#1c1b19,#111);border:1px solid var(--line);border-radius:19px;padding:18px;margin:0 0 15px;box-shadow:0 12px 30px #0004}
-h2{font-size:17px;color:var(--gold2);margin:0 0 14px}h3{font-size:14px;margin:0 0 10px;color:#f1dfb7}
-.line,.detail{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid #ffffff12;font-size:14px;line-height:1.45}.line:last-child,.detail:last-child{border:0}.line strong,.detail strong{text-align:right;color:#fff;font-weight:800;max-width:60%;overflow-wrap:anywhere}
-.divider{height:1px;background:#554528;margin:12px 0}.grand{font-size:17px;color:var(--gold2);font-weight:900}.grand strong{font-size:24px;color:#ffd36f}
-.method{display:flex;align-items:center;gap:11px;padding:14px 12px;border:1px solid #494031;border-radius:13px;margin:10px 0;background:#141311;cursor:pointer}.method:has(input:checked){border-color:var(--gold);background:#272115}.method input{width:19px;height:19px;accent-color:var(--gold);flex:0 0 19px}.method-copy{flex:1}.method-copy b{display:block;font-size:15px}.method-copy small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.pill{font-size:10px;color:#f2d17d;border:1px solid #6d572e;border-radius:7px;padding:5px 7px}
-.hint,.status,.footnote{font-size:12px;line-height:1.55;color:var(--muted);margin:12px 0}.status{color:#f4d17b;min-height:20px}.actions{display:grid;gap:10px;margin-top:16px}button{width:100%;border:0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:900;cursor:pointer}.primary{background:linear-gradient(110deg,#ffe18b,#d6a431);color:#17120a}.primary:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#24211a;color:#f7e5bd;border:1px solid #65532f}.hidden{display:none!important}
+:root{color-scheme:dark;--gold:#d8b35e;--gold2:#f3ca6c;--ink:#101010;--panel:#1d1d1c;--line:#393633;--muted:#c4bcae}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0d;color:#f2eee7;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
+header{padding:18px 16px;border-bottom:1px solid #393633;background:#101010}
+header .brand{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:19px;font-weight:900;letter-spacing:.06em}
+header em{color:var(--gold);font-style:normal}
+main{width:min(100% - 28px,700px);margin:26px auto 50px}
+.kicker{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}
+h1{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:clamp(26px,6vw,36px);line-height:1.16;margin:0;color:#f2eee7;font-weight:900;letter-spacing:-.025em}
+.welcome{color:#c4bcae;line-height:1.6;font-size:14px;margin:12px 0 20px}
+.card,.methods{background:linear-gradient(145deg,#1d1d1c,#101010);border:1px solid #393633;border-radius:18px;padding:18px;margin:0 0 15px;box-shadow:0 7px 24px #0005}
+h2{font-size:17px;color:#f3ca6c;margin:0 0 14px}
+h3{font-size:14px;margin:0 0 10px;color:#f2eee7}
+.line,.detail{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid #3c3934;font-size:14px;line-height:1.45;color:#e6e0d5}
+.line:last-child,.detail:last-child{border:0}
+.line strong,.detail strong{text-align:right;color:#f2eee7;font-weight:800;max-width:60%;overflow-wrap:anywhere}
+.divider{height:1px;background:#554528;margin:12px 0}
+.grand{font-size:17px;color:#f7d681;font-weight:900}
+.grand strong{font-size:24px;color:#f3ca6c}
+.method{display:flex;align-items:center;gap:11px;padding:14px 12px;border:1px solid #393633;border-radius:13px;margin:10px 0;background:linear-gradient(140deg,#22201e,#141414);cursor:pointer}
+.method:has(input:checked){border-color:#d8b35e;background:#28251f}
+.method input{width:19px;height:19px;accent-color:#d8b35e;flex:0 0 19px}
+.method-copy{flex:1}
+.method-copy b{display:block;font-size:15px}
+.method-copy small{display:block;color:#c4bcae;font-size:12px;margin-top:4px}
+.pill{font-size:10px;color:#f3ca6c;border:1px solid #75613d;border-radius:7px;padding:5px 7px}
+.hint,.status,.footnote{font-size:12px;line-height:1.55;color:#c4bcae;margin:12px 0}
+.status{color:#d6b75e;min-height:20px}
+.actions{display:grid;gap:10px;margin-top:16px}
+button{width:100%;border:0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:900;cursor:pointer}
+.primary{background:linear-gradient(110deg,#ffe08a,#d5a333);color:#17120a}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#1d1d1c;color:#f2eee7;border:1px solid #75613d}
+.hidden{display:none!important}
 @media(min-width:600px){main{margin-top:38px}.card,.methods{padding:23px}.actions{grid-template-columns:1fr 1fr}}
 </style>
 </head>
