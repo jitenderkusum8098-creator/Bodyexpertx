@@ -80,7 +80,7 @@ document.querySelectorAll('input[name="payMode"]').forEach(el=>el.addEventListen
  $("continue").textContent=el.value==="online"?"Online Payment Setup Required":"Confirm Cash Booking →";
  $("hint").textContent=el.value==="online"?"Online gateway abhi connect nahi hai. Filhaal Cash at Visit select karein.":"Cash at Visit select hua. Booking request WhatsApp par bheji jayegi; payment service visit ke samay hoga.";
 }));
-$("back").addEventListener("click",()=>{location.href="./massage.html"});
+$("back").addEventListener("click",()=>{location.href=p.return_url||"./massage.html?stage=booking"});
 function token(){let v=localStorage.getItem("bex_guest_session_token")||"";if(!/^[a-f0-9]{64}$/i.test(v)){const a=new Uint8Array(32);crypto.getRandomValues(a);v=Array.from(a,x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("bex_guest_session_token",v)}return v}
 $("continue").addEventListener("click",async()=>{
  const mode=document.querySelector('input[name="payMode"]:checked');if(!mode)return;
