@@ -981,6 +981,22 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       return json({ token, therapist: { id: therapist.id, display_name: therapist.display_name, therapist_code: therapist.therapist_code, photo_url: therapist.photo_url, experience_years: Number(therapist.experience_years ?? 0), average_rating, rating_count: rows.length }, expires_in_days: 30 });
     }
+    if (action === "admin-delete-bookings") {
+      await requireRole(req, ["admin"]);
+      const rawIds = Array.isArray(body.booking_ids) ? body.booking_ids : [body.booking_id];
+      if (!rawIds.length || rawIds.length > 1000) return json({ error: "Select between 1 and 1000 bookings." }, 400);
+      const ids = rawIds.map((value: unknown) => String(value ?? "").trim());
+      if (ids.some((id: string) => !/^[0-9a-f-]{36}$/i.test(id))) return json({ error: "One or more booking IDs are invalid." }, 400);
+      const uniqueIds = [...new Set(ids)];
+      const { data, error } = await admin.rpc("bex_admin_delete_bookings", { p_booking_ids: uniqueIds });
+      if (error) throw error;
+      const deletedCount = Number(data?.deleted_count ?? 0);
+      return json({
+        success: true,
+        deleted_count: deletedCount,
+        message: deletedCount + " booking(s) permanently deleted."
+      });
+    }
     if (action === "admin-update-booking") {
       await requireRole(req, ["admin"]);
       const id = String(body.booking_id ?? "");
