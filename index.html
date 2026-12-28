@@ -1975,7 +1975,7 @@ article.service .bx-massage-photo img {
         <img id="bx3dMassageImage" loading="lazy" src="./1000346956.png" data-male="./1000346956.png" data-female="./1000347332.png" alt="BodyExpertX massage service">
         <strong>Massage</strong><small>Book Now <b aria-hidden="true">↗</b></small>
       </a>
-      <a class="bx3d-service-card" href="./salon-choice.html?v=20261227-3d-selector&amp;audience=male">
+      <a class="bx3d-service-card" href="./salon-category.html?gender=male">
         <img id="bx3dSalonImage" loading="lazy" src="./1000346958.png" data-male="./1000346958.png" data-female="./1000347333.png" alt="BodyExpertX salon facial service">
         <strong>Salon</strong><small>Book Now <b aria-hidden="true">↗</b></small>
       </a>
@@ -2620,10 +2620,23 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     status.textContent=reveal?'Selected '+(active==='male'?'Male':'Female')+'. Choose Massage or Salon below.':'Swipe left or right to change. Tap the character to see Massage and Salon.';
     try{sessionStorage.setItem('bex_booking_audience',active);}catch(e){}
     const massageCard=root.querySelector('.bx3d-service-card[href*="massage-choice-v2"]');
-    const salonCard=root.querySelector('.bx3d-service-card[href*="salon-choice"]');
+    const salonCard=root.querySelector('.bx3d-service-card[href*="salon-category"]');
     if(massageCard)massageCard.href='./massage-choice-v2.html?v=20261227-3d-selector&audience='+active;
-    if(salonCard)salonCard.href='./salon-choice.html?v=20261227-3d-selector&audience='+active;
+    if(salonCard)salonCard.href='./salon-category.html?gender='+active;
   }
+  // Route every Salon entry point through the already-selected gender.
+  document.addEventListener('click',function(event){
+    const link=event.target.closest&&event.target.closest('a[href]');
+    if(!link)return;
+    let target;
+    try{target=new URL(link.href,location.href);}catch(e){return;}
+    if(target.origin!==location.origin||!target.pathname.toLowerCase().endsWith('/salon-choice.html'))return;
+    event.preventDefault();
+    const next=new URL('./salon-category.html',location.href);
+    next.searchParams.set('gender',active);
+    if(target.searchParams.has('partner'))next.searchParams.set('partner',target.searchParams.get('partner'));
+    location.href=next.href;
+  },true);
   root.querySelectorAll('[data-3d-select]').forEach(button=>button.addEventListener('click',()=>show(button.dataset['3dSelect'],true)));
   root.querySelectorAll('[data-3d-step]').forEach(button=>button.addEventListener('click',()=>show(active==='male'?'female':'male',false)));
   stage.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].clientX;},{passive:true});
