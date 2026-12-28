@@ -2619,6 +2619,10 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
     services.hidden=!reveal;
     status.textContent=reveal?'Selected '+(active==='male'?'Male':'Female')+'. Choose Massage or Salon below.':'Swipe left or right to change. Tap the character to see Massage and Salon.';
     try{sessionStorage.setItem('bex_booking_audience',active);}catch(e){}
+    const massageCard=root.querySelector('.bx3d-service-card[href*="massage-choice-v2"]');
+    const salonCard=root.querySelector('.bx3d-service-card[href*="salon-choice"]');
+    if(massageCard)massageCard.href='./massage-choice-v2.html?v=20261227-3d-selector&audience='+active;
+    if(salonCard)salonCard.href='./salon-choice.html?v=20261227-3d-selector&audience='+active;
   }
   root.querySelectorAll('[data-3d-select]').forEach(button=>button.addEventListener('click',()=>show(button.dataset['3dSelect'],true)));
   root.querySelectorAll('[data-3d-step]').forEach(button=>button.addEventListener('click',()=>show(active==='male'?'female':'male',false)));
