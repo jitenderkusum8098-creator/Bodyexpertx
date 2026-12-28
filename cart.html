@@ -13,7 +13,7 @@ main{padding:28px 0}.welcome{padding:25px 20px;text-align:center;border:1px soli
 .eyebrow{font-size:11px;letter-spacing:.16em;font-weight:900;color:#806334;text-transform:uppercase}.welcome h1{font-size:clamp(25px,6vw,36px);line-height:1.2;margin:10px 0;color:#5E4728}.welcome h2{font-size:clamp(17px,4vw,22px);line-height:1.45;margin:0 0 12px;color:#29251F}.welcome p{margin:0;color:#51483B}.welcome .sign{color:#806334;font-weight:800;margin-top:14px}.welcome-next{margin-top:16px!important;font-weight:800;color:#6F5428!important;line-height:1.65;text-shadow:none;opacity:1}
 .cart-card{margin-top:22px;padding:20px;border:1px solid #D2C3A8;border-radius:18px;background:#FBF8F1;box-shadow:0 12px 30px #6F54281A}.cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.cart-head h2{font-size:21px;margin:0;color:#24211C}.count{padding:6px 11px;border:1px solid #C7B48F;border-radius:999px;color:#6F5428;font-size:12px;font-weight:800;white-space:nowrap}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item-name{font-weight:800;overflow-wrap:anywhere;color:#29251F}.item-detail{display:block;font-size:12px;color:var(--muted);margin-top:3px}.item-price{font-weight:900;color:#6F5428;white-space:nowrap}.qty-control{display:inline-flex;align-items:center;gap:0;margin-top:9px;border:1px solid #C7B48F;border-radius:12px;overflow:hidden;background:#F1E8D8}.qty-control button{width:38px;height:34px;border:0;background:transparent;color:#6F5428;font-size:22px;font-weight:800;cursor:pointer}.qty-control button:active{background:#E3D4B9}.qty-control span{min-width:30px;text-align:center;font-weight:900;color:#29251F}.remove{display:inline-block;margin:9px 0 0 10px;border:0;background:none;color:#8A493D;padding:0;font-size:12px;text-decoration:underline;cursor:pointer}
-.bill{margin-top:18px;padding-top:16px;border-top:1px dashed #C7B48F}.bill-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);margin:5px 0}.bill-total{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px;padding-top:13px;border-top:1px solid var(--line);font-weight:900;font-size:18px;color:#24211C}.bill-total strong{font-size:27px;color:#6F5428}
+.addon-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:18px;padding:15px;border:1px solid #CDBB98;border-radius:16px;background:linear-gradient(145deg,#F7F0E3,#EEE2CD)}.addon-kicker{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:#806334}.addon-title{font-size:16px;font-weight:900;margin:3px 0;color:#29251F}.addon-desc{font-size:12px;line-height:1.45;color:#71695D;margin:4px 0}.addon-price{font-size:19px;font-weight:900;color:#6F5428}.addon-action{min-width:104px;min-height:42px;padding:9px 13px;border:1px solid #806334;border-radius:999px;background:#34302A;color:#F8F4EC;font-weight:900;cursor:pointer}.addon-action.added{background:#E5D8BD;color:#514127}.addon-note{grid-column:1/-1;padding-top:10px;border-top:1px dashed #C7B48F;font-size:11px;color:#71695D;margin:0}.bill{margin-top:18px;padding-top:16px;border-top:1px dashed #C7B48F}.bill-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);margin:5px 0}.bill-total{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px;padding-top:13px;border-top:1px solid var(--line);font-weight:900;font-size:18px;color:#24211C}.bill-total strong{font-size:27px;color:#6F5428}
 .actions{display:grid;gap:10px;margin-top:20px}.primary,.secondary{display:flex;justify-content:center;align-items:center;min-height:52px;padding:13px 16px;border-radius:999px;text-decoration:none;font-weight:900;cursor:pointer}.primary{border:1px solid #28241E;background:linear-gradient(135deg,#34302A,#171512);color:#F8F4EC}.secondary{border:1px solid #9D8358;background:transparent;color:#5E4728}
 .empty{text-align:center;color:var(--muted);padding:25px 8px}.empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:6px}
 .note{font-size:11px;color:var(--muted);text-align:center;margin:14px 0 0}
@@ -34,6 +34,7 @@ main{padding:28px 0}.welcome{padding:25px 20px;text-align:center;border:1px soli
 <section class="cart-card">
 <div class="cart-head"><h2>Your Selected Services</h2><span class="count" id="cartCount">0 items</span></div>
 <div id="cartItems"></div>
+<div class="addon-card" id="bexAddonCard"><div><div class="addon-kicker">Optional add-on</div><div class="addon-title">Disposable Kit & Massage Oil</div><p class="addon-desc">Add a disposable kit and massage oil to your booking.</p><div class="addon-price">₹99</div></div><button class="addon-action" id="bexAddonToggle" type="button">＋ Add</button><p class="addon-note">Agar aap ise add nahi karte, toh massage ke liye disposable kit aur massage oil aapko khud arrange karna hoga.</p></div>
 <div class="bill" id="bill" hidden>
 <div class="bill-row"><span>Items total</span><strong id="subtotal">₹0</strong></div>
 <div class="bill-total"><span>Total Bill</span><strong id="total">₹0</strong></div>
@@ -57,10 +58,15 @@ const bill=document.getElementById("bill");
 const subtotalNode=document.getElementById("subtotal");
 const totalNode=document.getElementById("total");
 const money=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+const addonId="bex-disposable-kit-massage-oil";
+const addonPrice=99;
 let cart=[];
 try{const saved=JSON.parse(sessionStorage.getItem(key)||"[]");if(Array.isArray(saved))cart=saved}catch(e){cart=[]}
 function save(){sessionStorage.setItem(key,JSON.stringify(cart));render()}
 function render(){
+ const addonIndex=cart.findIndex(item=>String(item.id||"")===addonId);
+ const addonButton=document.getElementById("bexAddonToggle");
+ if(addonButton){addonButton.textContent=addonIndex>=0?"✓ Added":"＋ Add";addonButton.classList.toggle("added",addonIndex>=0);}
  const qty=cart.reduce((sum,item)=>sum+(Number(item.quantity)||1),0);
  const total=cart.reduce((sum,item)=>sum+(Number(item.price)||0)*(Number(item.quantity)||1),0);
  countNode.textContent=qty+" "+(qty===1?"item":"items");
@@ -84,6 +90,12 @@ function render(){
   document.getElementById("continue").style.pointerEvents="auto";
  }
 }
+document.getElementById("bexAddonToggle").addEventListener("click",()=>{
+ const index=cart.findIndex(item=>String(item.id||"")===addonId);
+ if(index>=0){cart.splice(index,1);}
+ else{cart.push({id:addonId,name:"Disposable Kit & Massage Oil",price:addonPrice,quantity:1,type:"addon",category:"massage"});}
+ save();
+});
 const backParams=new URLSearchParams(params);backParams.set("stage","services");
 document.getElementById("back").href="./massage.html?"+backParams.toString();
 const bookingParams=new URLSearchParams(params);bookingParams.set("stage","booking");
