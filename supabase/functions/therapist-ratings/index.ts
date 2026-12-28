@@ -185,8 +185,10 @@ Deno.serve(async (req: Request) => {
       const guestSessionToken = String(body.guest_session_token ?? "").trim();
       if (guestSessionToken && !/^[a-f0-9]{64}$/i.test(guestSessionToken)) return json({ error: "Guest session invalid hai." }, 400);
       const customer_guest_session_hash = guestSessionToken ? await hashToken(guestSessionToken) : null;
-      const idempotencyKey = String(body.idempotency_key ?? "").trim();
-      if (!/^[a-f0-9]{64}$/i.test(idempotencyKey)) return json({ error: "Booking request key missing or invalid. Please reopen the payment summary and try again." }, 400);
+      const suppliedIdempotencyKey = String(body.idempotency_key ?? "").trim();
+      // Older booking entry points remain compatible; the Payment Summary supplies a persistent key.
+      const idempotencyKey = suppliedIdempotencyKey || randomToken();
+      if (!/^[a-f0-9]{64}$/i.test(idempotencyKey)) return json({ error: "Booking request key invalid. Please reopen the payment summary and try again." }, 400);
 
       // Reuse the existing booking for repeated taps/retries using the same checkout key.
       const existingLookup = await admin.from("booking_assignments")
