@@ -1926,6 +1926,10 @@ article.service .bx-massage-photo img {
  background-color:#F0B510!important;
 }
 #serviceCards .bx-swedish-product .bx-swedish-thumbnails{background:transparent!important}
+
+/* Remove the unused mini gallery and brand header on Swedish card. */
+#serviceCards .bx-swedish-product .bx-swedish-thumbnails,
+#serviceCards .bx-swedish-product .bx-swedish-brand-row{display:none!important}
 </style>
 
 </head>
@@ -2204,11 +2208,9 @@ function renderServices(){
    '<div class="bx-swedish-product-grid">'+
     '<div class="bx-swedish-gallery">'+
      '<div class="bx-swedish-main-image"><img loading="lazy" src="./1000347603.png" alt="Swedish Massage treatment"></div>'+
-     '<div class="bx-swedish-thumbnails"><button type="button" class="bx-swedish-thumb is-active" aria-label="Swedish Massage photo 1" onclick="selectSwedishGalleryImage(this,\'./1000347603.png\')"><img loading="lazy" src="./1000347603.png" alt=""></button></div>'+
-    '</div>'+
+         '</div>'+
     '<div class="service-body bx-massage-body bx-swedish-product-info">'+
-     '<div class="bx-swedish-brand-row"><strong>BODYEXPERTX</strong><span>'+(selectedCategory==="LUXE"?"✦ LUXE · PREMIUM CARE":"✓ PRIME · ESSENTIAL CARE")+'</span></div>'+
-     '<div class="tag">'+selectedCategory+' MASSAGE</div>'+
+          '<div class="tag">'+selectedCategory+' MASSAGE</div>'+
      '<h3>Swedish Massage</h3>'+
      '<p class="bx-massage-desc">'+swedishItem.desc+'</p>'+
      '<div class="bx-duration-heading">◷ Choose Your Session</div>'+
