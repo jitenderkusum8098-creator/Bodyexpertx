@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>Your Cart | BodyExpertX</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--panel:#151517;--gold:#d9aa35;--gold2:#f2c75b;--text:#f7f3e8;--muted:#c2bdb0;--line:#3b3323}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#21190a 0,#0b0b0d 390px);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding:0 0 40px}
+.wrap{width:min(760px,92%);margin:auto}.top{padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-size:20px;font-weight:900;letter-spacing:.04em}.brand span{color:var(--gold2)}
+main{padding:28px 0}.welcome{padding:25px 20px;text-align:center;border:1px solid #72551b;border-radius:20px;background:linear-gradient(145deg,#21190a,#151517);box-shadow:0 14px 36px #0005}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:900;color:var(--gold2);text-transform:uppercase}.welcome h1{font-size:clamp(25px,6vw,36px);line-height:1.2;margin:10px 0;color:var(--gold2)}.welcome h2{font-size:clamp(17px,4vw,22px);line-height:1.45;margin:0 0 12px}.welcome p{margin:0;color:#e5ddca}.welcome .sign{color:var(--gold2);font-weight:800;margin-top:14px}
+.cart-card{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 12px 30px #0004}.cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.cart-head h2{font-size:21px;margin:0}.count{padding:6px 11px;border:1px solid #70541c;border-radius:999px;color:var(--gold2);font-size:12px;font-weight:800;white-space:nowrap}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item-name{font-weight:800;overflow-wrap:anywhere}.item-detail{display:block;font-size:12px;color:var(--muted);margin-top:3px}.item-price{font-weight:900;color:var(--gold2);white-space:nowrap}.remove{display:inline-block;margin-top:8px;border:0;background:none;color:#e5b5a9;padding:0;font-size:12px;text-decoration:underline;cursor:pointer}
+.bill{margin-top:18px;padding-top:16px;border-top:1px dashed #70541c}.bill-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);margin:5px 0}.bill-total{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px;padding-top:13px;border-top:1px solid var(--line);font-weight:900;font-size:18px}.bill-total strong{font-size:27px;color:var(--gold2)}
+.actions{display:grid;gap:10px;margin-top:20px}.primary,.secondary{display:flex;justify-content:center;align-items:center;min-height:52px;padding:13px 16px;border-radius:999px;text-decoration:none;font-weight:900;cursor:pointer}.primary{border:1px solid var(--gold);background:linear-gradient(135deg,#f5d16e,#c18a1d);color:#17120a}.secondary{border:1px solid #70541c;background:transparent;color:var(--gold2)}
+.empty{text-align:center;color:var(--muted);padding:25px 8px}.empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:6px}
+.note{font-size:11px;color:var(--muted);text-align:center;margin:14px 0 0}
+@media(max-width:430px){.cart-card{padding:16px}.welcome{padding:22px 15px}.item{gap:8px}.item-price{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand">BODYEXPERT<span>X</span></div></header>
+<main class="wrap">
+<section class="welcome">
+<div class="eyebrow">A little break for you</div>
+<h1>✨ You Deserve to Feel Good</h1>
+<h2>Aapki busy life mein ek chhota sa Relaxing Break toh banta hai!</h2>
+<p>Tension ko kahiye Bye-Bye aur Relaxation ko kahiye Hello! 😊</p>
+<div class="sign">❤️ Team BodyExpertX</div>
+<p style="margin-top:16px;font-weight:700;color:#f7f3e8">Chaliye, ab dekhte hain…<br>Aapne apne liye kya-kya choose kiya hai! ❤️</p>
+</section>
+<section class="cart-card">
+<div class="cart-head"><h2>Your Selected Services</h2><span class="count" id="cartCount">0 items</span></div>
+<div id="cartItems"></div>
+<div class="bill" id="bill" hidden>
+<div class="bill-row"><span>Items total</span><strong id="subtotal">₹0</strong></div>
+<div class="bill-total"><span>Total Bill</span><strong id="total">₹0</strong></div>
+</div>
+<div class="actions">
+<a class="primary" id="continue" href="#">Continue to Booking →</a>
+<a class="secondary" id="back" href="#">← Continue Shopping</a>
+</div>
+<p class="note">Final payable amount and any eligible offer will be confirmed in the booking step.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+const key="bodyexpertxMassageFlowCart";
+const params=new URLSearchParams(location.search);
+const category=params.get("category")==="LUXE"?"LUXE":"PRIME";
+const itemsNode=document.getElementById("cartItems");
+const countNode=document.getElementById("cartCount");
+const bill=document.getElementById("bill");
+const subtotalNode=document.getElementById("subtotal");
+const totalNode=document.getElementById("total");
+const money=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+let cart=[];
+try{const saved=JSON.parse(sessionStorage.getItem(key)||"[]");if(Array.isArray(saved))cart=saved}catch(e){cart=[]}
+function save(){sessionStorage.setItem(key,JSON.stringify(cart));render()}
+function render(){
+ const qty=cart.reduce((sum,item)=>sum+(Number(item.quantity)||1),0);
+ const total=cart.reduce((sum,item)=>sum+(Number(item.price)||0)*(Number(item.quantity)||1),0);
+ countNode.textContent=qty+" "+(qty===1?"item":"items");
+ if(!cart.length){
+  itemsNode.innerHTML='<div class="empty"><strong>Your cart is waiting 😊</strong>Abhi koi service add nahi hui hai.</div>';
+  bill.hidden=true;
+  document.getElementById("continue").style.opacity=".5";
+  document.getElementById("continue").style.pointerEvents="none";
+ }else{
+  itemsNode.innerHTML=cart.map((item,index)=>{
+   const safeName=String(item.name||"Selected service").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+   const q=Math.max(1,Number(item.quantity)||1);
+   const detail=Number(item.duration)>0?Number(item.duration)+" min session":"Selected service";
+   return '<article class="item"><div><span class="item-name">'+safeName+'</span><small class="item-detail">'+detail+' · Qty '+q+'</small><button class="remove" type="button" data-remove="'+index+'">Remove</button></div><strong class="item-price">'+money((Number(item.price)||0)*q)+'</strong></article>';
+  }).join("");
+  bill.hidden=false;subtotalNode.textContent=money(total);totalNode.textContent=money(total);
+  itemsNode.querySelectorAll("[data-remove]").forEach(button=>button.addEventListener("click",()=>{const i=Number(button.dataset.remove);if(Number.isInteger(i)&&cart[i]){cart.splice(i,1);save()}}));
+  document.getElementById("continue").style.opacity="1";
+  document.getElementById("continue").style.pointerEvents="auto";
+ }
+}
+const backParams=new URLSearchParams(params);backParams.set("stage","services");
+document.getElementById("back").href="./massage.html?"+backParams.toString();
+const bookingParams=new URLSearchParams(params);bookingParams.set("stage","booking");
+document.getElementById("continue").href="./massage.html?"+bookingParams.toString();
+document.getElementById("continue").addEventListener("click",event=>{
+ if(!cart.length){event.preventDefault();return}
+ sessionStorage.setItem(key,JSON.stringify(cart));
+});
+render();
+})();
+</script>
+</body>
+</html>
