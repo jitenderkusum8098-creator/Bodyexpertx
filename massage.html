@@ -1878,6 +1878,46 @@ article.service .bx-massage-photo img {
 }
 </style>
 
+
+<style id="bex-swedish-nike-product-layout">
+/* Nike-inspired product detail layout, scoped only to Swedish Massage. */
+#serviceCards .bx-swedish-product{background:#B8D936!important;border:2px solid #171717!important;border-radius:24px!important;color:#171717!important;overflow:hidden!important;box-shadow:0 16px 36px rgba(0,0,0,.22)!important}
+#serviceCards .bx-swedish-product-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch;gap:0}
+#serviceCards .bx-swedish-gallery{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+#serviceCards .bx-swedish-main-image{height:330px;min-height:260px;border-radius:16px;background:#B8D936;overflow:hidden;display:grid;place-items:center}
+#serviceCards .bx-swedish-main-image img{width:100%;height:100%;object-fit:contain;display:block;background:#B8D936}
+#serviceCards .bx-swedish-thumbnails{display:flex;gap:9px;align-items:center}
+#serviceCards .bx-swedish-thumb{width:64px;height:58px;padding:4px;border:1.5px solid #171717;border-radius:9px;background:#CBE65B;overflow:hidden;cursor:pointer}
+#serviceCards .bx-swedish-thumb.is-active{outline:2px solid #171717;outline-offset:2px}
+#serviceCards .bx-swedish-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+#serviceCards .bx-swedish-product-info{padding:22px!important;display:flex;flex-direction:column;justify-content:center;min-width:0;background:#B8D936!important;color:#171717!important}
+#serviceCards .bx-swedish-brand-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #17171755;color:#171717}
+#serviceCards .bx-swedish-brand-row strong{font-size:13px;letter-spacing:.12em;font-weight:950}
+#serviceCards .bx-swedish-brand-row span{font-size:10px;font-weight:950;letter-spacing:.06em}
+#serviceCards .bx-swedish-product-info .tag{color:#171717!important;font-size:10px;letter-spacing:.12em;font-weight:950}
+#serviceCards .bx-swedish-product-info h3{font-size:clamp(24px,3vw,34px)!important;color:#171717!important;margin:5px 0 10px!important}
+#serviceCards .bx-swedish-product-info .bx-massage-desc{font-size:14px!important;color:#171717!important;line-height:1.65!important;margin:0 0 22px!important}
+#serviceCards .bx-swedish-product-info .bx-duration-heading{color:#171717!important;font-size:13px;font-weight:950;margin:0 0 11px}
+#serviceCards .bx-swedish-session-pills{display:flex;align-items:center;gap:9px;margin-bottom:18px}
+#serviceCards .bx-session-pill{min-width:88px;padding:10px 15px;border:1.5px solid #171717;border-radius:999px;background:transparent;color:#171717;font-size:13px;font-weight:950;cursor:pointer}
+#serviceCards .bx-session-pill.is-active{background:#171717;color:#B8D936;box-shadow:0 4px 12px #0002}
+#serviceCards .bx-swedish-purchase-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid #17171755}
+#serviceCards .bx-swedish-purchase-row strong{font-size:clamp(25px,3vw,32px);font-weight:950;color:#171717;white-space:nowrap}
+#serviceCards .bx-swedish-add-cart{background:#171717;color:#B8D936;border:1.5px solid #171717;border-radius:10px;padding:13px 16px;font-size:13px;font-weight:950;cursor:pointer;white-space:nowrap}
+#serviceCards .bx-swedish-full-details{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;padding:11px 14px;border:1.5px solid #171717;border-radius:999px;color:#171717;text-decoration:none;font-size:13px;font-weight:900}
+#serviceCards .bx-swedish-full-details:hover,#serviceCards .bx-swedish-add-cart:hover{filter:brightness(1.08)}
+@media(max-width:700px){
+ #serviceCards .bx-swedish-product-grid{grid-template-columns:1fr}
+ #serviceCards .bx-swedish-gallery{padding:12px 12px 4px}
+ #serviceCards .bx-swedish-main-image{height:clamp(230px,68vw,360px);min-height:230px}
+ #serviceCards .bx-swedish-product-info{padding:14px 18px 20px!important}
+ #serviceCards .bx-swedish-brand-row{margin-bottom:12px}
+ #serviceCards .bx-swedish-product-info h3{font-size:26px!important}
+ #serviceCards .bx-swedish-session-pills{gap:8px}
+ #serviceCards .bx-session-pill{flex:1}
+}
+</style>
+
 </head>
 <body>
 <div class="topbar">PROFESSIONAL MASSAGE & WELLNESS · HOME SERVICE · NARNAUL + 35 KM</div>
@@ -2143,6 +2183,37 @@ function renderServices(){
     </div>
    </div>
   </article>`).join("");
+ const swedishCard=serviceBox.querySelector(".bx-massage-card.bx-swedish-green");
+ if(swedishCard){
+  const swedishIndex=services.findIndex(item=>item.name==="Swedish Massage");
+  const swedishItem=services[swedishIndex];
+  const swedish60=(narnaulPricing&&swedishItem.n60?swedishItem.n60:swedishItem.p60)+(selectedCategory==="LUXE"?(narnaulPricing?150:1300):0)+(selectedCategory==="PRIME"&&currentGender()==="Female"?150:0);
+  const swedish90=(narnaulPricing&&swedishItem.n90?swedishItem.n90:swedishItem.p90)+(selectedCategory==="LUXE"?(narnaulPricing?150:1300):0)+(selectedCategory==="PRIME"&&currentGender()==="Female"?150:0);
+  swedishCard.classList.add("bx-swedish-product");
+  swedishCard.innerHTML=
+   '<div class="bx-swedish-product-grid">'+
+    '<div class="bx-swedish-gallery">'+
+     '<div class="bx-swedish-main-image"><img loading="lazy" src="./1000347603.png" alt="Swedish Massage treatment"></div>'+
+     '<div class="bx-swedish-thumbnails"><button type="button" class="bx-swedish-thumb is-active" aria-label="Swedish Massage photo 1" onclick="selectSwedishGalleryImage(this,\'./1000347603.png\')"><img loading="lazy" src="./1000347603.png" alt=""></button></div>'+
+    '</div>'+
+    '<div class="service-body bx-massage-body bx-swedish-product-info">'+
+     '<div class="bx-swedish-brand-row"><strong>BODYEXPERTX</strong><span>'+(selectedCategory==="LUXE"?"✦ LUXE · PREMIUM CARE":"✓ PRIME · ESSENTIAL CARE")+'</span></div>'+
+     '<div class="tag">'+selectedCategory+' MASSAGE</div>'+
+     '<h3>Swedish Massage</h3>'+
+     '<p class="bx-massage-desc">'+swedishItem.desc+'</p>'+
+     '<div class="bx-duration-heading">◷ Choose Your Session</div>'+
+     '<input type="hidden" id="bxSwedishDuration" value="60">'+
+     '<div class="bx-swedish-session-pills" role="group" aria-label="Choose massage duration">'+
+      '<button type="button" class="bx-session-pill is-active" aria-pressed="true" onclick="selectSwedishSession(60,'+swedish60+')">60 MIN</button>'+
+      '<button type="button" class="bx-session-pill" aria-pressed="false" onclick="selectSwedishSession(90,'+swedish90+')">90 MIN</button>'+
+     '</div>'+
+     '<div class="bx-swedish-purchase-row"><strong id="bxSwedishSelectedPrice">'+money(swedish60)+'</strong>'+
+      '<button class="bx-swedish-add-cart" type="button" onclick="addService('+swedishIndex+',Number(document.getElementById(\'bxSwedishDuration\').value||60))">＋ Add to Cart</button></div>'+
+     '<a class="bx-swedish-full-details" href="./swedish-massage-details.html?category='+selectedCategory+'&v=20261012-swedish-guide-1" aria-label="स्वीडिश मसाज की पूरी जानकारी देखें">पूरी जानकारी देखें ↗</a>'+
+    '</div>'+
+   '</div>';
+ }
+
 
 
 
@@ -2186,6 +2257,25 @@ function updateTableOption(){renderCart()}
 function tableDiscount(){return selectedDepartment==="MASSAGE"&&isLuxeInCart()&&document.getElementById("tableOption")?.value==="No"?99:0}
 function syncTableOption(){const wrap=document.getElementById("tableOptionWrap");const option=document.getElementById("tableOption");const on=selectedDepartment==="MASSAGE"&&selectedCategory==="LUXE"&&isLuxeInCart();if(wrap)wrap.hidden=!on;if(!on&&option)option.value=""}
 function addSalonService(price){bexAddCartItem({name:"Haircut ("+selectedCategory+")",duration:0,basePrice:price,price:price,type:"salon",category:"SALON · "+selectedCategory});couponApplied=false;offerMode=false;renderCart();showCartFeedback("Haircut added to cart.");}
+
+function selectSwedishSession(duration,price){
+ const field=document.getElementById("bxSwedishDuration");
+ const priceNode=document.getElementById("bxSwedishSelectedPrice");
+ if(!field||!priceNode)return;
+ field.value=String(duration);
+ priceNode.textContent=money(price);
+ document.querySelectorAll("#serviceCards .bx-session-pill").forEach(button=>{
+  const active=button.textContent.includes(String(duration));
+  button.classList.toggle("is-active",active);
+  button.setAttribute("aria-pressed",String(active));
+ });
+}
+function selectSwedishGalleryImage(button,src){
+ const main=document.querySelector("#serviceCards .bx-swedish-main-image img");
+ if(!main||!button||!src)return;
+ main.src=src;
+ document.querySelectorAll("#serviceCards .bx-swedish-thumb").forEach(thumb=>thumb.classList.toggle("is-active",thumb===button));
+}
 function addService(i,duration){if(!services[i])return;const s=services[i],itemName=s.name+" ("+selectedCategory+")";if(cart.some(item=>item.type==="service"&&item.name===itemName&&Number(item.duration)===Number(duration))){showCartFeedback(s.name+" · "+duration+" min is already in your cart.");if(typeof window.refreshStepCart==="function")window.refreshStepCart();return;}const packageMatch=bxPackagePrice>0&&bxPackageName.toLowerCase().replace(/[^a-z0-9]/g,"")===s.name.toLowerCase().replace(/[^a-z0-9]/g,"");const base=packageMatch?bxPackagePrice:(narnaulPricing&&s["n"+duration]?s["n"+duration]:(duration===60?s.p60:s.p90))+(selectedCategory==="LUXE"?(narnaulPricing?150:1300):0);const finalPrice=packageMatch?bxPackagePrice:base+(currentGender()==="Female"?150:0);bexAddCartItem({name:itemName,duration:duration,basePrice:base,price:finalPrice,type:"service",category:"MASSAGE · "+selectedCategory});couponApplied=false;renderCart();showCartFeedback(s.name+" · "+duration+" min added to cart.");if(typeof window.refreshStepCart==="function")window.refreshStepCart();else{const section=document.getElementById("flowServicesCartSection"),panel=document.getElementById("flowServicesCart"),target=document.getElementById("flowServicesCartItems");if(section&&panel&&target){section.hidden=false;panel.hidden=false;const count=document.getElementById("flowServicesCartCount"),total=document.getElementById("flowServicesCartTotal");if(count)count.textContent=cart.length+" सर्विस";if(total)total.textContent=typeof money==="function"?money(cart.reduce((sum,item)=>sum+(Number(item.price)||0),0)):"₹"+cart.reduce((sum,item)=>sum+(Number(item.price)||0),0);target.innerHTML=cart.map((item,index)=>'<div class="flow-cart-row"><div class="flow-cart-row-info"><h3>'+String(item.name).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</h3><p>'+Number(item.duration||0)+' मिनट का सत्र</p></div><strong class="flow-cart-row-price">'+(typeof money==="function"?money(Number(item.price)||0):"₹"+(Number(item.price)||0))+'</strong><button type="button" class="flow-cart-remove" data-flow-remove="'+index+'">हटाएँ</button></div>').join("");target.querySelectorAll("[data-flow-remove]").forEach(button=>button.addEventListener("click",()=>{const n=Number(button.dataset.flowRemove);if(Number.isInteger(n)&&n>=0&&n<cart.length){cart.splice(n,1);renderCart();if(typeof window.refreshStepCart==="function")window.refreshStepCart();else{panel.hidden=!cart.length;target.innerHTML=cart.map(item=>'<div class="flow-cart-row"><div class="flow-cart-row-info"><h3>'+String(item.name)+'</h3><p>'+Number(item.duration||0)+' मिनट का सत्र</p></div><strong class="flow-cart-row-price">'+(typeof money==="function"?money(Number(item.price)||0):"₹"+(Number(item.price)||0))+'</strong></div>').join("");if(count)count.textContent=cart.length+" सर्विस";if(total)total.textContent=typeof money==="function"?money(cart.reduce((sum,item)=>sum+(Number(item.price)||0),0)):"₹"+cart.reduce((sum,item)=>sum+(Number(item.price)||0),0)}}}));section.scrollIntoView({behavior:"smooth",block:"start"});}}}
 function addAddon(i){if(!addons[i])return;const a=addons[i];bexAddCartItem({name:a.name,duration:a.minutes,basePrice:a.price,price:a.price+(currentGender()==="Female"?150:0),type:"addon"});couponApplied=false;renderCart();showCartFeedback(a.name+" added to cart.");}
 function addPainService(i){const list=[{name:"Kamar Dard Care",minutes:20,price:299},{name:"Pairon Mein Dard Care",minutes:20,price:299},{name:"Gardan Dard Care",minutes:20,price:250},{name:"Poore Badan Mein Dard Care",minutes:40,price:399},{name:"Ghutne Ke Dard Care",minutes:30,price:350}];if(!narnaulPricing||!list[i])return;const a=list[i],basePrice=a.price+(selectedCategory==="LUXE"?150:0);bexAddCartItem({name:a.name+" ("+selectedCategory+")",duration:a.minutes,basePrice,price:basePrice+(currentGender()==="Female"&&selectedCategory==="PRIME"?150:0),type:"pain",category:"MASSAGE · "+selectedCategory+" · NARNAUL"});couponApplied=false;renderCart();showCartFeedback(a.name+" added to cart.");}
