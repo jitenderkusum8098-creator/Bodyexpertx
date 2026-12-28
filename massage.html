@@ -1881,7 +1881,7 @@ article.service .bx-massage-photo img {
 
 <style id="bex-swedish-nike-product-layout">
 /* Nike-inspired product detail layout, scoped only to Swedish Massage. */
-#serviceCards .bx-swedish-product{background:#B8D936!important;border:2px solid #171717!important;border-radius:24px!important;color:#171717!important;overflow:hidden!important;box-shadow:0 16px 36px rgba(0,0,0,.22)!important}
+#serviceCards .bx-swedish-product{grid-column:1/-1;background:#B8D936!important;border:2px solid #171717!important;border-radius:24px!important;color:#171717!important;overflow:hidden!important;box-shadow:0 16px 36px rgba(0,0,0,.22)!important}
 #serviceCards .bx-swedish-product-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch;gap:0}
 #serviceCards .bx-swedish-gallery{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 #serviceCards .bx-swedish-main-image{height:330px;min-height:260px;border-radius:16px;background:#B8D936;overflow:hidden;display:grid;place-items:center}
@@ -2187,7 +2187,7 @@ function renderServices(){
  if(swedishCard){
   const swedishIndex=services.findIndex(item=>item.name==="Swedish Massage");
   const swedishItem=services[swedishIndex];
-  const swedish60=(narnaulPricing&&swedishItem.n60?swedishItem.n60:swedishItem.p60)+(selectedCategory==="LUXE"?(narnaulPricing?150:1300):0)+(selectedCategory==="PRIME"&&currentGender()==="Female"?150:0);
+  const swedish60=(narnaulPricing&&swedishItem.n60?swedishItem.n60:swedishItem.p60)+(selectedCategory==="LUXE"?(narnaulPricing?150:1300):0)+(currentGender()==="Female"?150:0);
   const swedish90=(narnaulPricing&&swedishItem.n90?swedishItem.n90:swedishItem.p90)+(selectedCategory==="LUXE"?(narnaulPricing?150:1300):0)+(selectedCategory==="PRIME"&&currentGender()==="Female"?150:0);
   swedishCard.classList.add("bx-swedish-product");
   swedishCard.innerHTML=
