@@ -31,7 +31,7 @@ strong,b,th,.eyebrow,.kicker,.section-kicker,.badge,.pill,.chip,.tag,.price,.tot
 }
 a{color:var(--bex-gold-dark)}
 header,.header,.top,.topbar,.top-bar,.navbar,.nav-bar,.site-header,.main-header,.navigation{
-  background:var(--bex-panel-soft)!important;
+  background:var(--bex-bg)!important;
   color:var(--bex-ink)!important;
   border-color:var(--bex-line)!important;
 }
