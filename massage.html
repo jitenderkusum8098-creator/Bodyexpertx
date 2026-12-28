@@ -3451,5 +3451,114 @@ document.getElementById("bexPaymentEdit").addEventListener("click",()=>{
  document.getElementById("finalConfirmation").scrollIntoView({behavior:"smooth",block:"center"});
 });
 </script>
+
+<style id="bex-time-carousel-recovery">
+/* Isolated recovery for the preferred-time carousel only */
+#bookingForm #bexTimeSlotGrid.bex-time-slot-grid{
+ display:flex!important;flex-flow:row nowrap!important;gap:9px!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ padding:7px 3px 12px!important;margin-top:10px!important;
+ -webkit-overflow-scrolling:touch!important;scroll-snap-type:x mandatory!important;
+ scrollbar-width:thin!important;box-sizing:border-box!important;
+}
+#bookingForm #bexTimeSlotGrid .bex-time-slot{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ min-height:48px!important;padding:10px 4px!important;box-sizing:border-box!important;
+ white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;
+ background:#29251F!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #806334!important;border-radius:12px!important;
+ font:900 13px/1 system-ui,-apple-system,Arial,sans-serif!important;
+ opacity:1!important;visibility:visible!important;position:relative!important;
+ scroll-snap-align:start!important;
+}
+#bookingForm #bexTimeSlotGrid .bex-time-slot:disabled{
+ background:#77716A!important;color:#F5F1E9!important;-webkit-text-fill-color:#F5F1E9!important;
+ opacity:.55!important;
+}
+#bookingForm #bexTimeSlotGrid .bex-time-slot[aria-pressed="true"]{
+ border:2px solid #D6AD4D!important;box-shadow:0 0 0 2px #D6AD4D55!important;
+}
+@media(max-width:420px){
+ #bookingForm #bexTimeSlotGrid .bex-time-slot{flex-basis:100px!important;width:100px!important;min-width:100px!important;max-width:100px!important}
+}
+</style>
+<script id="bex-time-carousel-recovery">
+(function(){
+ "use strict";
+ function init(){
+  const form=document.getElementById("bookingForm");
+  const dateEl=document.getElementById("date");
+  const timeEl=document.getElementById("time");
+  const grid=document.getElementById("bexTimeSlotGrid");
+  const help=document.getElementById("bexTimeSlotHelp");
+  if(!form||!dateEl||!timeEl||!grid)return;
+  let lastDate=null;
+  function istToday(){
+   const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+   const p={};parts.forEach(x=>{p[x.type]=x.value});
+   return p.year+"-"+p.month+"-"+p.day;
+  }
+  function label(value){
+   const a=value.split(":").map(Number),h=a[0],m=a[1];
+   return String(h%12||12).padStart(2,"0")+":"+String(m).padStart(2,"0")+" "+(h>=12?"PM":"AM");
+  }
+  function render(force){
+   const selectedDate=String(dateEl.value||"").trim();
+   if(!force&&selectedDate===lastDate)return;
+   lastDate=selectedDate;
+   grid.replaceChildren();
+   const today=istToday(),cutoff=Date.now()+7200000;
+   for(let mins=420;mins<=1320;mins+=30){
+    const h=Math.floor(mins/60),m=mins%60;
+    const value=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
+    const slotDate=selectedDate?new Date(selectedDate+"T"+value+":00+05:30").getTime():NaN;
+    const disabled=!selectedDate||!Number.isFinite(slotDate)||(selectedDate===today&&slotDate<cutoff);
+    const b=document.createElement("button");
+    b.type="button";b.className="bex-time-slot";b.textContent=label(value);
+    b.dataset.time=value;b.disabled=disabled;
+    b.setAttribute("aria-pressed",String(!disabled&&timeEl.value===value));
+    grid.appendChild(b);
+   }
+   if(!selectedDate){
+    if(help)help.textContent="Pehle date select karein.";
+    timeEl.value="";
+   }else if(help){
+    help.textContent=selectedDate===today
+     ?"Aaj ke liye live time se kam-se-kam 2 ghante baad ka slot select karein."
+     :"Available time select karein. Har slot 30 minute ke gap par hai.";
+   }
+   if(timeEl.value){
+    const chosen=grid.querySelector('[data-time="'+timeEl.value+'"]');
+    if(!chosen||chosen.disabled)timeEl.value="";
+   }
+  }
+  if(!grid.dataset.bexRecoveryBound){
+   grid.dataset.bexRecoveryBound="1";
+   grid.addEventListener("click",function(e){
+    const b=e.target.closest("button.bex-time-slot");
+    if(!b||b.disabled||!grid.contains(b))return;
+    e.preventDefault();e.stopPropagation();
+    timeEl.value=b.dataset.time||"";
+    grid.querySelectorAll(".bex-time-slot").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    if(help)help.textContent="✓ Selected time: "+label(timeEl.value);
+    timeEl.dispatchEvent(new Event("input",{bubbles:true}));
+    timeEl.dispatchEvent(new Event("change",{bubbles:true}));
+   },true);
+  }
+  ["input","change","blur","focus"].forEach(type=>dateEl.addEventListener(type,()=>setTimeout(()=>render(true),100)));
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)render(true)});
+  window.addEventListener("pageshow",()=>render(true));
+  render(true);
+  let observedDate=dateEl.value;
+  setInterval(()=>{
+   if(dateEl.value!==observedDate){observedDate=dateEl.value;render(true)}
+  },350);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
 </body>
 </html>
