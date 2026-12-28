@@ -2899,6 +2899,45 @@ body[data-bx-flow-stage="booking"] #booking{display:block!important}
 .flow-selected-price{font-size:20px;font-weight:900;color:var(--gold2);white-space:nowrap}
 .flow-next-button{width:100%;margin-top:22px;min-height:54px}
 @media(max-width:560px){.flow-selected-panel{padding:16px}.flow-selected-item{align-items:flex-start}.flow-selected-item h3{font-size:16px}.flow-selected-price{font-size:18px}}
+
+/* Booking page daylight readability: stronger text contrast and weight */
+body[data-bx-flow-stage="booking"]{font-weight:600}
+body[data-bx-flow-stage="booking"] .header .brand,
+body[data-bx-flow-stage="booking"] .header .links a{font-weight:900!important}
+body[data-bx-flow-stage="booking"] #booking .section-head h1,
+body[data-bx-flow-stage="booking"] #booking .section-head h2,
+body[data-bx-flow-stage="booking"] #booking .section-head h3{font-weight:950!important;color:#29251F!important}
+body[data-bx-flow-stage="booking"] #booking .section-head p,
+body[data-bx-flow-stage="booking"] #booking .eyebrow{font-weight:750!important;color:#51483B!important}
+body[data-bx-flow-stage="booking"] #bookingForm .field label,
+body[data-bx-flow-stage="booking"] #bookingForm label{font-weight:900!important;color:#29251F!important}
+body[data-bx-flow-stage="booking"] #bookingForm .field input,
+body[data-bx-flow-stage="booking"] #bookingForm .field select,
+body[data-bx-flow-stage="booking"] #bookingForm .field textarea,
+body[data-bx-flow-stage="booking"] #bookingForm #referralPhone,
+body[data-bx-flow-stage="booking"] #bookingForm #coupon{font-weight:700!important;color:#29251F!important;border-color:#A99470!important}
+body[data-bx-flow-stage="booking"] #bookingForm input::placeholder,
+body[data-bx-flow-stage="booking"] #bookingForm textarea::placeholder{color:#716452!important;opacity:1!important;font-weight:600!important}
+body[data-bx-flow-stage="booking"] #bookingForm .hint,
+body[data-bx-flow-stage="booking"] #bookingForm .check,
+body[data-bx-flow-stage="booking"] #bookingForm .status,
+body[data-bx-flow-stage="booking"] #bookingForm p{color:#51483B!important;font-weight:650!important}
+body[data-bx-flow-stage="booking"] #bookingForm .panel h3,
+body[data-bx-flow-stage="booking"] #bookingForm .final-confirmation h3{font-weight:950!important;color:#5E4728!important}
+body[data-bx-flow-stage="booking"] #bookingForm .bex-location-panel strong,
+body[data-bx-flow-stage="booking"] #bookingForm .bex-center-panel strong,
+body[data-bx-flow-stage="booking"] #bookingForm .detected-zone-card strong{font-weight:900!important;color:#594322!important}
+body[data-bx-flow-stage="booking"] #bookingForm button,
+body[data-bx-flow-stage="booking"] #bookingForm .btn,
+body[data-bx-flow-stage="booking"] #bookingForm a.btn{font-weight:900!important}
+body[data-bx-flow-stage="booking"] #bookingForm .bex-time-slot-grid button,
+body[data-bx-flow-stage="booking"] #bookingForm .bex-time-slot-grid [role="button"]{font-weight:850!important;color:#29251F!important;border-color:#A99470!important}
+body[data-bx-flow-stage="booking"] #bookingForm .final-step-kicker{font-weight:950!important;color:#6F5428!important}
+body[data-bx-flow-stage="booking"] #bookingForm .final-confirmation .hint{color:#51483B!important;font-weight:700!important}
+body[data-bx-flow-stage="booking"] #bookingForm .field input:focus,
+body[data-bx-flow-stage="booking"] #bookingForm .field select:focus,
+body[data-bx-flow-stage="booking"] #bookingForm .field textarea:focus{border-color:#806334!important;box-shadow:0 0 0 3px #80633422!important}
+
 </style>
 <script id="bx-step-flow-controller">
 (function(){
