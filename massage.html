@@ -2000,6 +2000,20 @@ article.service .bx-massage-photo img {
 #serviceCards .bx-swedish-product-info .bx-swedish-session-pills{order:4!important}
 #serviceCards .bx-swedish-product-info .bx-swedish-purchase-row{order:5!important}
 #serviceCards .bx-swedish-product-info .bx-swedish-full-details{order:6!important}
+
+/* Compact Swedish Massage benefits: two items per row; remove session heading. */
+#serviceCards .bx-swedish-benefits{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:6px 8px!important;margin:0 0 13px!important;
+}
+#serviceCards .bx-swedish-benefits span{
+ display:block!important;min-width:0!important;padding:5px 8px!important;
+ border:1px solid rgba(23,23,23,.55)!important;border-radius:7px!important;
+ color:#171717!important;background:rgba(255,255,255,.13)!important;
+ font-size:10px!important;line-height:1.25!important;font-weight:750!important;
+ text-align:center!important;white-space:normal!important;
+}
+#serviceCards .bx-swedish-product-info .bx-duration-heading{display:none!important}
 </style>
 
 </head>
@@ -2283,7 +2297,10 @@ function renderServices(){
           '<div class="tag">'+selectedCategory+' MASSAGE</div>'+
      '<h3>Swedish Massage</h3>'+
      '<p class="bx-massage-desc">'+swedishItem.desc+'</p>'+
-     '<div class="bx-duration-heading">◷ Choose Your Session</div>'+
+     '<div class="bx-swedish-benefits" aria-label="Swedish Massage benefits">'+
+      '<span>Stress Relief</span><span>Muscle Relaxation</span>'+
+      '<span>Improved Circulation</span><span>Better Sleep</span>'+
+     '</div>'+
      '<input type="hidden" id="bxSwedishDuration" value="60">'+
      '<div class="bx-swedish-session-pills" role="group" aria-label="Choose massage duration">'+
       '<button type="button" class="bx-session-pill is-active" aria-pressed="true" onclick="selectSwedishSession(60,'+swedish60+')">60 MIN</button>'+
