@@ -2122,6 +2122,35 @@ article.service .bx-massage-photo img {
 }
 </style>
 
+<style id="bex-payment-review-styles">
+.bex-payment-review{margin:18px 0 8px;padding:clamp(16px,4vw,24px);border:1px solid #9b8150;border-radius:20px;background:linear-gradient(145deg,#f7f1e5,#e8dcc4);color:#29251f;box-shadow:0 12px 30px #4c3a1d18}
+.bex-payment-review[hidden]{display:none!important}
+.bex-payment-kicker{font-size:12px;letter-spacing:2px;font-weight:900;color:#806334;margin-bottom:8px}
+.bex-payment-review h3{font-size:clamp(23px,5vw,30px);line-height:1.2;font-weight:950;color:#594322;margin:0 0 8px}
+.bex-payment-welcome{font-size:14px;line-height:1.55;font-weight:700;color:#594f40;margin:0 0 16px}
+.bex-payment-card,.bex-payment-methods{background:#fbf8f0;border:1px solid #cbbd9d;border-radius:15px;padding:15px;margin-top:13px}
+.bex-payment-card h4,.bex-payment-methods h4{font-size:17px;font-weight:900;color:#594322;margin:0 0 12px}
+.bex-payment-line,.bex-payment-detail{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:7px 0;font-size:14px;line-height:1.45;color:#51483b}
+.bex-payment-line strong,.bex-payment-detail strong{font-weight:850;color:#29251f;text-align:right}
+.bex-payment-divider{border-top:1px dashed #b9a982;margin:12px 0}
+.bex-payment-grand{border-top:1px solid #cbbd9d;margin-top:7px;padding-top:13px;font-size:18px;font-weight:900}
+.bex-payment-grand strong{font-size:23px;color:#70521e}
+.bex-payment-method{display:flex;align-items:center;gap:10px;padding:13px 11px;margin:9px 0;border:1px solid #cbbd9d;border-radius:12px;background:#f7f1e5;cursor:pointer}
+.bex-payment-method:has(input:checked){border:2px solid #9b7833;background:#eee1c2;box-shadow:0 0 0 2px #9b783322}
+.bex-payment-method input{width:19px;height:19px;flex:0 0 19px;accent-color:#29251f}
+.bex-payment-method-icon{font-size:22px}
+.bex-payment-method-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.bex-payment-method-copy strong{font-size:15px;font-weight:900;color:#29251f}
+.bex-payment-method-copy small{font-size:12px;line-height:1.4;color:#625846;font-weight:650}
+.bex-payment-pill{font-size:10px;font-weight:900;color:#fff;background:#29251f;border-radius:20px;padding:5px 8px}
+.bex-payment-mode-hint,.bex-payment-status,.bex-payment-footnote{font-size:12px;line-height:1.5;font-weight:700;color:#625846;margin:10px 0 0}
+.bex-payment-actions{display:grid;gap:10px;margin-top:16px}
+.bex-payment-continue,.bex-payment-edit{width:100%;min-height:52px;border-radius:30px;font-size:16px;font-weight:900}
+.bex-payment-continue{border:1px solid #806334;background:#29251f;color:#fff}
+.bex-payment-continue:disabled{opacity:.45;cursor:not-allowed}
+.bex-payment-edit{border:1px solid #9b8150;background:transparent;color:#594322}
+@media(max-width:420px){.bex-payment-card,.bex-payment-methods{padding:12px}.bex-payment-line,.bex-payment-detail{font-size:13px}.bex-payment-method-copy small{font-size:11px}}
+</style>
 </head>
 <body>
 <div class="topbar">PROFESSIONAL MASSAGE & WELLNESS · HOME SERVICE · NARNAUL + 35 KM</div>
@@ -2303,7 +2332,37 @@ article.service .bx-massage-photo img {
 <div id="finalConfirmation" class="final-confirmation"><div class="final-step-kicker">FINAL STEP</div><h3>Booking Request Confirm Karein</h3><input id="declaration" type="checkbox" checked hidden><p class="hint">Minimum booking ₹400 hai. ₹399 first-booking offer alag rule ke saath hai. Coupon minimum spend ke hisaab se apply hoga.</p>
 <div class="table-option-card" id="tableOptionWrap" hidden><div class="table-option-heading"><span class="table-option-icon" aria-hidden="true">▱</span><div><strong>LUXE · Massage Table/Bed</strong><small>Kya aapko massage table/bed chahiye?</small></div></div><label class="table-option-label" for="tableOption">Apna option chunein *</label><select id="tableOption" onchange="updateTableOption()"><option value="">Choose Yes or No</option><option value="Yes">Yes, massage table/bed chahiye</option><option value="No">No, massage table/bed nahi chahiye (₹99 discount)</option></select><p class="hint">No choose karne par bill mein ₹99 discount apply hoga.</p></div>
 <div id="assignedTherapistPreview" class="panel" hidden style="margin:14px 0;border:1px solid var(--gold);padding:16px"><h3>आपके लिए Assigned Therapist</h3><div id="assignedTherapistDetails"></div><button class="btn final-submit" type="button" id="websiteConfirmBooking" style="width:100%;margin-top:14px">Website Se Confirm Booking Karein</button><button class="btn final-submit" type="button" id="continueWhatsApp" style="width:100%;margin-top:8px">WhatsApp Booking Karein</button><p class="hint">Website se booking karne par isi page par aapka Booking Status khulega. WhatsApp option bhi available hai. Booking team ki confirmation ke baad final hogi.</p></div>
-<button class="btn final-submit" type="submit">Booking Options Dekhein</button><p class="hint">Agli screen par Website ya WhatsApp se booking complete karne ka option milega.<br>Booking Help / WhatsApp: <a href="https://wa.me/917838675115" target="_blank" rel="noopener" style="color:var(--gold);font-weight:800">7838675115</a></p><div id="formStatus" class="status" aria-live="polite"></div></div></form></div></div></section>
+<button class="btn final-submit" type="submit">Booking Options Dekhein</button><p class="hint">Agli screen par Website ya WhatsApp se booking complete karne ka option milega.<br>Booking Help / WhatsApp: <a href="https://wa.me/917838675115" target="_blank" rel="noopener" style="color:var(--gold);font-weight:800">7838675115</a></p><div id="formStatus" class="status" aria-live="polite"></div></div><section id="bexPaymentReview" class="bex-payment-review" hidden aria-labelledby="bexPaymentTitle">
+ <div class="bex-payment-kicker">BODYEXPERTX · FINAL CHECK</div>
+ <h3 id="bexPaymentTitle">Your Booking &amp; Payment Summary</h3>
+ <p class="bex-payment-welcome">✨ Aapki relaxation ka waqt aa gaya hai! Ek baar apni booking details check kar lein.</p>
+ <div class="bex-payment-card">
+  <h4>Selected Services</h4><div id="bexPaymentServices"></div>
+  <div class="bex-payment-divider"></div>
+  <h4>Appointment Details</h4>
+  <div class="bex-payment-detail"><span>📅 Booking Date</span><strong id="bexPaymentDate">—</strong></div>
+  <div class="bex-payment-detail"><span>🕒 Preferred Time</span><strong id="bexPaymentTime">—</strong></div>
+  <div class="bex-payment-detail"><span>📍 Visit Type</span><strong id="bexPaymentVisit">—</strong></div>
+  <div class="bex-payment-detail" id="bexPaymentAddressRow"><span>🏠 Service Address</span><strong id="bexPaymentAddress">—</strong></div>
+  <div class="bex-payment-divider"></div>
+  <h4>Bill Summary</h4>
+  <div class="bex-payment-detail"><span>Items Total</span><strong id="bexPaymentSubtotal">₹0</strong></div>
+  <div class="bex-payment-detail"><span>Discount</span><strong id="bexPaymentDiscount">−₹0</strong></div>
+  <div class="bex-payment-detail bex-payment-grand"><span>Total Bill</span><strong id="bexPaymentTotal">₹0</strong></div>
+ </div>
+ <div class="bex-payment-methods">
+  <h4>Choose Payment Mode</h4>
+  <label class="bex-payment-method" for="bexPayOnline"><input id="bexPayOnline" type="radio" name="bexPaymentMode" value="online"><span class="bex-payment-method-icon">📱</span><span class="bex-payment-method-copy"><strong>Online Payment</strong><small>UPI, Debit/Credit Card &amp; Net Banking</small></span><span class="bex-payment-pill">Secure</span></label>
+  <label class="bex-payment-method" for="bexPayCash"><input id="bexPayCash" type="radio" name="bexPaymentMode" value="cash"><span class="bex-payment-method-icon">💵</span><span class="bex-payment-method-copy"><strong>Cash at Visit</strong><small>Service visit ke samay cash payment karein.</small></span></label>
+  <p id="bexPaymentModeHint" class="bex-payment-mode-hint" aria-live="polite">Aage badhne ke liye apna payment mode select karein.</p>
+ </div>
+ <div class="bex-payment-actions">
+  <button type="button" id="bexPaymentContinue" class="bex-payment-continue" disabled>Confirm Booking →</button>
+  <button type="button" id="bexPaymentEdit" class="bex-payment-edit">← Edit Booking Details</button>
+ </div>
+ <p id="bexPaymentStatus" class="bex-payment-status" aria-live="polite"></p>
+ <p class="bex-payment-footnote">Online payment tabhi process hoga jab secure payment gateway connect ho. Payment success ke bina Paid status nahi dikhaya jayega.</p>
+</section></form></div></div></section>
 
 
 </main>
@@ -2698,7 +2757,7 @@ document.getElementById("bookingForm").addEventListener("submit",async function(
 "🏷️ *Coupon:* "+(appliedCoupon||"None")+"\n"+
 "🤝 *Referral:* "+(referralApplied?"₹100 discount applied; referrer mobile: "+referrerPhone:"None")+"\n"+
 "📝 *Notes:* "+((document.getElementById("notes")||{}).value.trim()||"None")+"\n\n"+
-"🙏 *Please confirm availability and booking.*\nThank you!";window.bexPendingBooking={details,therapist:null,zone:null,service_type:"Massage",tier,service_name:cart.map(x=>x.name).join(", ").slice(0,500),appointment_date:date,appointment_time:normalizeBookingTime((document.getElementById("time")||{}).value),booking_amount:total,discount_amount:discountPrice(),coupon_code:appliedCoupon||"",service_details:cart.map(x=>({name:x.name,duration:x.duration,price:Number(x.price)||0,quantity:x.quantity||1,category:x.category||selectedCategory,type:x.type||"service"})),customer_name:(document.getElementById("name")||{}).value.trim(),customer_phone:(document.getElementById("phone")||{}).value.trim(),customer_age:(document.getElementById("age")||{}).value||null,recipient_gender:(document.getElementById("recipientGender")||{}).value,visit_type:(document.getElementById("visit")||{}).value,customer_address:homeVisit?(([homeAddress,(document.getElementById("bexHouseNumber")||{}).value.trim(),(document.getElementById("bexStreetAddress")||{}).value.trim(),(document.getElementById("bexFullAddress")||{}).value.trim()].filter(Boolean).join(", ")||"GPS location provided")+((document.getElementById("landmark")||{}).value?" · Landmark: "+(document.getElementById("landmark")||{}).value:"")+(gpsLat&&gpsLon?" · GPS coordinates: "+gpsLat+","+gpsLon:"")):"Center Visit — Vasant Kunj, New Delhi (exact center address to be confirmed)",customer_latitude:homeVisit&&gpsLat?Number(gpsLat):null,customer_longitude:homeVisit&&gpsLon?Number(gpsLon):null,customer_landmark:homeVisit?(document.getElementById("landmark")||{}).value.trim():null,customer_gps_accuracy_meters:homeVisit&&(document.getElementById("bexLocationAccuracy")||{}).value?Number((document.getElementById("bexLocationAccuracy")||{}).value):null,customer_notes:((document.getElementById("notes")||{}).value.trim()+"\n"+collectIntake()).trim(),customer_type:(document.getElementById("customerType")||{}).value,preferred_pressure:document.getElementById("pressure")?.value||"",main_concern:document.getElementById("mainConcern")?.value||""};try{localStorage.setItem("bex_customer_profile",JSON.stringify({name:window.bexPendingBooking.customer_name,phone:window.bexPendingBooking.customer_phone,recipientGender:window.bexPendingBooking.recipient_gender,visit:window.bexPendingBooking.visit_type,address:window.bexPendingBooking.customer_address,landmark:window.bexPendingBooking.customer_landmark,latitude:window.bexPendingBooking.customer_latitude,longitude:window.bexPendingBooking.customer_longitude,accuracy:window.bexPendingBooking.customer_gps_accuracy_meters,updatedAt:new Date().toISOString()}))}catch(e){}document.getElementById("assignedTherapistDetails").textContent=zoneNeedsConfirmation?"आपकी जानकारी तैयार है। इस location की availability हमारी booking team WhatsApp पर confirm करेगी।":"WhatsApp पर Booking भेजने के बाद My Account / Booking Status पेज पर Therapist की जानकारी अपने-आप दिखाई देगी।";document.getElementById("assignedTherapistPreview").hidden=false;if(submitButton)submitButton.hidden=true;document.getElementById("continueWhatsApp").textContent="WhatsApp Booking Karein";status.textContent="Details check ho gayi hain. Neeche ek hi WhatsApp Booking button dabayein."}catch(err){console.error("BodyExpertX booking submit failed",err);status.textContent=(err&&err.message)?("Booking आगे नहीं बढ़ी: "+err.message):"Booking आगे नहीं बढ़ी। Internet check करके दोबारा कोशिश करें।";}finally{if(submitButton){submitButton.disabled=false;submitButton.textContent="Booking Options Dekhein";}}});
+"🙏 *Please confirm availability and booking.*\nThank you!";window.bexPendingBooking={details,therapist:null,zone:null,service_type:"Massage",tier,service_name:cart.map(x=>x.name).join(", ").slice(0,500),appointment_date:date,appointment_time:normalizeBookingTime((document.getElementById("time")||{}).value),booking_amount:total,discount_amount:discountPrice(),coupon_code:appliedCoupon||"",service_details:cart.map(x=>({name:x.name,duration:x.duration,price:Number(x.price)||0,quantity:x.quantity||1,category:x.category||selectedCategory,type:x.type||"service"})),customer_name:(document.getElementById("name")||{}).value.trim(),customer_phone:(document.getElementById("phone")||{}).value.trim(),customer_age:(document.getElementById("age")||{}).value||null,recipient_gender:(document.getElementById("recipientGender")||{}).value,visit_type:(document.getElementById("visit")||{}).value,customer_address:homeVisit?(([homeAddress,(document.getElementById("bexHouseNumber")||{}).value.trim(),(document.getElementById("bexStreetAddress")||{}).value.trim(),(document.getElementById("bexFullAddress")||{}).value.trim()].filter(Boolean).join(", ")||"GPS location provided")+((document.getElementById("landmark")||{}).value?" · Landmark: "+(document.getElementById("landmark")||{}).value:"")+(gpsLat&&gpsLon?" · GPS coordinates: "+gpsLat+","+gpsLon:"")):"Center Visit — Vasant Kunj, New Delhi (exact center address to be confirmed)",customer_latitude:homeVisit&&gpsLat?Number(gpsLat):null,customer_longitude:homeVisit&&gpsLon?Number(gpsLon):null,customer_landmark:homeVisit?(document.getElementById("landmark")||{}).value.trim():null,customer_gps_accuracy_meters:homeVisit&&(document.getElementById("bexLocationAccuracy")||{}).value?Number((document.getElementById("bexLocationAccuracy")||{}).value):null,customer_notes:((document.getElementById("notes")||{}).value.trim()+"\n"+collectIntake()).trim(),customer_type:(document.getElementById("customerType")||{}).value,preferred_pressure:document.getElementById("pressure")?.value||"",main_concern:document.getElementById("mainConcern")?.value||""};try{localStorage.setItem("bex_customer_profile",JSON.stringify({name:window.bexPendingBooking.customer_name,phone:window.bexPendingBooking.customer_phone,recipientGender:window.bexPendingBooking.recipient_gender,visit:window.bexPendingBooking.visit_type,address:window.bexPendingBooking.customer_address,landmark:window.bexPendingBooking.customer_landmark,latitude:window.bexPendingBooking.customer_latitude,longitude:window.bexPendingBooking.customer_longitude,accuracy:window.bexPendingBooking.customer_gps_accuracy_meters,updatedAt:new Date().toISOString()}))}catch(e){}window.bexShowPaymentReview(window.bexPendingBooking);document.getElementById("assignedTherapistPreview").hidden=true;document.getElementById("finalConfirmation").hidden=true;if(submitButton)submitButton.hidden=true;status.textContent="Booking summary check karein aur payment mode choose karein."}catch(err){console.error("BodyExpertX booking submit failed",err);status.textContent=(err&&err.message)?("Booking आगे नहीं बढ़ी: "+err.message):"Booking आगे नहीं बढ़ी। Internet check करके दोबारा कोशिश करें।";}finally{if(submitButton){submitButton.disabled=false;submitButton.textContent="Booking Options Dekhein";}}});
 function setMinDate(){
  const dateEl=document.getElementById("date"),timeEl=document.getElementById("time");
  if(!dateEl||!timeEl)return;
@@ -3299,5 +3358,56 @@ body[data-bx-flow-stage="booking"] #bookingForm #bexTimeSlotGrid::-webkit-scroll
 }
 </style>
 
+<script id="bex-payment-review-script">
+window.bexShowPaymentReview=function(p){
+ if(!p)return;
+ const box=document.getElementById("bexPaymentReview");
+ const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const serviceRows=(p.service_details||[]).map(item=>'<div class="bex-payment-line"><span>'+esc(item.name)+' × '+Math.max(1,Number(item.quantity)||1)+(Number(item.duration)>0?' · '+Number(item.duration)+' min':'')+'</span><strong>'+esc(money((Number(item.price)||0)*Math.max(1,Number(item.quantity)||1)))+'</strong></div>').join("");
+ document.getElementById("bexPaymentServices").innerHTML=serviceRows||'<div class="bex-payment-line"><span>'+esc(p.service_name||"Selected services")+'</span><strong>'+esc(money(p.booking_amount||0))+'</strong></div>';
+ const dateParts=String(p.appointment_date||"").split("-");
+ document.getElementById("bexPaymentDate").textContent=dateParts.length===3?dateParts[2]+"/"+dateParts[1]+"/"+dateParts[0]:(p.appointment_date||"—");
+ document.getElementById("bexPaymentTime").textContent=p.appointment_time||"—";
+ const isHome=p.visit_type==="Home service";
+ document.getElementById("bexPaymentVisit").textContent=isHome?"Home Visit":"Center Visit";
+ const addressRow=document.getElementById("bexPaymentAddressRow");
+ addressRow.hidden=!p.customer_address;
+ document.getElementById("bexPaymentAddress").textContent=p.customer_address||"";
+ document.getElementById("bexPaymentSubtotal").textContent=money(totalPrice());
+ document.getElementById("bexPaymentDiscount").textContent="−"+money(discountPrice());
+ document.getElementById("bexPaymentTotal").textContent=money(p.booking_amount||0);
+ document.querySelectorAll('input[name="bexPaymentMode"]').forEach(el=>el.checked=false);
+ document.getElementById("bexPaymentContinue").disabled=true;
+ document.getElementById("bexPaymentModeHint").textContent="Aage badhne ke liye apna payment mode select karein.";
+ document.getElementById("bexPaymentStatus").textContent="";
+ box.hidden=false;
+ box.scrollIntoView({behavior:"smooth",block:"start"});
+};
+document.querySelectorAll('input[name="bexPaymentMode"]').forEach(input=>input.addEventListener("change",()=>{
+ const button=document.getElementById("bexPaymentContinue"),hint=document.getElementById("bexPaymentModeHint");
+ button.disabled=false;
+ hint.textContent=input.value==="online"?"Online payment gateway abhi connect nahi hai. Live payment shuru karne se pehle gateway setup zaroori hai.":"Cash at Visit select hua. Booking request WhatsApp par bheji jayegi; payment service visit ke samay hoga.";
+ button.textContent=input.value==="online"?"Online Payment Setup Required":"Confirm Cash Booking →";
+}));
+document.getElementById("bexPaymentContinue").addEventListener("click",()=>{
+ const selected=document.querySelector('input[name="bexPaymentMode"]:checked'),p=window.bexPendingBooking,status=document.getElementById("bexPaymentStatus");
+ if(!selected||!p)return;
+ if(selected.value==="online"){status.textContent="Online payment abhi activate nahi hai kyunki secure payment gateway is flow se connect nahi hai. Filhaal Cash at Visit select karein; online payment enable karne ke liye gateway integration chahiye.";return}
+ p.payment_mode="Cash at Visit";
+ p.customer_notes=((p.customer_notes||"")+"\nPayment mode selected: Cash at Visit").trim();
+ p.details=(p.details||"")+"\n💳 *Payment Mode:* Cash at Visit\n💵 *Payment Status:* Pending — payable at visit";
+ status.textContent="Cash booking request WhatsApp par bheji ja rahi hai…";
+ const existing=document.getElementById("continueWhatsApp");
+ if(existing){existing.click()}else{status.textContent="Booking action available nahi hai. Please contact BodyExpertX support."}
+});
+document.getElementById("bexPaymentEdit").addEventListener("click",()=>{
+ document.getElementById("bexPaymentReview").hidden=true;
+ document.getElementById("finalConfirmation").hidden=false;
+ const submitButton=document.querySelector("#finalConfirmation button[type=\"submit\"]");
+ if(submitButton)submitButton.hidden=false;
+ document.getElementById("formStatus").textContent="Aap booking details edit kar sakte hain.";
+ document.getElementById("finalConfirmation").scrollIntoView({behavior:"smooth",block:"center"});
+});
+</script>
 </body>
 </html>
