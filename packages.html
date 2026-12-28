@@ -36,5 +36,5 @@ function renderTiers(){const root=$("tierCards");root.replaceChildren();[["Prime
 $("prev").onclick=()=>{const count=media.filter(x=>x.tier==="Both"||x.tier===tier).length;if(count){mediaIndex=(mediaIndex+count-1)%count;renderGallery()}};$("next").onclick=()=>{const count=media.filter(x=>x.tier==="Both"||x.tier===tier).length;if(count){mediaIndex=(mediaIndex+1)%count;renderGallery()}};$("closeDetail").onclick=()=>$("detail").classList.remove("open");
 document.querySelectorAll("[data-gender]").forEach(b=>b.onclick=()=>{gender=b.dataset.gender;document.querySelectorAll("[data-gender]").forEach(x=>x.classList.toggle("active",x===b));$("detail").classList.remove("open");load()});document.querySelectorAll("[data-service]").forEach(b=>b.onclick=()=>{service=b.dataset.service;document.querySelectorAll("[data-service]").forEach(x=>x.classList.toggle("active",x===b));$("detail").classList.remove("open");load()});load();
 </script>
-<link rel="stylesheet" href="./bex-cart-theme.css?v=20261229-final">
+<link rel="stylesheet" href="./bex-cart-theme.css?v=20261229-contrastfix2">
 </body></html>
