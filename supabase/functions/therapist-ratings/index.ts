@@ -185,14 +185,42 @@ Deno.serve(async (req: Request) => {
       const guestSessionToken = String(body.guest_session_token ?? "").trim();
       if (guestSessionToken && !/^[a-f0-9]{64}$/i.test(guestSessionToken)) return json({ error: "Guest session invalid hai." }, 400);
       const customer_guest_session_hash = guestSessionToken ? await hashToken(guestSessionToken) : null;
+      const idempotencyKey = String(body.idempotency_key ?? "").trim();
+      if (!/^[a-f0-9]{64}$/i.test(idempotencyKey)) return json({ error: "Booking request key missing or invalid. Please reopen the payment summary and try again." }, 400);
+
+      // Reuse the existing booking for repeated taps/retries using the same checkout key.
+      const existingLookup = await admin.from("booking_assignments")
+        .select("id,reference_code").eq("idempotency_key", idempotencyKey).maybeSingle();
+      if (existingLookup.error) throw existingLookup.error;
+      if (existingLookup.data) {
+        const existingTrackingToken = randomToken();
+        const { error: existingAccessError } = await admin.from("customer_booking_tracking_access").insert({
+          booking_id: existingLookup.data.id, token_hash: await hashToken(existingTrackingToken)
+        });
+        if (existingAccessError) throw existingAccessError;
+        return json({ booking_id: existingLookup.data.id, reference_code: existingLookup.data.reference_code, tracking_token: existingTrackingToken, duplicate_prevented: true, partner_referral_attached: false, message: "Existing booking reused; duplicate booking was prevented." });
+      }
+
       const reference_code = "BEX-BOOK-" + Date.now().toString(36).toUpperCase() + "-" + randomToken().slice(0, 4).toUpperCase();
       const { data, error } = await admin.from("booking_assignments").insert({
-        reference_code, zone_id: null, therapist_id: null, service_type, tier, service_name, customer_guest_session_hash,
+        reference_code, idempotency_key: idempotencyKey, zone_id: null, therapist_id: null, service_type, tier, service_name, customer_guest_session_hash,
         appointment_date, appointment_time, status: "awaiting_whatsapp", booking_amount,
         customer_name, customer_phone, customer_age, recipient_gender, visit_type, customer_address,
         customer_latitude, customer_longitude, customer_landmark, customer_gps_accuracy_meters,
         service_details, discount_amount, coupon_code, customer_notes, customer_type, preferred_pressure, main_concern, preferred_therapist_id, partner_id: referralPartnerId, source: "website_whatsapp_form"
       }).select("id,reference_code").single();
+      if (error?.code === "23505") {
+        const raced = await admin.from("booking_assignments").select("id,reference_code").eq("idempotency_key", idempotencyKey).maybeSingle();
+        if (raced.error) throw raced.error;
+        if (raced.data) {
+          const racedTrackingToken = randomToken();
+          const { error: racedAccessError } = await admin.from("customer_booking_tracking_access").insert({
+            booking_id: raced.data.id, token_hash: await hashToken(racedTrackingToken)
+          });
+          if (racedAccessError) throw racedAccessError;
+          return json({ booking_id: raced.data.id, reference_code: raced.data.reference_code, tracking_token: racedTrackingToken, duplicate_prevented: true, partner_referral_attached: false, message: "Existing booking reused; duplicate booking was prevented." });
+        }
+      }
       if (error) throw error;
       const trackingToken = randomToken();
       const { error: accessError } = await admin.from("customer_booking_tracking_access").insert({
