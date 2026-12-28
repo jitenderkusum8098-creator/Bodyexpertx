@@ -1,0 +1,97 @@
+/* BodyExpertX shared Cart / Thank You visual theme — presentation only */
+:root{
+  color-scheme:light;
+  --bex-bg:#E8DCC4;
+  --bex-panel:#FBF8F1;
+  --bex-panel-soft:#F8F4EC;
+  --bex-sand:#F1E8D8;
+  --bex-ink:#24211C;
+  --bex-text:#29251F;
+  --bex-muted:#51483B;
+  --bex-gold:#A9823D;
+  --bex-gold-dark:#6F5428;
+  --bex-line:#D2C3A8;
+  --bex-border:#C7B48F;
+}
+html{color-scheme:light;background:var(--bex-bg)!important}
+body{
+  background:linear-gradient(145deg,#E8DCC4 0%,#F1E8D8 55%,#E4D5BA 100%)!important;
+  color:var(--bex-ink)!important;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+}
+body,button,input,select,textarea{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,.title,.heading,.section-title,.card-title,.service-title{
+  color:var(--bex-text)!important;font-weight:900!important;
+}
+p,li,label,small,.description,.subtitle,.muted,.text-muted,.helper-text,.hint,.sub,.copy{
+  color:var(--bex-muted)!important;
+}
+strong,b,th,.eyebrow,.kicker,.section-kicker,.badge,.pill,.chip,.tag,.price,.total{
+  font-weight:850!important;
+}
+a{color:var(--bex-gold-dark)}
+header,.header,.top,.topbar,.top-bar,.navbar,.nav-bar,.site-header,.main-header,.navigation{
+  background:var(--bex-panel-soft)!important;
+  color:var(--bex-ink)!important;
+  border-color:var(--bex-line)!important;
+}
+header a,.header a,.top a,.topbar a,.navbar a,.nav-bar a,.site-header a,.main-header a{
+  color:var(--bex-text)!important;
+}
+section,.section,.hero,.hero-section,.content-section,.page-section,.main-section{
+  color:var(--bex-text)!important;
+  border-color:var(--bex-line);
+}
+.card,.panel,.service-card,.service-box,.service-tile,.product-card,.category-card,
+.choice-card,.option-card,.tier-card,.tier-option,.package-card,.course-card,
+.booking-card,.summary-card,.content-card,.info-card,.form-card,.form-panel,
+.modal-content,.drawer-content,.faq-item,.faq-card,.review-card,.testimonial-card,
+.feature-card,.stat-card,.price-card,.offer-card,.addon-card,.location-card,
+.address-card,.contact-card,.policy-card,.recommend-card,.recommendation-card,
+.quick-card,.step-card,.result-card,.profile-card,.history-card,.tracking-card,
+.payment-card,.booking-panel,.details-card,.cart-card,.assures,.offers,.welcome,
+[class*="card"],[class*="-panel"],[class*="Panel"],[class*="tile"],[class*="Tile"],
+[class*="option"],[class*="Option"],[class*="tier"],[class*="Tier"],
+[class*="package"],[class*="Package"],[class*="quick-"],[class*="Quick"]{
+  background-color:var(--bex-panel)!important;
+  color:var(--bex-text)!important;
+  border-color:var(--bex-line)!important;
+  box-shadow:0 8px 24px #6F54281A!important;
+}
+h1,h2,h3,h4,h5,h6,.card-title,.service-title,.item-name,.brand,.logo,
+.price,.total,.item-price,.bill-total,.addon-price,.tier-price{
+  color:var(--bex-text)!important;font-weight:900!important;
+}
+.price,.total,.item-price,.bill-total strong,.addon-price,.price-highlight,
+.gold-text,.text-gold,.highlight-price,.amount{
+  color:var(--bex-gold-dark)!important;font-weight:900!important;
+}
+button,.btn,.button,.primary,.primary-btn,.submit-btn,.action-btn,
+[type="submit"],.book-now,.continue-btn,.add-btn,.cta,.btn-primary,
+button:not(.danger):not(.delete):not(.remove):not(.btn-danger):not(.logout){
+  background:linear-gradient(135deg,#34302A,#171512)!important;
+  color:#F8F4EC!important;
+  border-color:#806334!important;
+  font-weight:850!important;
+}
+button.secondary,.btn.secondary,.secondary-btn,.ghost,.outline-btn,
+.back-btn,.btn-outline,.btn-ghost,.btn-secondary{
+  background:var(--bex-panel)!important;
+  color:#5E4728!important;
+  border-color:#9D8358!important;
+}
+button.danger,.delete,.remove,.btn-danger,.danger,[class*="delete"],[class*="Delete"]{
+  color:#8A493D!important;
+}
+input,select,textarea{
+  background:var(--bex-panel-soft)!important;
+  color:var(--bex-text)!important;
+  border-color:var(--bex-border)!important;
+}
+input::placeholder,textarea::placeholder{color:#71695D!important;opacity:1}
+hr,.divider,.separator,.item,.offer-row{border-color:var(--bex-line)!important}
+.badge,.tag,.pill,.chip,.count{border-color:var(--bex-border)!important}
+footer{background:var(--bex-panel-soft)!important;color:var(--bex-muted)!important;border-color:var(--bex-line)!important}
+@media(prefers-reduced-motion:no-preference){
+  .card,.service-card,.product-card,.category-card,.choice-card,.option-card,.tier-card{transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+}
