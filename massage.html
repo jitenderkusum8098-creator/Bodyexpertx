@@ -313,6 +313,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{max-width:100%;height:auto}
 button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e5bd52;outline-offset:3px}
+/* Billing and coupon are completed on cart.html; keep booking-page logic fields hidden but available for existing calculations */
+body[data-bx-flow-stage="booking"] #bookingForm > .billing-summary-panel{display:none!important}
+body[data-bx-flow-stage="booking"] #selectedServicesReview{display:none!important}
 /* Sand Beige theme for the booking-details stage only */
 body[data-bx-flow-stage="booking"]{background:#E8DCC4!important;color:#24211C!important}
 body[data-bx-flow-stage="booking"] .header{background:#F8F4EC!important;border-bottom:1px solid #D2C3A8!important}
