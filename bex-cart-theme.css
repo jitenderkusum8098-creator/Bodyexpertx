@@ -95,3 +95,101 @@ footer{background:var(--bex-panel-soft)!important;color:var(--bex-muted)!importa
 @media(prefers-reduced-motion:no-preference){
   .card,.service-card,.product-card,.category-card,.choice-card,.option-card,.tier-card{transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
 }
+
+
+/* ===== BEX CART THEME — SITE-WIDE LEGIBILITY PASS 2026-12-29 ===== */
+:root{
+  color-scheme:light!important;
+  --bex-bg:#E8DCC4;--bex-panel:#FBF8F1;--bex-panel-soft:#F8F4EC;
+  --bex-ink:#24211C;--bex-text:#29251F;--bex-muted:#51483B;
+  --bex-gold:#A9823D;--bex-gold-dark:#6F5428;--bex-line:#D2C3A8;
+}
+html,body{background:#E8DCC4!important;color:#24211C!important}
+body{background:linear-gradient(145deg,#E8DCC4 0%,#F1E8D8 55%,#E4D5BA 100%)!important;color:#24211C!important}
+main,section,.section,.hero,.hero-section,.content-section,.page-section,.main-section,
+.category-section,.bx-trending-section,.bx-trending-group,.content,.page,.wrap,.container{
+  color:#24211C!important;
+}
+section,.section,.hero,.hero-section,.content-section,.page-section,.main-section,
+.category-section,.bx-trending-section,.bx-trending-group{
+  background-color:transparent!important;
+}
+/* Cards, tiles, panels and every custom card variant */
+.card,.panel,.service,.service-card,.service-box,.service-tile,.product-card,.category-card,
+.choice-card,.option-card,.tier-card,.tier-option,.package-card,.course-card,.course-option,
+.booking-card,.summary-card,.content-card,.info-card,.form-card,.form-panel,.modal-content,
+.drawer-content,.faq-item,.faq-card,.review-card,.testimonial-card,.feature-card,.stat-card,
+.price-card,.offer-card,.addon-card,.location-card,.address-card,.contact-card,.policy-card,
+.recommend-card,.recommendation-card,.quick-card,.step-card,.result-card,.profile-card,
+.history-card,.tracking-card,.payment-card,.booking-panel,.details-card,.cart-card,
+.gender-card,.gender-option,.carousel-card,.slide-card,.bx3d-selector,.bx3d-services,
+.bx3d-service-card,.bx-trending-card,.testimonial-panel,.audience-match,.audience-match-option,
+.skill-course-choice>div,.course-teaser,.course,.feature,.addon,.service,
+[class*="card"],[class*="-card"],[class*="Card"],[class*="-panel"],[class*="Panel"],
+[class*="tile"],[class*="Tile"],[class*="option"],[class*="Option"],[class*="tier"],
+[class*="Tier"],[class*="choice"],[class*="Choice"],[class*="package"],[class*="Package"]{
+  background-color:#FBF8F1!important;color:#29251F!important;border-color:#D2C3A8!important;
+  box-shadow:0 6px 20px #6F54281A!important;
+}
+/* Keep image/photo areas intact; only their surrounding card surfaces are themed. */
+img,video,iframe{color:inherit}
+h1,h2,h3,h4,h5,h6,.title,.heading,.section-title,.card-title,.service-title,
+.item-name,.brand,.logo,.course-price,.price,.total,.amount,.bx-trending-heading h2,
+.bx3d-heading h2,.bx3d-services-heading h3,.team-title,.profile-name{
+  color:#29251F!important;-webkit-text-fill-color:#29251F!important;font-weight:900!important;
+}
+p,li,label,small,.description,.subtitle,.muted,.text-muted,.helper-text,.hint,.sub,.copy,
+.card p,.card small,.panel p,.panel small,.service p,.service small,.course p,
+.course-option p,.course-teaser p,.feature p,.addon p,.testimonial-panel p,
+.bx-trending-heading p,.bx-trending-card small,.bx3d-status,.bx3d-service-card small{
+  color:#51483B!important;-webkit-text-fill-color:#51483B!important;font-weight:600!important;
+}
+strong,b,th,.eyebrow,.kicker,.section-kicker,.badge,.pill,.chip,.tag,.count,
+.offer-kicker,.bx-trending-heading>span,.bx3d-character-label b{
+  color:#6F5428!important;-webkit-text-fill-color:#6F5428!important;font-weight:900!important;
+}
+a{color:#6F5428!important}
+button,.btn,.button,.primary,.primary-btn,.submit-btn,.action-btn,[type=submit],
+.book-now,.continue-btn,.add-btn,.cta,.btn-primary,.bx-trending-book,.bx3d-service-card{
+  background:linear-gradient(135deg,#34302A,#171512)!important;color:#F8F4EC!important;
+  -webkit-text-fill-color:#F8F4EC!important;border:1px solid #806334!important;font-weight:900!important;
+}
+button.secondary,.btn.secondary,.secondary-btn,.ghost,.outline-btn,.back-btn,.btn-outline,
+.btn-ghost,.btn-secondary{
+  background:#FBF8F1!important;color:#5E4728!important;-webkit-text-fill-color:#5E4728!important;
+  border-color:#9D8358!important;
+}
+input,select,textarea{background:#F8F4EC!important;color:#29251F!important;border-color:#C7B48F!important}
+input::placeholder,textarea::placeholder{color:#71695D!important;-webkit-text-fill-color:#71695D!important}
+hr,.divider,.separator,.item,.offer-row{border-color:#D2C3A8!important}
+header,.header,.top,.topbar,.top-bar,.navbar,.nav-bar,.site-header,.main-header{
+  background:#171512!important;color:#F8F4EC!important;border-color:#806334!important;
+}
+header a,.header a,.top a,.topbar a,.navbar a,.nav-bar a,.site-header a,.main-header a{
+  color:#F8F4EC!important;-webkit-text-fill-color:#F8F4EC!important;
+}
+footer,.footer{background:#F8F4EC!important;color:#51483B!important;border-color:#D2C3A8!important}
+footer p,footer small,.footer p,.footer small{color:#51483B!important;-webkit-text-fill-color:#51483B!important}
+/* Homepage gender selector: preserve character/photo, unify its surfaces and readable labels. */
+#bx3dSelector,#bx3dSelector .bx3d-stage,#bx3dSelector .bx3d-character,
+#bx3dSelector .bx3d-services,#bx3dSelector .bx3d-service-card{
+  background:#FBF8F1!important;color:#29251F!important;border-color:#C7B48F!important;
+}
+#bx3dSelector .bx3d-heading h2,#bx3dSelector .bx3d-services-heading h3{
+  color:#29251F!important;-webkit-text-fill-color:#29251F!important;
+}
+#bx3dSelector .bx3d-character-label,#bx3dSelector .bx3d-character-label b,
+#bx3dSelector .bx3d-character-label small,#bx3dSelector .bx3d-status{
+  color:#29251F!important;-webkit-text-fill-color:#29251F!important;
+}
+#bx3dSelector .bx3d-dot{background:#D2C3A8!important;border-color:#A9823D!important}
+#bx3dSelector .bx3d-dot.is-active{background:#A9823D!important}
+.bx-trending-heading h2,.bx-trending-heading p,.bx-trending-heading>span{color:#29251F!important;-webkit-text-fill-color:initial!important}
+.bx-trending-card{background:#FBF8F1!important;color:#29251F!important;border:1px solid #D2C3A8!important}
+.bx-trending-card strong{color:#29251F!important}
+.bx-trending-card .bx-trending-price{color:#6F5428!important}
+@media(max-width:600px){
+  body{font-size:16px!important}
+  p,li,.description,.subtitle,.hint,.helper-text{line-height:1.65!important}
+  .card,.panel,.service,.service-card,.course-option,.profile-card{border-radius:18px!important}
+}
