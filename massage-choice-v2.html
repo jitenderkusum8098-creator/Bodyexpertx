@@ -283,11 +283,19 @@ hr{border-color:#39342A!important}
     <p class="sub">Choose the booking option that works best for you. Book a massage directly or get guidance based on your activity and needs.</p>
     <div class="cards">
       <button class="choice" id="direct">
-        <div class="art" aria-hidden="true">🛏️</div><div><h2>Book a Massage Directly</h2><p>If you already know which massage you want, go straight to our services and booking.</p></div>
+        <div class="art"><img src="./1000347420.png" alt="3D cartoon girl in a light blue sweater"></div><div><h2>Book a Massage Directly</h2><p>If you already know which massage you want, go straight to our services and booking.</p></div>
       </button>
       <button class="choice" id="guided">
-        <div class="art" aria-hidden="true">🏃</div><div><h2>Choose a Massage Based on Your Activity</h2><p>Select your activity or need to learn which muscle groups may be focused on during your session.</p></div>
+        <div class="art"><img src="./1000347421.png" alt="3D cartoon girl wearing a black tracksuit and cap"></div><div><h2>Choose a Massage Based on Your Activity</h2><p>Select your activity or need to learn which muscle groups may be focused on during your session.</p></div>
       </button>
+    </div>
+    <div class="choice-carousel-controls" aria-label="Massage booking options carousel">
+      <button type="button" class="choice-carousel-arrow" id="choiceCarouselPrev" aria-label="Previous card">‹</button>
+      <div class="choice-carousel-dots">
+        <button type="button" class="choice-carousel-dot is-active" data-choice-slide="0" aria-label="Show Book a Massage Directly"></button>
+        <button type="button" class="choice-carousel-dot" data-choice-slide="1" aria-label="Show Choose a Massage Based on Your Activity"></button>
+      </div>
+      <button type="button" class="choice-carousel-arrow" id="choiceCarouselNext" aria-label="Next card">›</button>
     </div>
   </section>
 
@@ -629,5 +637,38 @@ document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",(
 </script>
 
 <script src="/Bodyexpertx/hindi-ui.js?v=english-full-20261222" defer></script>
+<style id="bex-choice-card-carousel">
+#screen-start .cards{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 1px 8px}
+#screen-start .cards::-webkit-scrollbar{display:none}
+#screen-start .choice{flex:0 0 100%;min-width:0;min-height:190px;scroll-snap-align:center;scroll-snap-stop:always;gap:18px;padding:16px;border:1px solid #514326;background:linear-gradient(145deg,#202020,#111);color:#f7f3e8;box-shadow:0 8px 22px #0002}
+#screen-start .choice:hover,#screen-start .choice:focus-visible{border-color:#d8b568;background:linear-gradient(145deg,#282319,#141414)}
+#screen-start .art{width:142px;height:158px;flex:0 0 142px;border:1px solid #6c5729;border-radius:15px;background:radial-gradient(circle at 50% 40%,#3a3020,#1b1915 75%);overflow:hidden;display:grid;place-items:center}
+#screen-start .art img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+#screen-start .choice h2{color:#e8c982;font-size:clamp(18px,4.4vw,22px);line-height:1.22}
+#screen-start .choice p{color:#c9c4b9;font-size:14px;line-height:1.55}
+.choice-carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px auto 0}
+.choice-carousel-arrow{width:34px;height:34px;border:1px solid #8c7138;border-radius:50%;background:#191713;color:#e8c982;font-size:24px;line-height:1;display:grid;place-items:center}
+.choice-carousel-dots{display:flex;align-items:center;gap:9px}
+.choice-carousel-dot{width:8px;height:8px;padding:0;border:1px solid #c49a22;border-radius:50%;background:#514326}
+.choice-carousel-dot.is-active{width:22px;border-radius:99px;background:#e8c982}
+@media(max-width:430px){#screen-start .choice{min-height:176px;padding:12px;gap:12px}#screen-start .art{width:112px;height:132px;flex-basis:112px}#screen-start .choice h2{font-size:17px}#screen-start .choice p{font-size:12px}}
+</style>
+<script id="bex-choice-carousel-script">
+(function(){
+ const track=document.querySelector("#screen-start .cards");
+ if(!track)return;
+ const slides=Array.from(track.querySelectorAll(".choice"));
+ const dots=Array.from(document.querySelectorAll("[data-choice-slide]"));
+ const prev=document.getElementById("choiceCarouselPrev");
+ const next=document.getElementById("choiceCarouselNext");
+ let active=0;
+ function goTo(index){active=(index+slides.length)%slides.length;slides[active].scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});dots.forEach((dot,i)=>dot.classList.toggle("is-active",i===active));}
+ prev&&prev.addEventListener("click",()=>goTo(active-1));
+ next&&next.addEventListener("click",()=>goTo(active+1));
+ dots.forEach((dot,i)=>dot.addEventListener("click",()=>goTo(i)));
+ let scrollTimer;
+ track.addEventListener("scroll",()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{const center=track.scrollLeft+track.clientWidth/2;let closest=0,dist=Infinity;slides.forEach((slide,i)=>{const d=Math.abs(slide.offsetLeft+slide.offsetWidth/2-center);if(d<dist){dist=d;closest=i;}});active=closest;dots.forEach((dot,i)=>dot.classList.toggle("is-active",i===active));},70);},{passive:true});
+})();
+</script>
 </body>
 </html>
