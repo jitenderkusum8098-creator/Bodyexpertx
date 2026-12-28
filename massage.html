@@ -2188,7 +2188,16 @@ article.service .bx-massage-photo img {
 <article class="service"><img loading="lazy" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=720&q=80" alt="Lymphatic drainage massage"><div class="service-body"><h3>Lymphatic Drainage Massage</h3><p>Gentle specialised techniques; suitability should be discussed first.</p><div class="prices"><div class="price-choice"><span>60 minutes</span><b>₹1,199</b><button class="btn small" type="button" onclick="addService(5,60)">Add 60 min</button></div><div class="price-choice"><span>90 minutes</span><b>₹1,699</b><button class="btn small" type="button" onclick="addService(5,90)">Add 90 min</button></div></div></div></article>
 <article class="service"><img loading="lazy" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=720&q=80" alt="Gym recovery massage"><div class="service-body"><h3>BodyExpertX Signature Gym Recovery</h3><p>A recovery-focused massage for active people and gym-goers.</p><div class="prices"><div class="price-choice"><span>60 minutes</span><b>₹899</b><button class="btn small" type="button" onclick="addService(6,60)">Add 60 min</button></div><div class="price-choice"><span>90 minutes</span><b>₹1,299</b><button class="btn small" type="button" onclick="addService(6,90)">Add 90 min</button></div></div></div></article>
 </div></div></div></section>
-<section class="section" id="flowServicesCartSection" hidden><div class="wrap"><div class="flow-cart-panel" id="flowServicesCart" hidden><div class="flow-cart-heading"><div><span class="eyebrow">आपकी पसंद</span><h2>आपका मसाज कार्ट</h2><p>एक से ज़्यादा मसाज जोड़ सकते हैं।</p></div><div class="flow-cart-count" id="flowServicesCartCount">0 सर्विस</div></div><div id="flowServicesCartItems"></div><div class="flow-cart-footer"><div><span>कुल राशि</span><strong id="flowServicesCartTotal">₹0</strong></div><button type="button" class="btn flow-next-button" id="flowServicesContinue">आगे बढ़ें और बुकिंग पूरी करें →</button></div></div></div></section> <section class="section alt" id="narnaul-pain-section"><div class="wrap"><div class="section-head"><div class="eyebrow">NARNAUL LOCAL MENU</div><h2>Targeted Comfort Sessions</h2><p>These additional services and prices are available only when your current location is detected within 35 km of Narnaul.</p></div><div class="addon-grid" id="narnaulPainServices"></div></div></section>
+<section class="section" id="flowServicesCartSection" hidden><div class="wrap"><div class="flow-cart-panel" id="flowServicesCart" hidden><div class="flow-cart-heading"><div><span class="eyebrow">आपकी पसंद</span><h2>आपका मसाज कार्ट</h2><p>एक से ज़्यादा मसाज जोड़ सकते हैं।</p></div><div class="flow-cart-count" id="flowServicesCartCount">0 सर्विस</div></div><div id="flowServicesCartItems"></div><div class="flow-cart-footer"><div><span>कुल राशि</span><strong id="flowServicesCartTotal">₹0</strong></div><button type="button" class="btn flow-next-button" id="flowServicesContinue">आगे बढ़ें और बुकिंग पूरी करें →</button></div></div></div></section>
+<div class="bex-bottom-cart" id="bexBottomCart" hidden aria-live="polite">
+ <div class="bex-bottom-cart-inner">
+  <div class="bex-bottom-cart-summary">
+   <span class="bex-bottom-cart-icon" aria-hidden="true">🛒</span>
+   <span class="bex-bottom-cart-meta"><span class="bex-bottom-cart-count" id="bexBottomCartCount">0 items in cart</span><strong class="bex-bottom-cart-total" id="bexBottomCartTotal">₹0</strong></span>
+  </div>
+  <button type="button" class="bex-bottom-cart-button" id="bexBottomCartContinue">View Cart →</button>
+ </div>
+</div> <section class="section alt" id="narnaul-pain-section"><div class="wrap"><div class="section-head"><div class="eyebrow">NARNAUL LOCAL MENU</div><h2>Targeted Comfort Sessions</h2><p>These additional services and prices are available only when your current location is detected within 35 km of Narnaul.</p></div><div class="addon-grid" id="narnaulPainServices"></div></div></section>
 <section class="section alt" id="add-ons"><div class="wrap"><div class="section-head"><div class="eyebrow">A little extra care</div><h2>Quick Add-on Sessions</h2><p>Book these on their own (₹400 minimum applies) or add them to a massage.</p></div><div class="addon-grid" id="addonCards">
 <article class="addon addon-visual"><img loading="lazy" src="https://images.pexels.com/photos/5793708/pexels-photo-5793708.jpeg?auto=compress&cs=tinysrgb&w=800&v=head-20261010" alt="Therapist giving a head and scalp massage"><div class="addon-content"><h3>Head Massage</h3><p>Scalp-focused relaxation · 20 min</p><strong>₹199</strong><button class="btn small" type="button" onclick="addAddon(0)">Add to Cart</button></div></article>
 <article class="addon addon-visual"><img loading="lazy" src="https://images.pexels.com/photos/5793888/pexels-photo-5793888.jpeg?auto=compress&cs=tinysrgb&w=800&v=foot-reflexology-20261010" alt="Therapist performing foot massage and reflexology"><div class="addon-content"><h3>Foot Reflexology</h3><p>Focused pressure for tired feet · 20 min</p><strong>₹199</strong><button class="btn small" type="button" onclick="addAddon(1)">Add to Cart</button></div></article>
@@ -2784,6 +2793,19 @@ body[data-bx-flow-stage="selected"] #flowServicesCartSection,
 body[data-bx-flow-stage="booking"] #flowServicesCartSection{display:none!important}
 body[data-bx-flow-stage="services"] #flowServicesCartSection{display:block!important}
 .flow-cart-panel{max-width:1040px;margin:0 auto;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#151a32,#202b4c);box-shadow:0 18px 40px #0002}
+/* Shopping-app style sticky cart bar on the massage selection page */
+.bex-bottom-cart{position:fixed;left:0;right:0;bottom:0;z-index:99990;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(14,14,16,.97);border-top:1px solid #8a6922;box-shadow:0 -8px 28px #0008;backdrop-filter:blur(14px)}
+.bex-bottom-cart[hidden]{display:none!important}
+.bex-bottom-cart-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bex-bottom-cart-summary{min-width:0;display:flex;align-items:center;gap:10px;color:#f7f3e8}
+.bex-bottom-cart-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #d9aa35;border-radius:12px;color:#f2c75b;font-size:21px}
+.bex-bottom-cart-meta{min-width:0;line-height:1.25}
+.bex-bottom-cart-count{display:block;font-size:12px;color:#c2bdb0}
+.bex-bottom-cart-total{display:block;font-size:18px;font-weight:900;color:#f2c75b;white-space:nowrap}
+.bex-bottom-cart-button{flex:0 0 auto;min-width:132px;min-height:46px;padding:10px 17px;border:0;border-radius:12px;background:linear-gradient(135deg,#f5d16e,#c18a1d);color:#17120a;font-size:14px;font-weight:900;cursor:pointer}
+body.bex-has-bottom-cart{padding-bottom:84px}
+@media(max-width:420px){.bex-bottom-cart{padding-left:10px;padding-right:10px}.bex-bottom-cart-icon{width:38px;height:38px;flex-basis:38px}.bex-bottom-cart-total{font-size:16px}.bex-bottom-cart-button{min-width:116px;padding:10px 12px;font-size:13px}}
+
 .flow-cart-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
 .flow-cart-heading h2{margin:5px 0;font-size:clamp(22px,3vw,30px);color:var(--gold2)}
 .flow-cart-heading p{margin:0;color:var(--muted)}
@@ -2904,12 +2926,22 @@ body[data-bx-flow-stage="booking"] #booking{display:block!important}
     const panel = document.getElementById("flowServicesCart");
     const target = document.getElementById("flowServicesCartItems");
     if (!panel || !target || !section) return;
-    section.hidden = stage !== "services";
+    // The full-page cart stays out of the way; customers use the sticky bottom bar.
+    section.hidden = true;
     panel.hidden = !cart.length;
+    const cartTotal = cart.reduce((sum,item)=>sum+(Number(item.price)||0),0);
+    const totalText = typeof money === "function" ? money(cartTotal) : "₹"+cartTotal;
     const count = document.getElementById("flowServicesCartCount");
     const total = document.getElementById("flowServicesCartTotal");
     if (count) count.textContent = cart.length + " सर्विस";
-    if (total) total.textContent = typeof money === "function" ? money(cart.reduce((sum,item)=>sum+(Number(item.price)||0),0)) : "₹"+cart.reduce((sum,item)=>sum+(Number(item.price)||0),0);
+    if (total) total.textContent = totalText;
+    const bottomCart = document.getElementById("bexBottomCart");
+    const bottomCount = document.getElementById("bexBottomCartCount");
+    const bottomTotal = document.getElementById("bexBottomCartTotal");
+    if (bottomCount) bottomCount.textContent = cart.length + (cart.length === 1 ? " item in cart" : " items in cart");
+    if (bottomTotal) bottomTotal.textContent = totalText;
+    if (bottomCart) bottomCart.hidden = stage !== "services" || cart.length === 0;
+    document.body.classList.toggle("bex-has-bottom-cart", stage === "services" && cart.length > 0);
     target.innerHTML = cart.map((item,index) => `
       <div class="flow-cart-row">
         <div class="flow-cart-row-info"><h3>${esc(item.name)}</h3><p>${item.duration ? esc(item.duration)+" मिनट का सत्र" : "चुनी हुई सर्विस"}</p></div>
@@ -2936,8 +2968,6 @@ body[data-bx-flow-stage="booking"] #booking{display:block!important}
     if (stage !== "services") return;
     sessionStorage.setItem(storageKey,JSON.stringify(cart));
     drawServicesCart();
-    const panel = document.getElementById("flowServicesCart");
-    if (panel && cart.length) panel.scrollIntoView({behavior:"smooth",block:"nearest"});
   };
   function drawSelectedItems(){
     const target = document.getElementById("flowSelectedItems");
@@ -2968,19 +2998,13 @@ body[data-bx-flow-stage="booking"] #booking{display:block!important}
         window.showCartFeedback && window.showCartFeedback("मसाज कार्ट में जोड़ दी गई है।");
       }
     }
-    document.getElementById("flowServicesContinue")?.addEventListener("click",() => {
-      if (!cart.length) {
-        const section = document.getElementById("flowServicesCartSection");
-        if (section) section.hidden = false;
-        const panel = document.getElementById("flowServicesCart");
-        if (panel) panel.hidden = false;
-        const target = document.getElementById("flowServicesCartItems");
-        if (target) target.innerHTML = '<p class="status">आगे बढ़ने से पहले कम से कम एक मसाज कार्ट में जोड़ें।</p>';
-        return;
-      }
+    const continueToCart = () => {
+      if (!cart.length) return;
       sessionStorage.setItem(storageKey,JSON.stringify(cart));
       go("booking");
-    });
+    };
+    document.getElementById("flowServicesContinue")?.addEventListener("click",continueToCart);
+    document.getElementById("bexBottomCartContinue")?.addEventListener("click",continueToCart);
   }
   if (stage === "selected") {
     sessionStorage.setItem(storageKey,JSON.stringify(cart));
