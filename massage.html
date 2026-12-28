@@ -1960,6 +1960,37 @@ article.service .bx-massage-photo img {
  #serviceCards .bx-swedish-purchase-row strong{min-height:40px!important;padding:4px 11px!important;font-size:22px!important}
  #serviceCards .bx-swedish-add-cart{min-height:40px!important;padding:8px 11px!important;font-size:11px!important}
 }
+
+/* Final compact sizing: shrink every Swedish card action and remove price tile. */
+#serviceCards .bx-swedish-session-pills{gap:7px!important;margin:0 0 11px!important}
+#serviceCards .bx-swedish-session-pills .bx-session-pill{
+ padding:5px 13px!important;min-height:30px!important;font-size:10px!important;
+ border-width:1px!important;box-shadow:none!important;
+}
+#serviceCards .bx-swedish-session-pills .bx-session-pill.is-active{
+ box-shadow:0 0 0 1px #171717,0 0 0 2px #fff!important;
+}
+#serviceCards .bx-swedish-purchase-row{gap:9px!important;padding-top:10px!important}
+#serviceCards .bx-swedish-purchase-row strong{
+ min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ color:#171717!important;font-size:25px!important;letter-spacing:-.03em!important;
+}
+#serviceCards .bx-swedish-add-cart{
+ min-height:36px!important;padding:7px 11px!important;border-radius:9px!important;
+ font-size:10px!important;box-shadow:none!important;
+}
+#serviceCards .bx-swedish-full-details{
+ margin-top:9px!important;padding:6px 10px!important;font-size:10px!important;
+ border-width:1px!important;
+}
+@media(max-width:700px){
+ #serviceCards .bx-swedish-session-pills{gap:7px!important}
+ #serviceCards .bx-swedish-session-pills .bx-session-pill{padding:5px 13px!important;font-size:10px!important}
+ #serviceCards .bx-swedish-purchase-row strong{font-size:24px!important}
+ #serviceCards .bx-swedish-add-cart{min-height:34px!important;padding:6px 10px!important;font-size:10px!important}
+ #serviceCards .bx-swedish-full-details{padding:5px 9px!important;font-size:10px!important}
+}
 </style>
 
 </head>
