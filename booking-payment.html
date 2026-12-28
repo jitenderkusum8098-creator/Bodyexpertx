@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e8dcc4">
+<title>Booking Summary & Payment | BodyExpertX</title>
+<style>
+:root{--sand:#e8dcc4;--paper:#fbf7ed;--ink:#211f1a;--brown:#6f5830;--gold:#d9b85e;--line:#c8b995;--muted:#706b60}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:600}
+header{background:#11110f;color:#f4d477;padding:22px 20px;border-bottom:1px solid #655331}
+.brand{font-size:22px;font-weight:950;letter-spacing:.5px}.brand em{color:#e5bd55;font-style:normal}
+main{width:min(100% - 28px,680px);margin:24px auto 48px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 8px 24px #4c3b1b12;margin-bottom:16px}
+.kicker{font-size:12px;letter-spacing:2px;color:var(--brown);font-weight:900}
+h1{font-size:27px;line-height:1.2;margin:9px 0;color:var(--brown)}h2{font-size:19px;margin:0 0 16px}
+.welcome{font-size:15px;line-height:1.65;color:#514b40;margin:12px 0 0}
+.line{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed #cfc3a8;font-size:14px}
+.line span{color:#655e52}.line strong{text-align:right;color:#29251e}.line:last-child{border:0}
+.group-title{font-size:15px;font-weight:950;color:var(--brown);margin:18px 0 6px}
+.total{border-top:1px solid var(--line);margin-top:12px;padding-top:15px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:950}.total strong{font-size:27px;color:var(--brown)}
+.method{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0;background:#fffdf7;cursor:pointer}
+.method input{width:20px;height:20px;accent-color:#80652e;flex:none}.method-copy{display:flex;flex-direction:column;gap:4px}.method-copy strong{font-size:16px}.method-copy small{font-size:12px;color:var(--muted);font-weight:600}
+button{width:100%;border:1px solid #8d7442;border-radius:999px;padding:15px 18px;background:var(--ink);color:#fff;font-size:16px;font-weight:900;margin-top:12px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}.hint,.status{font-size:13px;line-height:1.5;color:var(--muted);font-weight:650}.status{min-height:20px;color:#6d4e1e}.back{background:transparent;color:var(--brown)}
+@media(max-width:420px){main{width:calc(100% - 20px);margin-top:16px}.card{padding:17px;border-radius:19px}h1{font-size:24px}.total strong{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="brand">BODYEXPERT<em>X</em></div></header>
+<main>
+<section class="card">
+<div class="kicker">BODYEXPERTX · FINAL CHECK</div>
+<h1>Booking Summary &amp; Payment</h1>
+<p class="welcome">✨ Aapki relaxation ka waqt aa gaya hai! Ek baar apni booking details check kar lein.</p>
+<div class="group-title">Selected Services</div><div id="services"></div>
+<div class="group-title">Appointment Details</div>
+<div class="line"><span>📅 Booking Date</span><strong id="date">—</strong></div>
+<div class="line"><span>🕒 Preferred Time</span><strong id="time">—</strong></div>
+<div class="line"><span>📍 Visit Type</span><strong id="visit">—</strong></div>
+<div class="line" id="addressRow" hidden><span>🏠 Service Address</span><strong id="address">—</strong></div>
+<div class="group-title">Bill Summary</div>
+<div class="line"><span>Items Total</span><strong id="subtotal">₹0</strong></div>
+<div class="line"><span>Discount</span><strong id="discount">−₹0</strong></div>
+<div class="total"><span>Total Bill</span><strong id="total">₹0</strong></div>
+</section>
+<section class="card">
+<h2>Choose Payment Mode</h2>
+<label class="method"><input type="radio" name="payMode" value="online"><span class="method-copy"><strong>📱 Online Payment</strong><small>UPI, Debit/Credit Card &amp; Net Banking</small></span></label>
+<label class="method"><input type="radio" name="payMode" value="cash"><span class="method-copy"><strong>💵 Cash at Visit</strong><small>Service visit ke samay cash payment karein.</small></span></label>
+<p class="hint" id="hint">Aage badhne ke liye apna payment mode select karein.</p>
+<button id="continue" disabled>Continue →</button>
+<button class="back" type="button" id="back">← Back to Booking</button>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<p class="hint">Online payment tabhi process hoga jab secure payment gateway connect ho. Payment success ke bina Paid status nahi dikhaya jayega.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+const p=JSON.parse(sessionStorage.getItem("bex_pending_booking")||"null");
+const $=id=>document.getElementById(id);
+const money=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+if(!p){$("status").textContent="Booking details nahi mili. Please booking page se dobara continue karein.";$("continue").disabled=true;return}
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("services").innerHTML=(p.service_details||[]).map(x=>'<div class="line"><span>'+esc(x.name)+' × '+Math.max(1,Number(x.quantity)||1)+(Number(x.duration)>0?' · '+Number(x.duration)+' min':'')+'</span><strong>'+money((Number(x.price)||0)*Math.max(1,Number(x.quantity)||1))+'</strong></div>').join("")||'<div class="line"><span>'+esc(p.service_name||"Selected services")+'</span><strong>'+money(p.booking_amount)+'</strong></div>';
+const d=String(p.appointment_date||"").split("-");
+$("date").textContent=d.length===3?d[2]+"/"+d[1]+"/"+d[0]:(p.appointment_date||"—");
+const t=String(p.appointment_time||"");
+if(/^\d{2}:\d{2}$/.test(t)){const a=t.split(":").map(Number);$("time").textContent=String(a[0]%12||12).padStart(2,"0")+":"+String(a[1]).padStart(2,"0")+" "+(a[0]>=12?"PM":"AM")}else $("time").textContent=t||"—";
+$("visit").textContent=p.visit_type==="Home service"?"Home Visit":"Center Visit";
+$("addressRow").hidden=!(p.visit_type==="Home service"&&p.customer_address);
+$("address").textContent=p.customer_address||"";
+const subtotal=(p.service_details||[]).reduce((sum,x)=>sum+(Number(x.price)||0)*Math.max(1,Number(x.quantity)||1),0);
+$("subtotal").textContent=money(subtotal||p.booking_amount);
+$("discount").textContent="−"+money(p.discount_amount);
+$("total").textContent=money(p.booking_amount);
+document.querySelectorAll('input[name="payMode"]').forEach(el=>el.addEventListener("change",()=>{
+ $("continue").disabled=false;
+ $("continue").textContent=el.value==="online"?"Online Payment Setup Required":"Confirm Cash Booking →";
+ $("hint").textContent=el.value==="online"?"Online gateway abhi connect nahi hai. Filhaal Cash at Visit select karein.":"Cash at Visit select hua. Booking request WhatsApp par bheji jayegi; payment service visit ke samay hoga.";
+}));
+$("back").addEventListener("click",()=>{location.href="./massage.html"});
+function token(){let v=localStorage.getItem("bex_guest_session_token")||"";if(!/^[a-f0-9]{64}$/i.test(v)){const a=new Uint8Array(32);crypto.getRandomValues(a);v=Array.from(a,x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("bex_guest_session_token",v)}return v}
+$("continue").addEventListener("click",async()=>{
+ const mode=document.querySelector('input[name="payMode"]:checked');if(!mode)return;
+ if(mode.value==="online"){$("status").textContent="Online payment abhi activate nahi hai kyunki secure payment gateway connect nahi hai. Filhaal Cash at Visit select karein.";return}
+ const button=$("continue");button.disabled=true;button.textContent="Booking save ho rahi hai…";
+ const tab=window.open("about:blank","_blank");
+ try{
+  const r=await fetch("https://myjstwbpmbrhaiwytpnq.supabase.co/functions/v1/therapist-ratings",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_jHjVYTPlBLDgaNfiazRkvg_iVI_5-Xy"},body:JSON.stringify({action:"public-create-booking-request",guest_session_token:token(),partner_code:p.partner_code||null,zone_id:null,service_type:p.service_type,tier:p.tier,service_name:p.service_name,appointment_date:p.appointment_date,appointment_time:p.appointment_time,booking_amount:p.booking_amount,discount_amount:p.discount_amount,coupon_code:p.coupon_code,service_details:p.service_details,customer_name:p.customer_name,customer_phone:p.customer_phone,customer_age:p.customer_age,recipient_gender:p.recipient_gender,visit_type:p.visit_type,customer_address:p.customer_address,customer_latitude:p.customer_latitude,customer_longitude:p.customer_longitude,customer_landmark:p.customer_landmark,customer_gps_accuracy_meters:p.customer_gps_accuracy_meters,customer_notes:p.customer_notes,customer_type:p.customer_type,preferred_pressure:p.preferred_pressure,main_concern:p.main_concern})});
+  const result=await r.json();if(!r.ok||result.error)throw new Error(result.error||"Booking save nahi hui.");if(!result.tracking_token)throw new Error("Booking tracking link nahi mila.");
+  const dashboard=new URL("./customer-dashboard.html",location.href);dashboard.searchParams.set("tracking",result.tracking_token);
+  localStorage.setItem("bex_current_booking_tracking",result.tracking_token);localStorage.setItem("bex_customer_history_phone",p.customer_phone||"");
+  const history=JSON.parse(localStorage.getItem("bex_customer_bookings")||"[]");history.unshift({trackingToken:result.tracking_token,reference:result.reference_code||"",createdAt:new Date().toISOString(),service:p.service_name||"",serviceType:p.service_type||"Massage",tier:p.tier||"",appointmentDate:p.appointment_date||"",appointmentTime:p.appointment_time||""});localStorage.setItem("bex_customer_bookings",JSON.stringify(history.slice(0,100)));
+  const message="🙏 *BodyExpertX को चुनने के लिए आपका बहुत-बहुत धन्यवाद!* ❤️\n\nहमें खुशी है कि आपने हम पर भरोसा किया।\n\n👨‍⚕️ *आपका थेरेपिस्ट और बुकिंग की जानकारी*\nआपका थेरेपिस्ट असाइन होने पर उसकी जानकारी नीचे दिए गए लिंक पर दिखाई देगी।\n🔗 *बुकिंग स्टेटस एवं थेरेपिस्ट डिटेल्स यहाँ देखें:*\n"+dashboard.href+"\n\n🧾 *बुकिंग नंबर:* "+(result.reference_code||"Pending")+"\n⏳ *बुकिंग स्थिति:* पुष्टि होना बाकी है।\n\n"+(p.details||"");
+  if(tab)tab.location.href="https://wa.me/917838675115?text="+encodeURIComponent(message);else location.href="https://wa.me/917838675115?text="+encodeURIComponent(message);
+  $("status").textContent="Booking request save ho gayi. WhatsApp par message Send karein; Booking Status page khul jayega.";
+  setTimeout(()=>{location.href=dashboard.href},2200);
+ }catch(e){if(tab)tab.close();$("status").textContent=e.message||"Booking save nahi hui. Internet check karke dobara try karein.";button.disabled=false;button.textContent="Confirm Cash Booking →"}
+});
+})();
+</script>
+</body>
+</html>
