@@ -640,10 +640,13 @@ document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",(
 <style id="bex-choice-card-carousel">
 #screen-start .cards{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 1px 8px}
 #screen-start .cards::-webkit-scrollbar{display:none}
-#screen-start .choice{flex:0 0 100%;min-width:0;min-height:190px;scroll-snap-align:center;scroll-snap-stop:always;gap:18px;padding:16px;border:1px solid #514326;background:linear-gradient(145deg,#202020,#111);color:#f7f3e8;box-shadow:0 8px 22px #0002}
+#screen-start .choice{flex:0 0 100%;min-width:0;min-height:520px;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:18px 18px 22px;border:1px solid #514326;background:linear-gradient(145deg,#202020,#111);color:#f7f3e8;box-shadow:0 8px 22px #0002}
+#screen-start .choice>div:last-child{width:100%;text-align:center;padding:2px 8px 0}
+#screen-start .choice h2{color:#e8c982;font-size:clamp(20px,4.8vw,24px);line-height:1.22;margin:0 0 8px}
+#screen-start .choice p{color:#c9c4b9;font-size:15px;line-height:1.55;margin:0}
 #screen-start .choice:hover,#screen-start .choice:focus-visible{border-color:#d8b568;background:linear-gradient(145deg,#282319,#141414)}
-#screen-start .art{width:142px;height:158px;flex:0 0 142px;border:1px solid #6c5729;border-radius:15px;background:radial-gradient(circle at 50% 40%,#3a3020,#1b1915 75%);overflow:hidden;display:grid;place-items:center}
-#screen-start .art img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+#screen-start .art{width:100%;height:340px;flex:0 0 340px;border:0;border-radius:0;background:transparent;overflow:visible;display:grid;place-items:center}
+#screen-start .art img{width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center bottom;display:block}
 #screen-start .choice h2{color:#e8c982;font-size:clamp(18px,4.4vw,22px);line-height:1.22}
 #screen-start .choice p{color:#c9c4b9;font-size:14px;line-height:1.55}
 .choice-carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px auto 0}
@@ -651,7 +654,7 @@ document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",(
 .choice-carousel-dots{display:flex;align-items:center;gap:9px}
 .choice-carousel-dot{width:8px;height:8px;padding:0;border:1px solid #c49a22;border-radius:50%;background:#514326}
 .choice-carousel-dot.is-active{width:22px;border-radius:99px;background:#e8c982}
-@media(max-width:430px){#screen-start .choice{min-height:176px;padding:12px;gap:12px}#screen-start .art{width:112px;height:132px;flex-basis:112px}#screen-start .choice h2{font-size:17px}#screen-start .choice p{font-size:12px}}
+@media(max-width:430px){#screen-start .choice{min-height:500px;padding:14px 14px 20px;gap:8px}#screen-start .art{height:330px;flex-basis:330px}#screen-start .choice h2{font-size:19px}#screen-start .choice p{font-size:13px}}
 </style>
 <script id="bex-choice-carousel-script">
 (function(){
