@@ -1878,6 +1878,31 @@ article.service .bx-massage-photo img {
 }
 </style>
 
+<style id="bex-all-massage-cards-swedish-layout">
+/* Same full yellow product-card treatment and compact controls across all massage cards. */
+#serviceCards .bx-unified-massage-card{grid-column:1/-1!important;background:#F0B510!important;border:2px solid #171717!important;border-radius:24px!important;color:#171717!important;overflow:hidden!important;box-shadow:0 16px 36px rgba(0,0,0,.22)!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-product-grid,
+#serviceCards .bx-unified-massage-card .bx-swedish-gallery,
+#serviceCards .bx-unified-massage-card .bx-swedish-product-info,
+#serviceCards .bx-unified-massage-card .bx-swedish-main-image{background:#F0B510!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-product-grid{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-gallery{padding:12px 12px 0!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-main-image{height:clamp(230px,68vw,390px)!important;min-height:230px!important;border-radius:15px!important;overflow:hidden!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-main-image img{width:100%!important;height:100%!important;object-fit:contain!important;background:#F0B510!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-product-info{padding:16px 18px 20px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;background:#F0B510!important;color:#171717!important}
+#serviceCards .bx-unified-massage-card .bx-unified-tier{align-self:flex-start!important;display:inline-flex!important;margin:0 0 8px!important;padding:5px 10px!important;border-radius:999px!important;background:#171717!important;color:#F0B510!important;font-size:10px!important;font-weight:900!important}
+#serviceCards .bx-unified-massage-card h3{order:1!important;margin:4px 0 10px!important;color:#171717!important;font-size:clamp(23px,5vw,30px)!important;font-weight:950!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-benefits{order:2!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:0 0 16px!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-benefits span{display:flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;padding:6px 7px!important;border:1.2px solid #171717!important;border-radius:10px!important;background:rgba(255,255,255,.12)!important;color:#171717!important;text-align:center!important;font-size:clamp(10px,2.7vw,13px)!important;font-weight:850!important;line-height:1.25!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-session-pills{order:3!important;display:flex!important;justify-content:center!important;gap:9px!important;margin:2px 0 15px!important}
+#serviceCards .bx-unified-massage-card .bx-session-pill{flex:0 0 auto!important;min-width:0!important;padding:7px 17px!important;border:1.5px solid #171717!important;border-radius:999px!important;background:#171717!important;color:#fff!important;font-size:11px!important;font-weight:900!important}
+#serviceCards .bx-unified-massage-card .bx-session-pill.is-active{background:#171717!important;color:#fff!important;border-color:#fff!important;box-shadow:0 0 0 2px #171717,0 0 0 4px rgba(255,255,255,.85)!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-purchase-row{order:4!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding-top:13px!important;border-top:1px solid #17171755!important}
+#serviceCards .bx-unified-massage-card .bx-unified-price{font-size:clamp(24px,6vw,31px)!important;font-weight:950!important;color:#171717!important;white-space:nowrap!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-add-cart{min-height:42px!important;padding:8px 12px!important;border:1.5px solid #171717!important;border-radius:11px!important;background:#171717!important;color:#fff!important;font-size:12px!important;font-weight:900!important;white-space:nowrap!important}
+#serviceCards .bx-unified-massage-card .bx-swedish-full-details{order:5!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-top:13px!important;padding:8px 12px!important;border:1.5px solid #171717!important;border-radius:999px!important;background:transparent!important;color:#171717!important;-webkit-text-fill-color:#171717!important;opacity:1!important;font-size:11px!important;font-weight:900!important;text-decoration:none!important}
+@media(min-width:701px){#serviceCards .bx-unified-massage-card .bx-swedish-product-grid{grid-template-columns:minmax(0,1fr)!important}#serviceCards .bx-unified-massage-card .bx-swedish-main-image{height:360px!important}}
+</style>
 
 <style id="bex-swedish-nike-product-layout">
 /* Nike-inspired product detail layout, scoped only to Swedish Massage. */
@@ -2361,7 +2386,97 @@ function renderServices(){
    <div style="color:var(--gold2);font-size:21px;font-weight:900;margin-bottom:12px">${money(item.price)}</div>
    <button class="btn small" type="button" onclick="addAddon(${i})">Add to Cart</button>
   </article>`).join("");
+ applyUnifiedMassageCardLayout();
 }
+
+/* Apply the approved Swedish product-card layout consistently to every massage service card. */
+function unifiedMassagePrice(item,duration){
+ const base=(narnaulPricing&&item["n"+duration]?item["n"+duration]:item["p"+duration])+(selectedCategory==="LUXE"?(narnaulPricing?150:1300):0);
+ return base+(currentGender()==="Female"?150:0);
+}
+function applyUnifiedMassageCardLayout(){
+ const root=document.getElementById("serviceCards");
+ if(!root)return;
+ root.querySelectorAll(".bx-massage-card").forEach(card=>{
+  const heading=card.querySelector("h3");
+  const name=(heading?.textContent||"").trim();
+  if(!name)return;
+  const itemIndex=services.findIndex(item=>item.name===name);
+  const item=itemIndex>=0?services[itemIndex]:null;
+  const oldImg=card.querySelector(".bx-swedish-main-image img,.bx-massage-photo img");
+  const image=oldImg?.getAttribute("src")||"";
+  const alt=oldImg?.getAttribute("alt")||name;
+  const tier=card.querySelector(".bx-tier-badge")?.textContent||((selectedCategory==="LUXE")?"✦ LUXE · PREMIUM CARE":"✓ PRIME · ESSENTIAL CARE");
+  const details=card.querySelector(".bx-swedish-full-details,.bx-view-details");
+  const detailsHref=details?.getAttribute("href")||("./massage-service-details.html?service="+encodeURIComponent(name)+"&category="+selectedCategory);
+  let benefits=[];
+  if(name==="Swedish Massage") benefits=["Stress Relief","Muscle Relaxation","Improved Circulation","Better Sleep"];
+  else if(item?.benefits) benefits=item.benefits.slice(0,4);
+  else benefits=[...card.querySelectorAll(".bx-benefits-list li")].map(li=>(li.textContent||"").replace(/^✓\s*/,"").trim()).slice(0,4);
+  while(benefits.length<4) benefits.push("Personalised comfort-focused care");
+  const oldChoices=[...card.querySelectorAll(".bx-massage-prices .price-choice")];
+  let options=[];
+  if(item){
+   options=[60,90].map(duration=>({duration,price:unifiedMassagePrice(item,duration)}));
+  }else if(name==="Swedish Massage"){
+   options=[60,90].map(duration=>({duration,price:unifiedMassagePrice(services[itemIndex],duration)}));
+  }else{
+   options=oldChoices.map(choice=>{
+    const durationNode=choice.querySelector(".bx-session-duration");
+    const duration=Number((durationNode?.textContent||"").match(/\d+/)?.[0]||0);
+    const priceText=choice.querySelector("b")?.textContent||"";
+    const price=Number(priceText.replace(/[^\d]/g,""));
+    return {duration,price};
+   }).filter(option=>option.duration&&Number.isFinite(option.price));
+  }
+  if(options.length<2)return;
+  const selected=options[0];
+  card.classList.add("bx-unified-massage-card","bx-swedish-product");
+  card.dataset.unifiedMassage="true";
+  card.dataset.serviceName=name;
+  card.dataset.selectedDuration=String(selected.duration);
+  card.dataset.selectedPrice=String(selected.price);
+  const benefitMarkup=benefits.slice(0,4).map(value=>'<span>'+String(value).replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</span>').join("");
+  const optionMarkup=options.map((option,index)=>'<button type="button" class="bx-session-pill '+(index===0?"is-active":"")+'" aria-pressed="'+(index===0?"true":"false")+'" data-duration="'+option.duration+'" data-price="'+option.price+'" onclick="selectUnifiedMassageSession(this)">'+option.duration+' MIN</button>').join("");
+  card.innerHTML=
+   '<div class="bx-swedish-product-grid">'+
+    '<div class="bx-swedish-gallery"><div class="bx-swedish-main-image"><img loading="lazy" src="'+image+'" alt="'+alt.replace(/"/g,"&quot;")+'"></div></div>'+
+    '<div class="service-body bx-massage-body bx-swedish-product-info">'+
+     '<div class="bx-tier-badge bx-unified-tier">'+tier+'</div>'+
+     '<h3>'+name+'</h3>'+
+     '<div class="bx-swedish-benefits" aria-label="'+name+' benefits">'+benefitMarkup+'</div>'+
+     '<div class="bx-swedish-session-pills" role="group" aria-label="Choose massage duration">'+optionMarkup+'</div>'+
+     '<div class="bx-swedish-purchase-row"><strong class="bx-unified-price">'+money(selected.price)+'</strong><button class="bx-swedish-add-cart" type="button" onclick="addUnifiedMassageToCart(this)">🛒 Add to Cart</button></div>'+
+     '<a class="bx-swedish-full-details" href="'+detailsHref.replace(/"/g,"&quot;")+'" aria-label="View all '+name+' details">View all ↗</a>'+
+    '</div>'+
+   '</div>';
+ });
+}
+function selectUnifiedMassageSession(button){
+ const card=button?.closest(".bx-unified-massage-card");
+ if(!card)return;
+ const duration=Number(button.dataset.duration),price=Number(button.dataset.price);
+ card.dataset.selectedDuration=String(duration);
+ card.dataset.selectedPrice=String(price);
+ card.querySelectorAll(".bx-session-pill").forEach(pill=>{
+  const active=pill===button;
+  pill.classList.toggle("is-active",active);
+  pill.setAttribute("aria-pressed",String(active));
+ });
+ const priceNode=card.querySelector(".bx-unified-price");
+ if(priceNode)priceNode.textContent=money(price);
+}
+function addUnifiedMassageToCart(button){
+ const card=button?.closest(".bx-unified-massage-card");
+ if(!card)return;
+ const name=card.dataset.serviceName,duration=Number(card.dataset.selectedDuration),price=Number(card.dataset.selectedPrice);
+ const itemIndex=services.findIndex(item=>item.name===name);
+ if(itemIndex>=0){addService(itemIndex,duration);return;}
+ if(name==="Muscle Recovery Pro"){addMuscleRecoveryService(selectedCategory,duration,price);return;}
+ if(name==="BodyExpertX KickFit Recovery Massage"){addKickFitService(selectedCategory,duration,price);return;}
+ if(name==="BodyExpertX RunFit Recovery Massage"){addRunFitService(selectedCategory,duration,price);return;}
+}
+
 function addKickFitService(tier,minutes,price){const name="BodyExpertX KickFit Recovery Massage ("+tier+")";const exists=cart.some(item=>item.name===name&&item.duration===minutes);if(!exists)bexAddCartItem({name,duration:minutes,basePrice:price,price:price+(currentGender()==="Female"&&tier==="PRIME"?150:0),type:"service",category:"MASSAGE · "+tier});selectedCategory=tier;updateFemalePriceNotice();renderCart();const status=document.getElementById("formStatus");if(status)status.textContent="KickFit Recovery Massage कार्ट में जुड़ गई। आप दूसरी मसाज भी जोड़ सकते हैं।";if(typeof window.refreshStepCart==="function")window.refreshStepCart();}
 function addMuscleRecoveryService(tier,minutes,price){const name="Muscle Recovery Pro ("+tier+")";const exists=cart.some(item=>item.name===name&&item.duration===minutes);if(!exists)bexAddCartItem({name,duration:minutes,basePrice:price,price:price+(currentGender()==="Female"&&tier==="PRIME"?150:0),type:"service",category:"MASSAGE · "+tier});selectedCategory=tier;updateFemalePriceNotice();renderCart();const status=document.getElementById("formStatus");if(status)status.textContent="Muscle Recovery Pro कार्ट में जुड़ गई। आप दूसरी मसाज भी जोड़ सकते हैं।";if(typeof window.refreshStepCart==="function")window.refreshStepCart();}
 function addRunFitService(tier,minutes,price){const name="BodyExpertX RunFit Recovery Massage ("+tier+")";const exists=cart.some(item=>item.name===name&&item.duration===minutes);if(!exists)bexAddCartItem({name,duration:minutes,basePrice:price,price:price+(currentGender()==="Female"&&tier==="PRIME"?150:0),type:"service",category:"MASSAGE · "+tier});selectedCategory=tier;updateFemalePriceNotice();renderCart();const status=document.getElementById("formStatus");if(status)status.textContent="RunFit Recovery Massage कार्ट में जुड़ गई। आप दूसरी मसाज भी जोड़ सकते हैं।";if(typeof window.refreshStepCart==="function")window.refreshStepCart();}
