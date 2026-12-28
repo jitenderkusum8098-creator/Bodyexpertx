@@ -1587,6 +1587,19 @@ article.service .bx-massage-photo img {
 }
 </style>
 <style id="bex-custom-time-slots">
+
+/* Mobile overflow fix: keep date field and swipe carousel inside the booking card */
+#bookingForm,#bookingForm *{box-sizing:border-box}
+#bookingForm .field,#bookingForm .field-grid,#bookingForm .field-grid>.field{min-width:0!important;max-width:100%!important}
+#bookingForm .field input,#bookingForm .field select,#bookingForm .field textarea,
+#bookingForm input[type="date"]{display:block;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#bexTimeSlotGrid.bex-time-slot-grid{display:flex!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x pan-y!important;overscroll-behavior-inline:contain!important}
+#bexTimeSlotGrid .bex-time-slot{flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;white-space:nowrap!important}
+@media(max-width:420px){
+ #bookingForm .field input[type="date"]{font-size:16px!important;padding-inline:12px!important}
+ #bexTimeSlotGrid .bex-time-slot{flex-basis:100px!important;width:100px!important;min-width:100px!important;max-width:100px!important}
+}
+
 /* Horizontal swipe carousel for appointment times */
 #bexTimeSlotGrid.bex-time-slot-grid{display:flex!important;flex-wrap:nowrap!important;gap:9px!important;overflow-x:auto!important;overflow-y:hidden!important;margin-top:10px!important;padding:5px 3px 12px!important;scroll-snap-type:x mandatory!important;scrollbar-width:thin;scrollbar-color:#806334 #E8DCC4;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 #bexTimeSlotGrid .bex-time-slot{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;min-height:48px!important;padding:10px 5px!important;border:1px solid #806334!important;border-radius:12px!important;background:#29251F!important;color:#FFFFFF!important;font:850 13px/1 system-ui,-apple-system,Arial,sans-serif!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;text-align:center!important;scroll-snap-align:start!important;cursor:pointer!important;touch-action:pan-x pan-y!important}
