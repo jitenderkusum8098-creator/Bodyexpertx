@@ -1930,6 +1930,22 @@ article.service .bx-massage-photo img {
 /* Remove the unused mini gallery and brand header on Swedish card. */
 #serviceCards .bx-swedish-product .bx-swedish-thumbnails,
 #serviceCards .bx-swedish-product .bx-swedish-brand-row{display:none!important}
+
+/* Compact black duration selectors, white labels, clearer price and cart. */
+#serviceCards .bx-swedish-session-pills{display:flex!important;justify-content:flex-start!important;gap:10px!important;margin:2px 0 20px!important}
+#serviceCards .bx-swedish-session-pills .bx-session-pill{flex:0 0 auto!important;min-width:0!important;width:auto!important;padding:8px 20px!important;border:1.5px solid #171717!important;border-radius:999px!important;background:#171717!important;color:#fff!important;font-size:13px!important;font-weight:900!important;letter-spacing:.02em!important;box-shadow:0 3px 8px rgba(0,0,0,.18)!important}
+#serviceCards .bx-swedish-session-pills .bx-session-pill.is-active{background:#171717!important;color:#fff!important;border-color:#fff!important;box-shadow:0 0 0 2px #171717,0 0 0 4px rgba(255,255,255,.85)!important}
+#serviceCards .bx-swedish-purchase-row{align-items:center!important;padding-top:18px!important;gap:12px!important}
+#serviceCards .bx-swedish-purchase-row strong{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:54px!important;padding:7px 18px!important;border-radius:14px!important;background:#fff!important;color:#171717!important;border:1.5px solid #171717!important;font-size:clamp(25px,6vw,32px)!important;font-weight:950!important;letter-spacing:-.04em!important;box-shadow:0 4px 10px rgba(0,0,0,.12)!important}
+#serviceCards .bx-swedish-add-cart{min-height:54px!important;padding:12px 17px!important;border-radius:14px!important;background:#171717!important;color:#fff!important;border:1.5px solid #171717!important;font-size:14px!important;font-weight:900!important;letter-spacing:.01em!important;box-shadow:0 5px 12px rgba(0,0,0,.2)!important}
+#serviceCards .bx-swedish-add-cart:hover{background:#292929!important;color:#fff!important;transform:translateY(-1px)}
+@media(max-width:700px){
+ #serviceCards .bx-swedish-session-pills{justify-content:center!important;gap:12px!important}
+ #serviceCards .bx-swedish-session-pills .bx-session-pill{padding:8px 23px!important;font-size:13px!important}
+ #serviceCards .bx-swedish-purchase-row{gap:10px!important}
+ #serviceCards .bx-swedish-purchase-row strong{min-height:52px!important;padding:6px 14px!important;font-size:27px!important}
+ #serviceCards .bx-swedish-add-cart{min-height:52px!important;padding:11px 14px!important;font-size:13px!important}
+}
 </style>
 
 </head>
@@ -2220,7 +2236,7 @@ function renderServices(){
       '<button type="button" class="bx-session-pill" aria-pressed="false" onclick="selectSwedishSession(90,'+swedish90+')">90 MIN</button>'+
      '</div>'+
      '<div class="bx-swedish-purchase-row"><strong id="bxSwedishSelectedPrice">'+money(swedish60)+'</strong>'+
-      '<button class="bx-swedish-add-cart" type="button" onclick="addService('+swedishIndex+',Number(document.getElementById(\'bxSwedishDuration\').value||60))">＋ Add to Cart</button></div>'+
+      '<button class="bx-swedish-add-cart" type="button" onclick="addService('+swedishIndex+',Number(document.getElementById(\'bxSwedishDuration\').value||60))">🛒 Add to Cart</button></div>'+
      '<a class="bx-swedish-full-details" href="./swedish-massage-details.html?category='+selectedCategory+'&v=20261012-swedish-guide-1" aria-label="स्वीडिश मसाज की पूरी जानकारी देखें">पूरी जानकारी देखें ↗</a>'+
     '</div>'+
    '</div>';
