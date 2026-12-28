@@ -1586,7 +1586,15 @@ article.service .bx-massage-photo img {
  .bex-wizard-nav{max-width:760px;margin-inline:auto}
 }
 </style>
-<style id="bex-custom-time-slots">.bex-time-slot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}.bex-time-slot{min-height:54px;padding:10px 6px;border:1px solid #dedede;border-radius:12px;background:#fff;color:#171717;font:600 15px/1.2 system-ui,-apple-system,Arial,sans-serif;cursor:pointer;touch-action:manipulation}.bex-time-slot:disabled{opacity:.35;background:#f1f1f1;color:#777;cursor:not-allowed}.bex-time-slot[aria-pressed="true"]{background:#16a34a!important;border-color:#22c55e!important;color:#fff!important;box-shadow:0 0 0 3px #22c55e55,0 0 14px #16a34a66!important}.bex-time-slot-help{margin:10px 0 0;font-size:12px;line-height:1.45;color:var(--muted,#777)}@media(max-width:420px){.bex-time-slot-grid{gap:7px}.bex-time-slot{min-height:48px;font-size:13px;padding:8px 3px}}</style>
+<style id="bex-custom-time-slots">
+/* Horizontal swipe carousel for appointment times */
+#bexTimeSlotGrid.bex-time-slot-grid{display:flex!important;flex-wrap:nowrap!important;gap:9px!important;overflow-x:auto!important;overflow-y:hidden!important;margin-top:10px!important;padding:5px 3px 12px!important;scroll-snap-type:x mandatory!important;scrollbar-width:thin;scrollbar-color:#806334 #E8DCC4;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#bexTimeSlotGrid .bex-time-slot{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;min-height:48px!important;padding:10px 5px!important;border:1px solid #806334!important;border-radius:12px!important;background:#29251F!important;color:#FFFFFF!important;font:850 13px/1 system-ui,-apple-system,Arial,sans-serif!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;text-align:center!important;scroll-snap-align:start!important;cursor:pointer!important;touch-action:pan-x pan-y!important}
+#bexTimeSlotGrid .bex-time-slot:disabled{opacity:.38!important;background:#77716A!important;color:#F5F1E9!important;border-color:#AAA08E!important;cursor:not-allowed!important}
+#bexTimeSlotGrid .bex-time-slot[aria-pressed="true"]{background:#29251F!important;border:2px solid #D6AD4D!important;color:#FFFFFF!important;box-shadow:0 0 0 2px #D6AD4D55!important}
+.bex-time-slot-help{margin:8px 0 0!important;font-size:12px!important;line-height:1.45!important;color:#51483B!important;font-weight:700!important}
+@media(max-width:420px){#bexTimeSlotGrid.bex-time-slot-grid{gap:8px!important;padding-bottom:10px!important}#bexTimeSlotGrid .bex-time-slot{flex-basis:100px!important;width:100px!important;min-width:100px!important;max-width:100px!important;min-height:46px!important;font-size:12.5px!important;padding:9px 4px!important}}
+</style>
 
 
 
@@ -2645,11 +2653,11 @@ function refreshBexTimeSlots(){
    timeEl.value=button.dataset.time||"";
    timeEl.dispatchEvent(new Event("input",{bubbles:true}));
    timeEl.dispatchEvent(new Event("change",{bubbles:true}));
-   grid.querySelectorAll(".bex-time-slot").forEach(b=>{const active=b===button;b.setAttribute("aria-pressed",String(active));b.style.setProperty("background-color",active?"#16a34a":"","important");b.style.setProperty("border-color",active?"#22c55e":"");b.style.setProperty("color",active?"#ffffff":"");b.style.setProperty("box-shadow",active?"0 0 0 3px #22c55e66, 0 0 14px #16a34a88":"");});
+   grid.querySelectorAll(".bex-time-slot").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
    if(help)help.textContent="✓ Selected time: "+bexTimeLabel(timeEl.value);
   };
   grid.addEventListener("click",chooseSlot,true);
-  grid.addEventListener("pointerup",chooseSlot,true);
+  
  }
  if(!selectedStillAvailable)timeEl.value="";
  if(help){if(!selectedDate)help.textContent="Pehle date select karein.";else if(selectedDate===today)help.textContent="Aaj ke liye live time se kam-se-kam 2 ghante baad ka slot select karein.";else help.textContent="Available time select karein. Har slot 30 minute ke gap par hai.";}
