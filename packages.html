@@ -19,7 +19,7 @@ input,select,textarea{background:#F8F4EC!important;color:#29251F!important;borde
 hr,.divider,.item,.offer-row{border-color:#D2C3A8!important}.badge,.tag,.pill,.chip,.count{border-color:#C7B48F!important}
 .bx-massage-card,.bx-course-card,.bx-audience-card,.bx-media-card,.category-card,.choice,.tier,.quick-card{background:#FBF8F1!important;color:#29251F!important;border-color:#D2C3A8!important}
 </style>
-<link rel="stylesheet" href="./bex-cart-theme.css?v=20261229">
+<link rel="stylesheet" href="./bex-cart-theme.css?v=20261229-headfix3">
 </head><body><main class="wrap"><header class="top"><div><div class="brand">BODYEXPERTX</div><div class="muted">Premium Massage & Salon Packages</div></div><a class="btn alt" href="./index.html">Home</a></header>
 <h1>Find Your Perfect Package</h1><p class="muted">Choose customer category and service to explore available packages.</p>
 <section class="step"><h2>1 · Select Customer</h2><div class="choices"><button class="choice" data-gender="Male">Male</button><button class="choice" data-gender="Female">Female</button></div></section>
@@ -36,5 +36,4 @@ function renderTiers(){const root=$("tierCards");root.replaceChildren();[["Prime
 $("prev").onclick=()=>{const count=media.filter(x=>x.tier==="Both"||x.tier===tier).length;if(count){mediaIndex=(mediaIndex+count-1)%count;renderGallery()}};$("next").onclick=()=>{const count=media.filter(x=>x.tier==="Both"||x.tier===tier).length;if(count){mediaIndex=(mediaIndex+1)%count;renderGallery()}};$("closeDetail").onclick=()=>$("detail").classList.remove("open");
 document.querySelectorAll("[data-gender]").forEach(b=>b.onclick=()=>{gender=b.dataset.gender;document.querySelectorAll("[data-gender]").forEach(x=>x.classList.toggle("active",x===b));$("detail").classList.remove("open");load()});document.querySelectorAll("[data-service]").forEach(b=>b.onclick=()=>{service=b.dataset.service;document.querySelectorAll("[data-service]").forEach(x=>x.classList.toggle("active",x===b));$("detail").classList.remove("open");load()});load();
 </script>
-<link rel="stylesheet" href="./bex-cart-theme.css?v=20261229-contrastfix2">
 </body></html>
