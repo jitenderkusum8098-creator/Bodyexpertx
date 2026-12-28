@@ -245,3 +245,51 @@ footer p,footer small,.footer p,.footer small{color:#51483B!important;-webkit-te
 }
 .bx-trending-heading p{color:#51483B!important;-webkit-text-fill-color:#51483B!important}
 .bx-trending-heading>span{color:#6F5428!important;-webkit-text-fill-color:#6F5428!important}
+
+
+/* ===== HEADER SAND BEIGE BRAND COLOUR ===== */
+html body header,
+html body .header,
+html body .topbar,
+html body .top-bar,
+html body .navbar,
+html body .nav-bar,
+html body .site-header,
+html body .main-header,
+html body .header .nav,
+html body header .nav{
+  background:#E8DCC4!important;
+  background-image:none!important;
+  color:#24211C!important;
+  border-color:#C7B48F!important;
+}
+html body header a,
+html body .header a,
+html body .topbar a,
+html body .navbar a,
+html body .site-header a,
+html body .main-header a{
+  color:#24211C!important;
+  -webkit-text-fill-color:#24211C!important;
+}
+html body header .brand,
+html body .header .brand,
+html body header .brand span,
+html body .header .brand span{
+  color:#24211C!important;
+  -webkit-text-fill-color:#24211C!important;
+}
+html body header .brand em,
+html body .header .brand em{
+  color:#A9823D!important;
+  -webkit-text-fill-color:#A9823D!important;
+}
+html body header .btn,
+html body .header .btn,
+html body header .account,
+html body .header .account{
+  background:#F8F4EC!important;
+  color:#29251F!important;
+  -webkit-text-fill-color:#29251F!important;
+  border:1px solid #A9823D!important;
+}
