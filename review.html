@@ -10,17 +10,18 @@ main{width:min(100%,620px);margin:30px auto}.brand{text-align:center;color:var(-
 .bex-crop-modal{position:fixed;inset:0;z-index:9999;background:#000d;display:none;align-items:center;justify-content:center;padding:16px}.bex-crop-modal.open{display:flex}.bex-crop-panel{width:min(100%,440px);background:#171719;border:1px solid var(--gold);border-radius:18px;padding:18px;box-shadow:0 20px 70px #000}.bex-crop-canvas-wrap{width:min( min(78vw,320px),100%);aspect-ratio:1;margin:14px auto;border-radius:50%;overflow:hidden;border:3px solid var(--gold);background:#080808;touch-action:none}.bex-crop-canvas-wrap canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.bex-crop-canvas-wrap canvas:active{cursor:grabbing}.bex-crop-actions{display:flex;gap:9px}.bex-crop-actions button{margin-top:10px}.bex-crop-secondary{background:#30291d;color:#f5d16e;border:1px solid #80632b}.bex-crop-reopen{width:auto;margin:0;padding:8px 15px;font-size:13px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style id="bex-cart-color-theme-20261229">
-:root{color-scheme:light;--bg:#E8DCC4;--panel:#FBF8F1;--panel2:#F1E8D8;--gold:#A9823D;--gold2:#6F5428;--text:#24211C;--muted:#51483B;--line:#D2C3A8}
-html{background:#E8DCC4}body{background:linear-gradient(145deg,#E8DCC4 0%,#F1E8D8 55%,#E4D5BA 100%)!important;color:#24211C!important}
-header,.header,.top,.topbar,nav,.navbar{background:#F8F4EC!important;color:#24211C!important;border-color:#D2C3A8!important}
-section,.section,.hero,.content-section{background-color:transparent}
-.card,.panel,.service,.addon,.feature,.course,.course-teaser,.booking-card,.summary-card,.content-card,.info-card,.modal-content,.drawer-content,.faq-item,.review-card,.category-card,.choice-card,.product-card,.service-card,.form-card,.box,.tile{background:#FBF8F1!important;color:#24211C!important;border-color:#D2C3A8!important;box-shadow:0 8px 24px #6F54281A}
-h1,h2,h3,h4,h5,h6,.title,.heading,.item-name,.price,.total,.brand{color:#29251F}
-p,small,label,.muted,.description,.subtitle,.hint,.helper-text{color:#51483B}
-a{color:#6F5428}button,.btn,.primary,.submit-btn,.action-btn,[type=submit]{background:linear-gradient(135deg,#34302A,#171512)!important;color:#F8F4EC!important;border-color:#806334!important}
-button.secondary,.btn.secondary,.ghost,.outline-btn{background:transparent!important;color:#5E4728!important;border-color:#9D8358!important}
+:root{color-scheme:light;--bg:#E8DCC4;--panel:#FBF8F1;--panel2:#F1E8D8;--gold:#A9823D;--gold2:#6F5428;--text:#24211C;--muted:#51483B;--line:#D2C3A8;--bex-cream:#F8F4EC}
+html{background:#E8DCC4!important;color-scheme:light}body{background:linear-gradient(145deg,#E8DCC4 0%,#F1E8D8 55%,#E4D5BA 100%)!important;color:#24211C!important}
+header,.header,.top,.topbar,nav,.navbar,.site-header,.main-header{background:#F8F4EC!important;color:#24211C!important;border-color:#D2C3A8!important}
+header a,.header a,.top a,.topbar a,nav a,.navbar a,.site-header a{color:#29251F!important}
+section,.section,.hero,.content-section,.page-section,.main-section{background-color:transparent!important;color:#24211C!important}
+.card,.panel,.service,.addon,.feature,.course,.course-teaser,.booking-card,.summary-card,.content-card,.info-card,.modal-content,.drawer-content,.faq-item,.review-card,.category-card,.choice-card,.product-card,.service-card,.form-card,.box,.tile,.service-box,.option-card,.massage-card,.salon-card,.item-card,.details-card,.white-card,.dark-card,.glass-card,.stat-card,.form-panel,.booking-panel{background:#FBF8F1!important;color:#29251F!important;border-color:#D2C3A8!important;box-shadow:0 8px 24px #6F54281A!important}
+h1,h2,h3,h4,h5,h6,.title,.heading,.item-name,.price,.total,.brand,.service-title,.card-title{color:#29251F!important;font-weight:800!important}
+p,small,label,.muted,.description,.subtitle,.hint,.helper-text,.text-muted{color:#51483B!important}
+a{color:#6F5428}button,.btn,.primary,.submit-btn,.action-btn,[type=submit],.book-now,.continue-btn,.add-btn{background:linear-gradient(135deg,#34302A,#171512)!important;color:#F8F4EC!important;border-color:#806334!important;font-weight:800!important}
+button.secondary,.btn.secondary,.ghost,.outline-btn,.secondary-btn{background:transparent!important;color:#5E4728!important;border-color:#9D8358!important}
 input,select,textarea{background:#F8F4EC!important;color:#29251F!important;border-color:#C7B48F!important}
-input::placeholder,textarea::placeholder{color:#71695D!important}hr,.divider{border-color:#D2C3A8!important}
+input::placeholder,textarea::placeholder{color:#71695D!important}hr,.divider{border-color:#D2C3A8!important}.badge,.tag,.pill,.chip,.count{border-color:#C7B48F!important}
 </style>
 </head>
 <body><main>
