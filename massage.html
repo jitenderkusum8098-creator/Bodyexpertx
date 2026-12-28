@@ -3267,5 +3267,37 @@ body[data-bx-flow-stage="booking"] #bookingForm .field textarea:focus{border-col
 
 
 
+
+<style id="bex-time-carousel-final-override">
+/* Final cascade override: keep slot labels visible over all booking-page theme rules */
+body[data-bx-flow-stage="booking"] #bookingForm #bexTimeSlotGrid .bex-time-slot,
+body[data-bx-flow-stage="booking"] #bookingForm .bex-time-slot-grid .bex-time-slot{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ min-height:48px!important;padding:10px 5px!important;box-sizing:border-box!important;
+ background:#29251F!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+ font-family:system-ui,-apple-system,Arial,sans-serif!important;font-size:13px!important;font-weight:900!important;line-height:1!important;
+ white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;text-indent:0!important;
+ border:1px solid #806334!important;border-radius:12px!important;opacity:1!important;
+}
+body[data-bx-flow-stage="booking"] #bookingForm #bexTimeSlotGrid .bex-time-slot:disabled{
+ background:#77716A!important;color:#F5F1E9!important;-webkit-text-fill-color:#F5F1E9!important;
+ border-color:#AAA08E!important;opacity:.55!important;
+}
+body[data-bx-flow-stage="booking"] #bookingForm #bexTimeSlotGrid .bex-time-slot[aria-pressed="true"]{
+ background:#29251F!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+ border:2px solid #D6AD4D!important;box-shadow:0 0 0 2px #D6AD4D55!important;
+}
+body[data-bx-flow-stage="booking"] #bookingForm #bexTimeSlotGrid.bex-time-slot-grid{
+ display:flex!important;flex-wrap:nowrap!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+ -webkit-overflow-scrolling:touch!important;gap:9px!important;padding:5px 3px 8px!important;
+}
+body[data-bx-flow-stage="booking"] #bookingForm #bexTimeSlotGrid::-webkit-scrollbar{display:none!important}
+@media(max-width:420px){
+ body[data-bx-flow-stage="booking"] #bookingForm #bexTimeSlotGrid .bex-time-slot{flex-basis:100px!important;width:100px!important;min-width:100px!important;max-width:100px!important;font-size:12.5px!important}
+}
+</style>
+
 </body>
 </html>
