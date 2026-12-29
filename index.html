@@ -3203,7 +3203,7 @@ document.getElementById("shareReferral")?.addEventListener("click",function(){
    const gallery=media?'<div class="bex-public-review-gallery">'+media+'</div>':"";
    const reply=r.admin_reply?'<div class="bex-public-review-reply"><b>BODYEXPERTX REPLY</b>'+esc(r.admin_reply)+'</div>':'';
    const long=(r.review_text||"").length>170||(r.admin_reply||"").length>110;
-   return '<article class="bex-public-review-card"><div class="bex-public-review-head">'+avatar+'<div class="bex-public-review-name">'+esc(r.customer_name)+'</div><div class="bex-public-review-date">'+esc(when(r.created_at))+'</div><div class="bex-public-review-scoreline"><div class="bex-public-review-stars" aria-label="'+Number(r.rating)+' out of 5 stars">'+("★".repeat(Number(r.rating))+"☆".repeat(5-Number(r.rating)))+'</div><div class="bex-public-review-rating">'+Number(r.rating)+'/5 Rating</div></div></div><div class="bex-public-review-text">'+esc(String(r.review_text||'').replace(/^(?:[⭐★🌟]\s*){1,10}(?:\r?\n\s*)*/u,''))+'</div>'+gallery+reply+'<button type="button" class="bex-public-review-read" data-review-expand>Read Full Review ↗</button></article>';
+   return '<article class="bex-public-review-card"><div class="bex-public-review-head">'+avatar+'<div class="bex-public-review-name">'+esc(r.customer_name)+'</div><div class="bex-public-review-date" style="font-weight:850;color:#514936;font-size:13px">'+esc(when(r.created_at))+'</div><div class="bex-public-review-scoreline" style="display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:10px!important;width:100%!important"><div class="bex-public-review-stars" aria-label="'+Number(r.rating)+' out of 5 stars" style="display:block!important;white-space:nowrap!important;margin:0!important;line-height:1.2!important">'+("★".repeat(Number(r.rating))+"☆".repeat(5-Number(r.rating)))+'</div><div class="bex-public-review-rating" style="display:block!important;white-space:nowrap!important;margin:0!important;line-height:1.2!important;font-size:12px!important;color:#947434!important;font-weight:900!important">'+Number(r.rating)+'/5 Rating</div></div></div><div class="bex-public-review-text">'+esc(String(r.review_text||'').replace(/^(?:[⭐★🌟]\s*){1,10}(?:\r?\n\s*)*/u,''))+'</div>'+gallery+reply+'<button type="button" class="bex-public-review-read" data-review-expand>Read Full Review ↗</button></article>';
   }).join("");setup();
  }catch(e){console.warn("BodyExpertX Public Reviews could not load",e);root.innerHTML='<p class="bex-public-review-empty">Customer Reviews अभी लोड नहीं हो पाए। कृपया थोड़ी देर बाद दोबारा देखें।</p>';stop()}}
  root.addEventListener("click",e=>{const b=e.target.closest("[data-review-expand]");if(!b)return;const card=b.closest(".bex-public-review-card"),expanded=card.classList.toggle("is-expanded");b.textContent=expanded?"Show Less ↑":"Read Full Review ↗"});
@@ -4151,6 +4151,34 @@ html body #bex-public-reviews-section .bex-public-review-scoreline .bex-public-r
    flex-basis:72%!important;
    padding:9px 10px!important;
  }
+}
+</style>
+<style id="bex-review-scoreline-force-and-date-bold-v2">
+html body #bex-public-reviews-section .bex-public-review-date{
+  font-weight:850!important;
+  color:#514936!important;
+  font-size:13px!important;
+}
+html body #bex-public-reviews-section .bex-public-review-scoreline{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:nowrap!important;
+  gap:10px!important;
+  width:100%!important;
+}
+html body #bex-public-reviews-section .bex-public-review-scoreline .bex-public-review-stars,
+html body #bex-public-reviews-section .bex-public-review-scoreline .bex-public-review-rating{
+  display:block!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+html body #bex-public-reviews-section .bex-public-review-scoreline .bex-public-review-rating{
+  color:#947434!important;
+  font-size:12px!important;
+  font-weight:900!important;
 }
 </style>
 </body></html>
