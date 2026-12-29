@@ -302,12 +302,19 @@ body[data-current-page="zones"] #page-zones .cardhead{display:flex!important;ali
  <div class="card" id="whatsappTemplateSettings">
  <div class="cardhead"><div><h3>📲 WhatsApp Booking Confirmation</h3><p class="small muted">Meta WhatsApp पर Booking Confirmation template submit करें और उसका approval status देखें।</p></div></div>
  <p class="muted small">Template name: <b>bex_booking_confirmation</b> · Language: Hindi · Category: Utility</p>
- <div class="notice">पहले WhatsApp connection test करें। Connection सही होने के बाद ही Meta पर booking confirmation template submit करें। Meta approval मिलने के बाद ही customer को यह template भेजा जा सकेगा।</div>
+ <div class="notice">WhatsApp चालू करने के लिए पहले Supabase में दोनों Secrets सेट करें। इसके बाद Connection Test करें। Meta approval मिलने के बाद ही customer को booking confirmation भेजा जा सकेगा।</div>
+ <div class="card" style="background:#f8f1df;border:1px solid #d0c19b;padding:14px;margin:14px 0">
+  <b>Supabase WhatsApp Secrets</b>
+  <p class="small" style="margin:8px 0">1. WHATSAPP_ACCESS_TOKEN</p>
+  <p class="small" style="margin:8px 0">2. WHATSAPP_PHONE_NUMBER_ID</p>
+  <p class="small muted">इनकी असली values केवल Supabase Secrets में डालें। Website पर या chat में नहीं।</p>
+  <a class="btn" href="https://supabase.com/dashboard/project/myjstwbpmbrhaiwytpnq/functions/secrets" target="_blank" rel="noopener">Open Supabase Edge Function Secrets ↗</a>
+ </div>
  <div id="waConnectionMsg" class="msg hidden" role="status" aria-live="polite"></div>
  <div id="waTemplateMsg" class="msg hidden" role="status" aria-live="polite"></div>
  <div class="actions" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
   <button type="button" class="primary" id="waConnectionTest">① Test WhatsApp Connection</button>
-  <button type="button" class="primary" id="waTemplateSubmit">② Submit Booking Confirmation Template to Meta</button>
+  <button type="button" class="primary" id="waTemplateSubmit" disabled>② Submit Booking Confirmation Template to Meta</button>
  </div>
  <p class="muted small">Connection test में credentials missing आएँ तो Supabase Edge Function Secrets में WHATSAPP_ACCESS_TOKEN और WHATSAPP_PHONE_NUMBER_ID सेट करने होंगे। Token इस पेज पर कभी न डालें।</p>
 </div>
@@ -688,6 +695,7 @@ $("waConnectionTest").onclick=async()=>{
   const result=await response.json().catch(()=>({error:"Server response पढ़ नहीं पाए।"}));
   if(!response.ok||!result.success)throw Error(result.error||"WhatsApp connection test failed.");
   showMsg("waConnectionMsg","WhatsApp connected: "+(result.verifiedName||"Verified account")+" · "+(result.phoneNumber||"Phone verified"));
+  $("waTemplateSubmit").disabled=false;
   btn.textContent="Connection Verified";
  }catch(error){showMsg("waConnectionMsg",error.message||"WhatsApp connection test failed.",true);btn.disabled=false;btn.textContent="① Test WhatsApp Connection";}
 };
