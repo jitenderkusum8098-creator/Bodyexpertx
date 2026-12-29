@@ -3904,8 +3904,22 @@ html body .bex-report-book-cover,html body .bex-report-book-back{background:#FBF
 html body .bex-report-book-cover *{opacity:1!important}
 html body .bex-report-book-cta{background:#D8B568!important;color:#241B10!important;-webkit-text-fill-color:#241B10!important;border:1px solid #8A682F!important;font-weight:900!important;box-shadow:0 4px 12px rgba(70,52,25,.15)!important}
 @media(max-width:560px){html body .bex-report-book-note{font-size:14px!important;line-height:1.65!important}}
-</style><style id="bex-hide-service-tier-overlay-v1">
-/* Remove the floating PRIME / LUXE badge from the top of service images. */
-#serviceCards .bx-massage-photo .bx-tier-badge{display:none!important}
+</style><style id="bex-hide-all-prime-luxe-card-labels-v2">
+/* Remove the PRIME / LUXE pill wherever the card-layout script places it. */
+#serviceCards .bx-tier-badge,
+#serviceCards .bx-unified-tier,
+#serviceCards .bx-massage-photo .bx-tier-badge,
+#serviceCards .bx-massage-body .bx-tier-badge{
+ display:none!important;
+ visibility:hidden!important;
+ opacity:0!important;
+ width:0!important;
+ height:0!important;
+ min-width:0!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+}
 </style></body>
 </html>
