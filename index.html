@@ -3500,4 +3500,86 @@ html body .bx-trending-section .bx-trending-group:first-child{
 </style>
 
 
+
+<style id="bex-special-offers-readable-card-v2">
+/* Readable premium offer card: clear image/content separation and stronger contrast */
+html body .bx-offers-section{
+  background:#E8DCC4!important;
+  background-image:none!important;
+}
+html body .bx-offers-heading>span{color:#947434!important}
+html body .bx-offers-heading h2{color:#28241C!important}
+html body .bx-offers-heading p{color:#514A3D!important}
+html body .bx-offers-stage{height:clamp(390px,112vw,460px)!important}
+html body .bx-offer-card{
+  width:min(82%,410px)!important;
+  background:#F8F0E8!important;
+  border:1.5px solid #D2C3A8!important;
+  box-shadow:0 14px 32px rgba(70,52,25,.18)!important;
+  color:#28241C!important;
+}
+html body .bx-offer-card::before{display:none!important}
+html body .bx-offer-card::after{box-shadow:inset 0 0 0 1px rgba(148,116,52,.12)!important}
+html body .bx-offer-card img{
+  top:0!important;
+  bottom:auto!important;
+  height:42%!important;
+  object-fit:cover!important;
+  z-index:0!important;
+}
+html body .bx-offer-card-content{
+  z-index:1!important;
+  width:100%!important;
+  padding:15px 16px 17px!important;
+  gap:9px!important;
+  background:#F8F0E8!important;
+  color:#28241C!important;
+}
+html body .bx-offer-tag{
+  background:#E8DCC4!important;
+  border:1px solid #C7B48F!important;
+  color:#51401D!important;
+  font-size:11px!important;
+}
+html body .bx-offer-discount{
+  color:#806020!important;
+  font-size:clamp(25px,6vw,32px)!important;
+  text-shadow:none!important;
+}
+html body .bx-offer-card h3{
+  color:#28241C!important;
+  font-size:clamp(18px,4.4vw,23px)!important;
+  line-height:1.2!important;
+}
+html body .bx-offer-card p{
+  color:#514A3D!important;
+  font-size:14px!important;
+  line-height:1.45!important;
+}
+html body .bx-offer-cta{
+  margin-top:4px!important;
+  padding:11px 18px!important;
+  border:1.5px solid #947434!important;
+  border-radius:13px!important;
+  background:#28241C!important;
+  color:#F8F0E8!important;
+  font-size:13px!important;
+}
+html body .bx-offer-card:not([data-position="0"]) .bx-offer-card-content{
+  opacity:.16!important;
+}
+html body .bx-offers-controls{color:#6F5428!important}
+html body .bx-offers-dots button{background:#947434!important}
+html body .bx-offers-dots button[aria-current="true"]{background:#28241C!important}
+html body .bx-offers-swipe-hint{color:#514A3D!important}
+@media(max-width:560px){
+  html body .bx-offers-section{padding:18px 0 22px!important}
+  html body .bx-offers-stage{height:clamp(400px,118vw,455px)!important}
+  html body .bx-offer-card{width:84%!important;border-radius:20px!important}
+  html body .bx-offer-card img{height:40%!important}
+  html body .bx-offer-card-content{padding:13px 14px 15px!important;gap:8px!important}
+  html body .bx-offer-card p{font-size:13px!important;line-height:1.4!important}
+  html body .bx-offer-card h3{font-size:19px!important}
+}
+</style>
 </body></html>
