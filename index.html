@@ -2191,7 +2191,7 @@ hr,.divider,.item,.offer-row{border-color:#D2C3A8!important}
     <div class="google-business-kicker">Google पर हमारा पता देखें</div>
     <h1>BodyExpertX</h1>
     <p class="google-business-subtitle">पेशेवर मसाज और वेलनेस · किशनगढ़, महरौली, नई दिल्ली</p>
-    <a class="google-maps-button" href="https://share.google/zlKEedJvuQ6eg0ylf" target="_blank" rel="noopener noreferrer">📍 Google Maps पर रास्ता देखें <span aria-hidden="true">↗</span></a>
+    <a class="google-maps-button" href="https://share.google/zlKEedJvuQ6eg0ylf" target="_blank" rel="noopener noreferrer">📍 Google Maps खोलें <span aria-hidden="true">↗</span></a>
     <p class="google-business-address">4/9, Agrawal Sweet ke paas, Kishangarh–Mehrauli Road, near Gaushala Mandir, Teacher Colony, Mehrauli, New Delhi, Delhi 110030</p>
     <div class="google-rating-pill">⭐ 5.0 रेटिंग <span>· Google बिज़नेस प्रोफ़ाइल</span></div>
   </div>
@@ -4955,4 +4955,30 @@ html body main#home .google-rating-pill span{
   html body main#home .google-business-address{font-size:12px!important;line-height:1.5!important}
 }
 </style>
-</body></html>
+<style id="bex-google-button-final-fix-v2">
+html body .google-business-inner a.google-maps-button{
+  display:inline-flex!important;
+  width:50%!important;
+  max-width:280px!important;
+  min-width:0!important;
+  min-height:48px!important;
+  padding:10px 12px!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:nowrap!important;
+  white-space:nowrap!important;
+  gap:7px!important;
+  font-size:14px!important;
+  line-height:1.2!important;
+  text-align:center!important;
+  border-radius:999px!important;
+  background:#28241c!important;
+  color:#fff8e9!important;
+  border:1px solid #c6a34c!important;
+}
+html body .google-business-inner a.google-maps-button span{flex:0 0 auto!important}
+@media(max-width:480px){
+ html body .google-business-inner a.google-maps-button{width:58%!important;max-width:260px!important;font-size:13px!important;padding:9px 8px!important}
+}
+</style></body></html>
