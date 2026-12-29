@@ -3755,4 +3755,29 @@ html body section.bx-offers-section .bx-offers-heading p{
   font-weight:600!important;
 }
 </style>
+
+<style id="bex-homepage-full-bleed-offers-test-v1">
+/* Full-bleed homepage section test: offer background reaches both viewport edges.
+   Keep the offer heading and carousel content comfortably inset and centered. */
+html body main#home .bx-offers-section{
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+  border-left:0!important;
+  border-right:0!important;
+}
+html body main#home .bx-offers-section .bx-offers-heading{
+  width:min(100% - 40px,560px)!important;
+  max-width:560px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+html body main#home .bx-offers-section .bx-offers-stage{
+  width:min(100% - 24px,560px)!important;
+}
+</style>
 </body></html>
