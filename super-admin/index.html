@@ -700,10 +700,13 @@ $("waConnectionTest").onclick=async()=>{
  }catch(error){showMsg("waConnectionMsg",error.message||"WhatsApp connection test failed.",true);btn.disabled=false;btn.textContent="① Test WhatsApp Connection";}
 };
 $("waTemplateSubmit").onclick=async()=>{
- const btn=$("waTemplateSubmit");btn.disabled=true;btn.textContent="Meta को submit हो रहा है…";clearMsg("waTemplateMsg");
+ const btn=$("waTemplateSubmit");
+ btn.disabled=true;btn.textContent="⏳ Meta को भेजा जा रहा है…";
+ showMsg("waTemplateMsg","⏳ आपकी request मिली है। Meta से जवाब आने तक इस पेज को बंद न करें।");
+ $("waTemplateMsg").scrollIntoView({behavior:"smooth",block:"center"});
  try{
   const {data:{session:activeSession}}=await db.auth.getSession();
-  if(!activeSession)throw Error("Admin session समाप्त है। दोबारा login करें।");
+  if(!activeSession)throw Error("Admin session समाप्त है। दोबारा लॉगिन करें।");
   const response=await fetch(SUPABASE_URL+"/functions/v1/whatsapp-api",{
    method:"POST",
    headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+activeSession.access_token},
@@ -711,9 +714,14 @@ $("waTemplateSubmit").onclick=async()=>{
   });
   const result=await response.json().catch(()=>({error:"Meta response पढ़ नहीं पाए।"}));
   if(!response.ok||!result.success)throw Error(result.error||"Meta पर template submit नहीं हुआ।");
-  showMsg("waTemplateMsg","Template Meta को approval के लिए submit हो गया। Status: "+(result.status||"PENDING")+" · Template: "+result.templateName);
-  btn.textContent="Submitted to Meta";
- }catch(error){showMsg("waTemplateMsg",error.message||"Template submit नहीं हुआ।",true);btn.disabled=false;btn.textContent="Retry Meta Template Submission";}
+  showMsg("waTemplateMsg","✅ Meta को template भेज दिया गया। Approval status: "+(result.status||"PENDING")+" · Template: "+result.templateName);
+  btn.textContent="✓ Meta को भेज दिया गया";
+  $("waTemplateMsg").scrollIntoView({behavior:"smooth",block:"center"});
+ }catch(error){
+  showMsg("waTemplateMsg","❌ "+(error.message||"Template submit नहीं हुआ।"),true);
+  btn.disabled=false;btn.textContent="दोबारा Submit करें";
+  $("waTemplateMsg").scrollIntoView({behavior:"smooth",block:"center"});
+ }
 };
 $("reloadRulesBtn").onclick=()=>loadCommissionRules().catch(e=>showMsg("ruleMsg",e.message,true));
 document.addEventListener("click",e=>{if(e.target&&e.target.closest("#refreshPayouts"))loadData().catch(err=>showMsg("globalMsg",err.message,true))});
