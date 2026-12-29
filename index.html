@@ -4473,4 +4473,29 @@ html body main#home .section-head .eyebrow{
   text-shadow:none!important;
 }
 </style>
+<style id="bex-team-top-gap-and-title-one-line-v2">
+/* Tighten the space above the team intro and keep its title on one line on mobile. */
+html body main#home > section#our-team{
+  padding-top:22px!important;
+  margin-top:0!important;
+}
+html body #our-team .bx-team-heading{
+  margin-top:0!important;
+}
+html body #our-team .bx-team-heading h2{
+  width:100%!important;
+  max-width:none!important;
+  white-space:nowrap!important;
+  font-size:clamp(18px,4.45vw,34px)!important;
+  line-height:1.25!important;
+  letter-spacing:-.045em!important;
+  margin:8px auto 10px!important;
+}
+@media(max-width:380px){
+  html body #our-team .bx-team-heading h2{
+    font-size:17px!important;
+    letter-spacing:-.05em!important;
+  }
+}
+</style>
 </body></html>
