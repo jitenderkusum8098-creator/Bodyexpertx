@@ -4329,4 +4329,35 @@ html body #customer-poster .bx-customer-poster-frame{
   box-shadow:0 10px 28px rgba(60,45,20,.14)!important;
 }
 </style>
+<style id="bex-customer-poster-compact-heading-v2">
+/* Compact booking intro: keep both heading and description on one line on phones. */
+html body main#home > section#customer-poster{
+  padding:20px 0 24px!important;
+}
+html body #customer-poster .bx-customer-poster-heading{
+  width:100%!important;
+  max-width:none!important;
+  margin:0 auto 14px!important;
+  padding:0 10px!important;
+  box-sizing:border-box!important;
+}
+html body #customer-poster .bx-customer-poster-heading h2{
+  margin:5px 0 8px!important;
+  font-size:clamp(16px,4.35vw,28px)!important;
+  line-height:1.35!important;
+  white-space:nowrap!important;
+  letter-spacing:-.035em!important;
+}
+html body #customer-poster .bx-customer-poster-heading p{
+  margin:0 auto!important;
+  font-size:clamp(10px,2.65vw,15px)!important;
+  line-height:1.4!important;
+  white-space:nowrap!important;
+  letter-spacing:-.025em!important;
+}
+@media(max-width:380px){
+  html body #customer-poster .bx-customer-poster-heading h2{font-size:15px!important}
+  html body #customer-poster .bx-customer-poster-heading p{font-size:9.5px!important}
+}
+</style>
 </body></html>
