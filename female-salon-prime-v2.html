@@ -2245,74 +2245,71 @@ body:has(#bexSalonProductGallery:not([hidden])) #serviceCards>.service{
 </style>
 
 <style id="bex-salon-category-product-polish-20261229">
-/* Compact circular salon categories + clear facial product images on BEX cream theme. */
-#home #salonCategoryMenu{
- display:flex!important;align-items:flex-start!important;gap:24px!important;
- padding:8px 2px 14px!important;margin:12px 0 18px!important;
+/* Categories: image circles only, no rectangular button tiles. */
+#salonCategoryMenu{
+ display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+ gap:10px!important;padding:8px 0 12px!important;margin:10px 0 18px!important;
 }
-#home #salonCategoryMenu .salon-category-card{
- flex:0 0 112px!important;width:112px!important;min-width:112px!important;
- max-width:112px!important;height:auto!important;min-height:0!important;
+#salonCategoryMenu .salon-category-card,
+#salonCategoryMenu .salon-category-card:before,
+#salonCategoryMenu .salon-category-card:after{
+ flex:0 0 82px!important;width:82px!important;min-width:82px!important;
+ max-width:82px!important;height:auto!important;min-height:0!important;
  display:flex!important;flex-direction:column!important;align-items:center!important;
- justify-content:flex-start!important;gap:10px!important;padding:0!important;
+ justify-content:flex-start!important;gap:8px!important;padding:0!important;
  background:transparent!important;background-color:transparent!important;
  border:0!important;border-radius:0!important;box-shadow:none!important;
+ outline:0!important;content:none!important;
 }
-#home #salonCategoryMenu .salon-category-card img{
- display:block!important;width:104px!important;height:104px!important;
- min-width:104px!important;min-height:104px!important;max-width:104px!important;
- max-height:104px!important;border-radius:50%!important;object-fit:cover!important;
- border:5px solid #D0C19B!important;outline:2px solid #8B6A35!important;
- outline-offset:2px!important;padding:3px!important;background:#F9F4EA!important;
+#salonCategoryMenu .salon-category-card img{
+ display:block!important;width:72px!important;height:72px!important;
+ min-width:72px!important;min-height:72px!important;max-width:72px!important;
+ max-height:72px!important;object-fit:cover!important;border-radius:50%!important;
+ border:4px solid #D0C19B!important;outline:2px solid #8B6A35!important;
+ outline-offset:2px!important;padding:2px!important;background:#F9F4EA!important;
  box-sizing:border-box!important;
 }
-#home #salonCategoryMenu .salon-category-card span{
+#salonCategoryMenu .salon-category-card span{
+ display:block!important;width:100%!important;text-align:center!important;
  color:#28251D!important;-webkit-text-fill-color:#28251D!important;
- font-size:14px!important;line-height:1.2!important;font-weight:800!important;
- text-align:center!important;
+ font-size:13px!important;line-height:1.2!important;font-weight:800!important;
 }
-#home #salonCategoryMenu .salon-category-card[aria-pressed="true"] img{
+#salonCategoryMenu .salon-category-card[aria-pressed="true"] img{
  border-color:#8B6A35!important;outline-color:#D0C19B!important;
- box-shadow:0 0 0 3px rgba(139,106,53,.16)!important;
+ box-shadow:0 0 0 2px rgba(139,106,53,.16)!important;
 }
-#home #bexSalonProductGallery{
- display:block!important;width:100%!important;overflow:hidden!important;
- margin:0 0 12px!important;padding:0!important;
+/* Product gallery itself stays transparent; blend only the black image canvas away. */
+#bexSalonProductGallery,#bexSalonProductGallery .bex-salon-product-carousel,
+#bexSalonProductGallery .bex-salon-products-grid,
+#bexSalonProductGallery .bex-salon-product-tile,
+#bexSalonProductGallery .bex-salon-product-photo{
  background:transparent!important;background-color:transparent!important;
-}
-#home #bexSalonProductGallery .bex-salon-product-carousel{
- display:grid!important;grid-template-columns:38px minmax(0,1fr) 38px!important;
- align-items:center!important;gap:8px!important;
- background:transparent!important;background-color:transparent!important;
-}
-#home #bexSalonProductGallery .bex-salon-products-grid{
- display:flex!important;align-items:flex-start!important;gap:14px!important;
- min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;
- padding:8px 2px 12px!important;background:transparent!important;
- background-color:transparent!important;
-}
-#home #bexSalonProductGallery .bex-salon-product-tile{
- flex:0 0 calc((100% - 14px)/2)!important;width:calc((100% - 14px)/2)!important;
- min-width:0!important;text-align:center!important;background:transparent!important;
  border:0!important;box-shadow:none!important;
 }
-#home #bexSalonProductGallery .bex-salon-product-photo{
- width:100%!important;height:170px!important;max-height:170px!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- overflow:visible!important;background:transparent!important;border:0!important;
+#bexSalonProductGallery .bex-salon-products-grid{
+ display:flex!important;align-items:flex-start!important;gap:14px!important;
+ padding:8px 2px 12px!important;
 }
-#home #bexSalonProductGallery .bex-salon-product-photo img{
+#bexSalonProductGallery .bex-salon-product-tile{
+ flex:0 0 calc((100% - 14px)/2)!important;width:calc((100% - 14px)/2)!important;
+ min-width:0!important;text-align:center!important;
+}
+#bexSalonProductGallery .bex-salon-product-photo{
+ height:160px!important;max-height:160px!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;overflow:visible!important;
+}
+#bexSalonProductGallery .bex-salon-product-photo img{
  display:block!important;width:100%!important;height:100%!important;
- max-height:170px!important;object-fit:contain!important;
- background:transparent!important;mix-blend-mode:normal!important;
- opacity:1!important;filter:none!important;visibility:visible!important;
+ max-height:160px!important;object-fit:contain!important;
+ background:transparent!important;border:0!important;
+ mix-blend-mode:screen!important;opacity:1!important;filter:contrast(1.12)!important;
 }
-#home #bexSalonProductGallery .bex-salon-product-tile strong{
- display:block!important;margin-top:8px!important;
- color:#28251D!important;-webkit-text-fill-color:#28251D!important;
- font-size:17px!important;font-weight:850!important;text-align:center!important;
+#bexSalonProductGallery .bex-salon-product-tile strong{
+ display:block!important;margin-top:8px!important;color:#28251D!important;
+ -webkit-text-fill-color:#28251D!important;font-size:16px!important;
+ font-weight:850!important;text-align:center!important;
 }
-#home #bexSalonProductGallery .bex-salon-product-arrow{
+#bexSalonProductGallery .bex-salon-product-arrow{
  width:36px!important;height:42px!important;min-width:36px!important;
  display:flex!important;align-items:center!important;justify-content:center!important;
  border:1px solid #8B6A35!important;border-radius:50%!important;
@@ -2320,14 +2317,7 @@ body:has(#bexSalonProductGallery:not([hidden])) #serviceCards>.service{
  -webkit-text-fill-color:#28251D!important;font-size:25px!important;
  font-weight:900!important;line-height:1!important;
 }
-#home #bexSalonProductGallery + .all-services-heading{margin-top:14px!important}
-@media(max-width:420px){
- #home #salonCategoryMenu{gap:18px!important}
- #home #salonCategoryMenu .salon-category-card{flex-basis:100px!important;width:100px!important;min-width:100px!important;max-width:100px!important}
- #home #salonCategoryMenu .salon-category-card img{width:94px!important;height:94px!important;min-width:94px!important;min-height:94px!important;max-width:94px!important;max-height:94px!important}
- #home #bexSalonProductGallery .bex-salon-product-photo{height:150px!important;max-height:150px!important}
- #home #bexSalonProductGallery .bex-salon-product-photo img{max-height:150px!important}
-}
+#bexSalonProductGallery + .all-services-heading{margin-top:14px!important}
 </style>
 </body></html>
 
