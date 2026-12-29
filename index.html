@@ -3780,4 +3780,28 @@ html body main#home .bx-offers-section .bx-offers-stage{
   width:min(100% - 24px,560px)!important;
 }
 </style>
+
+<style id="bex-homepage-all-sections-full-bleed-v1">
+/* Make every homepage section span the complete viewport.
+   Inner .wrap/content widths, cards, carousels and typography remain unchanged. */
+html body main#home{
+  width:100%!important;
+  max-width:none!important;
+  overflow-x:clip!important;
+}
+html body main#home > section,
+html body main#home > .google-business-card{
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+  border-left:0!important;
+  border-right:0!important;
+}
+html body main#home > section > .wrap,
+html body main#home > .google-business-card > .google-business-inner{
+  box-sizing:border-box!important;
+}
+</style>
 </body></html>
