@@ -4022,4 +4022,51 @@ html body #bex-public-reviews-section .bex-review-overall-caption{
   font-weight:600!important;
 }
 </style>
+<style id="bex-review-rating-inline-compact-v1">
+/* Put score and stars on one line and make the overall rating card compact. */
+html body #bex-public-reviews-section .bex-review-overall{
+  display:grid!important;
+  grid-template-columns:auto auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  column-gap:12px!important;
+  row-gap:3px!important;
+  width:min(100%,560px)!important;
+  min-height:0!important;
+  margin:12px auto 14px!important;
+  padding:10px 14px!important;
+  border-radius:18px!important;
+}
+html body #bex-public-reviews-section .bex-review-overall-score{
+  grid-column:1!important;
+  grid-row:1!important;
+  font-size:clamp(28px,7vw,36px)!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+html body #bex-public-reviews-section .bex-review-overall-score span{
+  font-size:13px!important;
+}
+html body #bex-public-reviews-section .bex-review-overall-stars{
+  grid-column:2!important;
+  grid-row:1!important;
+  margin:0!important;
+  font-size:clamp(20px,5vw,25px)!important;
+  letter-spacing:2px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+html body #bex-public-reviews-section .bex-review-overall-count{
+  grid-column:1 / -1!important;
+  margin:2px 0 0!important;
+  font-size:12px!important;
+  line-height:1.2!important;
+}
+html body #bex-public-reviews-section .bex-review-overall-caption{
+  grid-column:1 / -1!important;
+  margin:0!important;
+  font-size:10px!important;
+  line-height:1.2!important;
+}
+</style>
 </body></html>
