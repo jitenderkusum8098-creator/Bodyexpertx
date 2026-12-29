@@ -3498,4 +3498,38 @@ html body .bx-trending-section .bx-trending-group:first-child{
   margin-top:0!important;
 }
 </style>
+
+<style id="bex-gender-selector-compact-height">
+/* Reduce the gender selector section height on mobile while keeping the character visible */
+@media(max-width:560px){
+  html body #categories #bx3dSelector{
+    padding:12px 10px 10px!important;
+    margin:10px auto!important;
+  }
+  html body #categories #bx3dSelector .bx3d-heading{
+    margin:0 0 2px!important;
+  }
+  html body #categories #bx3dSelector #bx3dStage,
+  html body #categories #bx3dSelector .bx3d-stage,
+  html body #categories #bx3dSelector .bx3d-character{
+    height:240px!important;
+    min-height:240px!important;
+  }
+  html body #categories #bx3dSelector .bx3d-character{
+    padding:0 4px 3px!important;
+  }
+  html body #categories #bx3dSelector .bx3d-character img{
+    width:min(100%,190px)!important;
+    max-height:190px!important;
+    object-fit:contain!important;
+  }
+  html body #categories #bx3dSelector .bx3d-character-label{
+    margin-top:0!important;
+    padding:6px 13px!important;
+  }
+  html body #categories #bx3dSelector .bx3d-dots{
+    margin:3px auto 4px!important;
+  }
+}
+</style>
 </body></html>
