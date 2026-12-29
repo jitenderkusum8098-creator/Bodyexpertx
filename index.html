@@ -3805,53 +3805,50 @@ html body main#home > .google-business-card > .google-business-inner{
 }
 </style>
 
-<style id="bex-homepage-true-edge-to-edge-v2">
-/* Full-width homepage: expand section shells AND their inner wrappers.
-   Keep individual service/offer cards and carousel item dimensions untouched. */
+<style id="bex-homepage-full-width-correction-v3">
+/* Corrected full-width layout: sections fill the page's own viewport width.
+   Do not shift sections with left/negative margins; preserve inner card layouts. */
 html,body{
   width:100%!important;
   max-width:100%!important;
-  overflow-x:hidden!important;
-}
-html body main#home{
-  display:block!important;
-  box-sizing:border-box!important;
-  width:100vw!important;
-  max-width:100vw!important;
   margin:0!important;
   padding:0!important;
-  overflow:visible!important;
+  overflow-x:hidden!important;
 }
-html body main#home > section,
-html body main#home > .google-business-card{
+body > main#home{
   display:block!important;
   position:relative!important;
-  left:50%!important;
-  box-sizing:border-box!important;
-  width:100vw!important;
-  max-width:100vw!important;
-  margin-left:-50vw!important;
-  margin-right:0!important;
-  border-left:0!important;
-  border-right:0!important;
-}
-html body main#home > section > .wrap{
-  box-sizing:border-box!important;
   width:100%!important;
   max-width:none!important;
-  margin-left:0!important;
-  margin-right:0!important;
-  padding-left:clamp(14px,3vw,28px)!important;
-  padding-right:clamp(14px,3vw,28px)!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
 }
-html body main#home > .google-business-card > .google-business-inner{
-  box-sizing:border-box!important;
+body > main#home > section,
+body > main#home > .google-business-card{
+  display:block!important;
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
   width:100%!important;
   max-width:none!important;
+  min-width:0!important;
   margin-left:0!important;
   margin-right:0!important;
-  padding-left:clamp(14px,3vw,28px)!important;
-  padding-right:clamp(14px,3vw,28px)!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+}
+body > main#home > section > .wrap,
+body > main#home > .google-business-card > .google-business-inner{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  box-sizing:border-box!important;
+  padding-left:clamp(16px,3vw,36px)!important;
+  padding-right:clamp(16px,3vw,36px)!important;
 }
 </style>
 </body></html>
