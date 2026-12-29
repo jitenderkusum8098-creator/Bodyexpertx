@@ -314,7 +314,7 @@ body[data-current-page="zones"] #page-zones .cardhead{display:flex!important;ali
  <div id="waTemplateMsg" class="msg hidden" role="status" aria-live="polite"></div>
  <div class="actions" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
   <button type="button" class="primary" id="waConnectionTest">① Test WhatsApp Connection</button>
-  <button type="button" class="primary" id="waTemplateSubmit" disabled>② Submit Booking Confirmation Template to Meta</button>
+  <button type="button" class="primary" id="waTemplateSubmit" onclick="submitBexWhatsAppTemplate()">② Submit Booking Confirmation Template to Meta</button>
  </div>
  <p class="muted small">Connection test में credentials missing आएँ तो Supabase Edge Function Secrets में WHATSAPP_ACCESS_TOKEN और WHATSAPP_PHONE_NUMBER_ID सेट करने होंगे। Token इस पेज पर कभी न डालें।</p>
 </div>
@@ -699,7 +699,7 @@ $("waConnectionTest").onclick=async()=>{
   btn.textContent="Connection Verified";
  }catch(error){showMsg("waConnectionMsg",error.message||"WhatsApp connection test failed.",true);btn.disabled=false;btn.textContent="① Test WhatsApp Connection";}
 };
-$("waTemplateSubmit").onclick=async()=>{
+async function submitBexWhatsAppTemplate(){
  const btn=$("waTemplateSubmit");
  btn.disabled=true;btn.textContent="⏳ Meta को भेजा जा रहा है…";
  showMsg("waTemplateMsg","⏳ आपकी request मिली है। Meta से जवाब आने तक इस पेज को बंद न करें।");
@@ -722,7 +722,7 @@ $("waTemplateSubmit").onclick=async()=>{
   btn.disabled=false;btn.textContent="दोबारा Submit करें";
   $("waTemplateMsg").scrollIntoView({behavior:"smooth",block:"center"});
  }
-};
+}
 $("reloadRulesBtn").onclick=()=>loadCommissionRules().catch(e=>showMsg("ruleMsg",e.message,true));
 document.addEventListener("click",e=>{if(e.target&&e.target.closest("#refreshPayouts"))loadData().catch(err=>showMsg("globalMsg",err.message,true))});
 async function loadMassageReportRequests(){
