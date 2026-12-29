@@ -247,6 +247,13 @@ body[data-current-page="zones"] #page-zones .cardhead{display:flex!important;ali
 <div id="ruleMsg" class="msg hidden" role="status"></div>
 <div id="commissionRuleCards"><div class="empty">चारों Commission Settings लोड हो रही हैं…</div></div></div>
 <div class="card"><h3>मौजूदा Commission Rules</h3><div id="commissionRulesList"><div class="empty">नियम लोड हो रहे हैं…</div></div></div>
+<div class="card" id="whatsappTemplateSettings">
+ <div class="cardhead"><div><h3>📲 WhatsApp Booking Confirmation</h3><p class="small muted">Meta WhatsApp पर Booking Confirmation template submit करें और उसका approval status देखें।</p></div></div>
+ <p class="muted small">Template name: <b>bex_booking_confirmation</b> · Language: Hindi · Category: Utility</p>
+ <div class="notice">Meta में submit करने के लिए नीचे बटन दबाएँ। Meta approval मिलने के बाद ही customer को यह template भेजा जा सकेगा।</div>
+ <div id="waTemplateMsg" class="msg hidden" role="status" aria-live="polite"></div>
+ <div class="actions" style="margin-top:12px"><button type="button" class="primary" id="waTemplateSubmit">Submit Booking Confirmation Template to Meta</button></div>
+</div>
 
 </section>
 <section id="page-facial-brands" class="hidden">
@@ -660,6 +667,23 @@ async function loadCommissionRules(){
  await renderCommissionCards();
  document.querySelectorAll("[data-edit-rule]").forEach(b=>b.onclick=()=>{const r=rules.find(x=>x.id===b.dataset.editRule);if(!r)return;$("rulePartner").value=r.partner_id||"";$("ruleCategory").value=r.category;$("ruleTier").value=r.service_tier;$("ruleType").value=r.commission_type;$("ruleAmount").value=r.amount;$("ruleMode").value=r.rule_mode;$("ruleValidity").value=String(r.validity_months||3);$("ruleValidityWrap").classList.toggle("hidden",r.rule_mode!=="period");$("saveRuleBtn").dataset.ruleId=r.id;window.scrollTo({top:0,behavior:"smooth"})});
 }
+
+$("waTemplateSubmit").onclick=async()=>{
+ const btn=$("waTemplateSubmit");btn.disabled=true;btn.textContent="Meta को submit हो रहा है…";clearMsg("waTemplateMsg");
+ try{
+  const {data:{session:activeSession}}=await db.auth.getSession();
+  if(!activeSession)throw Error("Admin session समाप्त है। दोबारा login करें।");
+  const response=await fetch(SUPABASE_URL+"/functions/v1/whatsapp-api",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+activeSession.access_token},
+   body:JSON.stringify({action:"create-booking-confirmation-template"})
+  });
+  const result=await response.json().catch(()=>({error:"Meta response पढ़ नहीं पाए।"}));
+  if(!response.ok||!result.success)throw Error(result.error||"Meta पर template submit नहीं हुआ।");
+  showMsg("waTemplateMsg","Template Meta को approval के लिए submit हो गया। Status: "+(result.status||"PENDING")+" · Template: "+result.templateName);
+  btn.textContent="Submitted to Meta";
+ }catch(error){showMsg("waTemplateMsg",error.message||"Template submit नहीं हुआ।",true);btn.disabled=false;btn.textContent="Retry Meta Template Submission";}
+};
 $("reloadRulesBtn").onclick=()=>loadCommissionRules().catch(e=>showMsg("ruleMsg",e.message,true));
 document.addEventListener("click",e=>{if(e.target&&e.target.closest("#refreshPayouts"))loadData().catch(err=>showMsg("globalMsg",err.message,true))});
 async function loadMassageReportRequests(){
