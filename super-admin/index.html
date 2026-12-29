@@ -693,7 +693,7 @@ $("waConnectionTest").onclick=async()=>{
    body:JSON.stringify({action:"check-config"})
   });
   const result=await response.json().catch(()=>({error:"Server response पढ़ नहीं पाए।"}));
-  if(!response.ok||!result.success)throw Error(result.error||"WhatsApp connection test failed.");
+  if(!response.ok||!result.success){if(result.configured){const missing=[!result.configured.accessToken?"WHATSAPP_ACCESS_TOKEN":"",!result.configured.phoneNumberId?"WHATSAPP_PHONE_NUMBER_ID":""].filter(Boolean);throw Error((result.error||"WhatsApp connection test failed.")+" Runtime में missing: "+(missing.length?missing.join(", "):"कोई नहीं")+"। जो पहले से add है उसे delete न करें; सिर्फ नाम/Function project match जाँचेंगे।");}throw Error(result.error||"WhatsApp connection test failed.");}
   showMsg("waConnectionMsg","WhatsApp connected: "+(result.verifiedName||"Verified account")+" · "+(result.phoneNumber||"Phone verified"));
   $("waTemplateSubmit").disabled=false;
   btn.textContent="Connection Verified";
