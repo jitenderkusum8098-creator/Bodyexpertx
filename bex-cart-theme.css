@@ -340,3 +340,86 @@ html body .header .account{
   #bexAddonCard .addon-title{font-size:12px!important;letter-spacing:-.035em!important}
   #bexAddonCard .addon-action{min-width:70px!important;padding-inline:8px!important}
 }
+
+
+/* ===== Cart quantity stepper: compact separated controls — 2026-12-30 ===== */
+#cartItems .qty-control{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  width:auto!important;
+  min-width:0!important;
+  height:40px!important;
+  margin-top:9px!important;
+  padding:4px!important;
+  overflow:visible!important;
+  border:1px solid #A9823D!important;
+  border-radius:999px!important;
+  background:#F1E8D8!important;
+  vertical-align:middle!important;
+}
+#cartItems .qty-control button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 30px!important;
+  width:30px!important;
+  min-width:30px!important;
+  max-width:30px!important;
+  height:30px!important;
+  min-height:30px!important;
+  max-height:30px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:#34302A!important;
+  color:#F8F4EC!important;
+  -webkit-text-fill-color:#F8F4EC!important;
+  font-size:20px!important;
+  font-weight:900!important;
+  line-height:1!important;
+  box-shadow:none!important;
+}
+#cartItems .qty-control span{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 28px!important;
+  width:28px!important;
+  min-width:28px!important;
+  height:30px!important;
+  margin:0!important;
+  padding:0!important;
+  color:#29251F!important;
+  font-size:16px!important;
+  font-weight:900!important;
+  line-height:1!important;
+}
+#cartItems .qty-control button:active{
+  background:#6F5428!important;
+  transform:scale(.96);
+}
+#cartItems .remove{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:30px!important;
+  margin:9px 0 0 10px!important;
+  padding:4px 10px!important;
+  border:1px solid #C7B48F!important;
+  border-radius:999px!important;
+  background:#F8F4EC!important;
+  color:#6F5428!important;
+  -webkit-text-fill-color:#6F5428!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+}
+@media(max-width:380px){
+  #cartItems .qty-control{height:38px!important;gap:4px!important}
+  #cartItems .qty-control button{flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important;min-height:28px!important;max-height:28px!important}
+  #cartItems .qty-control span{flex-basis:25px!important;width:25px!important;min-width:25px!important;height:28px!important}
+}
