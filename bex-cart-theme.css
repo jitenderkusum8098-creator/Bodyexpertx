@@ -725,3 +725,40 @@ html body #cartItems article.item > div > div.qty-control > span{
   height:30px!important;
   font-size:15px!important;
 }
+
+
+/* ===== Cart page readability: slightly stronger text weights ===== */
+main.wrap .welcome p,
+main.wrap .welcome .sign,
+main.wrap .welcome-next,
+main.wrap .item-detail,
+main.wrap .addon-desc,
+main.wrap .addon-note,
+main.wrap .offer-hint,
+main.wrap .offer-status,
+main.wrap .offer-label,
+main.wrap .offer-row,
+main.wrap .assure-item,
+main.wrap .coupon-controls select,
+main.wrap .referral-controls select,
+main.wrap .remove,
+main.wrap .empty{
+  font-weight:600!important;
+}
+main.wrap .item-name,
+main.wrap .item-price,
+main.wrap .addon-title,
+main.wrap .addon-price,
+main.wrap .count,
+main.wrap .section-kicker,
+main.wrap .cart-head h2,
+main.wrap .offer-label{
+  font-weight:800!important;
+}
+main.wrap .item-detail,
+main.wrap .addon-desc,
+main.wrap .addon-note,
+main.wrap .offer-hint,
+main.wrap .offer-status{
+  color:#5F574B!important;
+}
