@@ -700,3 +700,28 @@ html body #cartItems article.item > div > button.remove{
   line-height:1.4!important;text-decoration:underline!important;
   box-shadow:none!important;
 }
+
+
+/* ===== Slightly smaller quantity stepper ===== */
+html body #cartItems article.item > div > div.qty-control{
+  flex:0 0 92px!important;
+  width:92px!important;
+  min-width:92px!important;
+  max-width:92px!important;
+  height:32px!important;
+  min-height:32px!important;
+  max-height:32px!important;
+  border-radius:11px!important;
+}
+html body #cartItems article.item > div > div.qty-control > button{
+  flex:0 0 24px!important;
+  width:24px!important;min-width:24px!important;max-width:24px!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  font-size:17px!important;
+}
+html body #cartItems article.item > div > div.qty-control > span{
+  flex:0 0 28px!important;
+  width:28px!important;min-width:28px!important;max-width:28px!important;
+  height:30px!important;
+  font-size:15px!important;
+}
