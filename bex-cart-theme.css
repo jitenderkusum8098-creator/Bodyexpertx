@@ -643,3 +643,60 @@ html body #cartItems article.item > div > button.remove{
   line-height:1.4!important;text-decoration:underline!important;
   box-shadow:none!important;
 }
+
+
+/* ===== Match reference screenshot: compact 1x quantity stepper ===== */
+html body #cartItems article.item > div > div.qty-control{
+  display:inline-flex!important;
+  flex:0 0 103px!important;
+  width:103px!important;
+  min-width:103px!important;
+  max-width:103px!important;
+  height:35px!important;
+  min-height:35px!important;
+  max-height:35px!important;
+  box-sizing:border-box!important;
+  vertical-align:middle!important;
+  margin:9px 0 0!important;
+  padding:0!important;
+  gap:0!important;
+  justify-content:space-between!important;
+  align-items:stretch!important;
+  border:1px solid #C7B48F!important;
+  border-radius:12px!important;
+  background:#F1E8D8!important;
+  overflow:hidden!important;
+}
+html body #cartItems article.item > div > div.qty-control > button{
+  display:flex!important;
+  flex:0 0 27px!important;
+  width:27px!important;min-width:27px!important;max-width:27px!important;
+  height:33px!important;min-height:33px!important;max-height:33px!important;
+  align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;
+  color:#6F5428!important;-webkit-text-fill-color:#6F5428!important;
+  font-size:19px!important;font-weight:900!important;line-height:1!important;
+  box-shadow:none!important;
+}
+html body #cartItems article.item > div > div.qty-control > span{
+  display:flex!important;
+  flex:0 0 30px!important;
+  width:30px!important;min-width:30px!important;max-width:30px!important;
+  height:33px!important;align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0!important;border:0!important;
+  background:transparent!important;color:#29251F!important;
+  -webkit-text-fill-color:#29251F!important;
+  font-size:17px!important;font-weight:900!important;line-height:1!important;
+}
+html body #cartItems article.item > div > button.remove{
+  display:inline-block!important;
+  vertical-align:middle!important;
+  margin:9px 0 0 10px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#8A493D!important;
+  -webkit-text-fill-color:#8A493D!important;
+  font-size:12px!important;font-weight:600!important;
+  line-height:1.4!important;text-decoration:underline!important;
+  box-shadow:none!important;
+}
