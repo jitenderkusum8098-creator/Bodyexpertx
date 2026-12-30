@@ -293,3 +293,50 @@ html body .header .account{
   -webkit-text-fill-color:#29251F!important;
   border:1px solid #A9823D!important;
 }
+
+
+/* ===== Compact disposable add-on card — 2026-12-30 ===== */
+#bexAddonCard.addon-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  column-gap:12px!important;
+  row-gap:0!important;
+  margin-top:10px!important;
+  padding:9px 11px!important;
+  min-width:0!important;
+}
+#bexAddonCard .addon-info{min-width:0!important}
+#bexAddonCard .addon-title{
+  white-space:nowrap!important;
+  font-size:clamp(12px,2.8vw,15px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.025em!important;
+  margin:2px 0!important;
+}
+#bexAddonCard .addon-kicker{font-size:9px!important;line-height:1.2!important}
+#bexAddonCard .addon-desc{
+  margin:3px 0 0!important;
+  font-size:11px!important;
+  line-height:1.3!important;
+}
+#bexAddonCard .addon-note{
+  margin:4px 0 0!important;
+  font-size:10px!important;
+  line-height:1.35!important;
+}
+#bexAddonCard .addon-action{
+  justify-self:end!important;
+  align-self:center!important;
+  min-width:78px!important;
+  min-height:36px!important;
+  padding:7px 10px!important;
+  white-space:nowrap!important;
+  font-size:12px!important;
+  line-height:1.1!important;
+}
+@media(max-width:380px){
+  #bexAddonCard.addon-card{column-gap:7px!important;padding:8px 9px!important}
+  #bexAddonCard .addon-title{font-size:12px!important;letter-spacing:-.035em!important}
+  #bexAddonCard .addon-action{min-width:70px!important;padding-inline:8px!important}
+}
